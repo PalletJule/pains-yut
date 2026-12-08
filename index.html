@@ -419,7 +419,7 @@ const H=[
 {id:'sticker',n:'스티커',c:'#ff8a2b',x:'후보 맨 앞 카드에 스티커가 붙는다. 그 카드를 고르면 모루 2개.',o:'HEARTSTEEL: 스티커 붙은 증강에 보너스'},
 {id:'bounty',n:'현상금',c:'#e5383b',x:'잡기에 성공하면 모루 1개를 더 받는다.',o:'True Damage: 처치 시 스탯 모루 드롭'},
 {id:'revive',n:'부활 토큰',c:'#22d3ee',x:'잡기 4번마다 부활 토큰 1개. 내 말이 잡힐 때 자동으로 내서 그 말은 그 칸에 남는다.',o:'Bit Rush: 토큰 모으면 부활'},
-{id:'disco',n:'디스코 볼',c:'#9dff3c',x:'아무 팀이든 방이나 네 모서리(참먹이·모·뒷모·찌모)에 멈출 때마다 1칸 칠한다. 5칸이 차면 모든 팀 모루 2개, 다시 0부터.',o:'Space Groove: 디스코볼 터지면 전원 골드'},
+{id:'disco',n:'디스코 볼',c:'#9dff3c',x:'아무 팀이든 방이나 네 모서리(참먹이·모·뒷모·찌모)에 멈출 때마다 1칸 칠한다. 5칸째를 채운 팀만 모루 2개를 받고, 다시 0부터.',o:'Space Groove: 디스코볼 터지면 전원 골드'},
 {id:'bees',n:'벌떼',c:'#ffc21a',x:'라운드마다 시작할 때 진행자가 윷을 던진다. 참먹이에서 그 칸 수만큼 간 자리의 말은 모두 1칸 뒤로(도 자리면 대기석으로).',o:'The Bee Band: 벌이 맵을 날며 피해'},
 {id:'none',n:'헤드라이너 없음',c:'#5b6b7a',x:'기본 규칙만. 첫 판에 추천.',o:''}];
 const SETS=[['질주','대기석 말을 올릴 때 1칸 더','매 턴 첫 던지기에 1칸 더'],['사냥','잡을 때 모루 1개','잡을 때 추가 던지기 1번 더'],['철벽','판 전체 1번, 잡기를 없던 일로','업힌 묶음이 잡혀도 1개만 대기석으로'],['도박','증강 화면마다 카드 바꾸기 1번 더','증강 화면마다 후보 1장 더']];
@@ -635,7 +635,7 @@ function arrive(ti,k,ms,path,own){
  for(const nd of nodes){for(let j=0;j<3;j++){if(j===ti||!live(j))continue;const vs=st.pc[j].filter(p=>p.pos===nd);if(nd===k&&vs.length&&(shielded(j,k,ga)||(G.adv&&G.adv[j]))){glog(`${t.n} 말이 ${tname(j)} 말과 같은 칸에 멈춤 (무적이라 못 잡음)`);fxAdd(j,[{t:'방어',s:`${tname(j)} · ${vs.some(p=>p.sv)?'전운보초':G.prot[j]?'연속 잡힘 보호':G.adv&&G.adv[j]?'전진 무적':'방석'}`}]);continue}if(!vs.length||(nd!==k&&shielded(j,nd))||(G.adv&&G.adv[j]))continue;const r=resolveHit(ti,j,vs,ms,nd,undefined,blk);if(r==='rev'){if(vic.length)catchEvent(ti,vic,false);return}if(r>0){const e=vic.find(x=>x.j===j);e?e.n+=r:vic.push({j,n:r});if(nd!==k&&!ufx.has(nd)){ufx.add(nd);AF(ti,hN.includes(nd)?'p9':'p5',nd,hN.includes(nd)?'앞 칸 잡기':'지나가며 잡기')}}}}
  if(vic.length)catchEvent(ti,vic,own,ms);
  if(['o5','o10','o15'].includes(k)&&has(ti,'g10')){t.moru++;glog(`${t.n}: 모서리 수금 모루 +1`)}
- if(st.head==='disco'&&['c','o0','o5','o10','o15'].includes(k)){G.disco=(G.disco||0)+1;glog(`디스코 볼 ${G.disco}/5`);if(G.disco>=5){G.disco=0;st.teams.forEach(x=>x.moru+=2);glog('디스코 볼이 터졌습니다! 모든 팀 모루 +2');fxAdd(ti,[{t:'디스코 볼 폭발',s:'모든 팀 모루 +2',k,col:'#9dff3c'}])}else fxAdd(ti,[{t:'디스코 볼',s:`${G.disco}/5`,k,a:1,col:'#9dff3c'}])}
+ if(st.head==='disco'&&['c','o0','o5','o10','o15'].includes(k)){G.disco=(G.disco||0)+1;glog(`디스코 볼 ${G.disco}/5`);if(G.disco>=5){G.disco=0;t.moru+=2;glog(`디스코 볼이 터졌습니다! ${t.n} 모루 +2`);fxAdd(ti,[{t:'디스코 볼 폭발',s:`${t.n} 모루 +2`,k,col:'#9dff3c'}])}else fxAdd(ti,[{t:'디스코 볼',s:`${G.disco}/5`,k,a:1,col:'#9dff3c'}])}
  if(k==='c'){
   if(has(ti,'p8')&&!(t.king&&st.pc[ti].some(p=>p.i===t.king.i&&p.pos==='c'))){t.king={i:ms[0].i,cnt:0,fresh:1};AF(ti,'p8','c','도전 시작');glog(`${t.n}: 방의 왕 도전 시작 (다음 내 턴 5번)`)}
  }
