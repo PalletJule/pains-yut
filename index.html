@@ -216,7 +216,7 @@ body.wait #side button:not([data-a=info]):not([data-a=peek]),body.wait #screen b
  <div>
   <h2>한눈에</h2>
   <p>평소 윷놀이를 그대로 하되, 라운드 1·5·9·13이 시작될 때마다 각 팀이 <b>증강 카드</b>를 한 장씩 고릅니다. 증강은 판이 끝날 때까지 유지되므로 뒤로 갈수록 팀마다 규칙이 달라집니다. 판을 시작할 때 뽑는 <b>헤드라이너</b> 한 장이 그 판 전체의 특수 규칙을 정합니다.</p>
-  <p><b>보드판</b>: 윷만 실제로 던지고 나온 결과를 누르면 나머지는 화면이 처리합니다. 윷이 없으면 랜덤 던지기 버튼이 대신 던집니다. 지름길, 업기, 잡기, 골인, 추가 던지기, 턴과 라운드, 모루, 연속 잡힘 보호, 증강 카드 33장의 효과, 헤드라이너, 세트 보너스, 퀘스트 승리까지 자동입니다. 사람이 하는 일은 어느 말을 움직일지, 카드를 지금 쓸지, 어디를 노릴지 고르는 것뿐입니다. 함정 위치나 거인으로 만들 말처럼 고를 것이 생기면 화면이 먼저 묻습니다.</p>
+  <p><b>보드판</b>: 윷만 실제로 던지고 나온 결과를 누르면 나머지는 화면이 처리합니다. 윷이 없으면 랜덤 던지기 버튼이 대신 던집니다. 지름길, 업기, 잡기, 골인, 추가 던지기, 턴과 라운드, 모루, 연속 잡힘 보호, 증강 카드 35장의 효과, 헤드라이너, 세트 보너스, 퀘스트 승리까지 자동입니다. 사람이 하는 일은 어느 말을 움직일지, 카드를 지금 쓸지, 어디를 노릴지 고르는 것뿐입니다. 함정 위치나 거인으로 만들 말처럼 고를 것이 생기면 화면이 먼저 묻습니다.</p>
   <p>이기는 길은 둘입니다. 말(판을 시작할 때 3개나 4개로 정함)을 먼저 모두 골인시키거나, 프리즘 등급 <b>퀘스트 카드</b>의 조건을 채우면 됩니다. 1위가 나와도 남은 두 팀은 2위를 가릴 때까지 계속합니다.</p>
  </div>
  <div>
@@ -244,7 +244,7 @@ body.wait #side button:not([data-a=info]):not([data-a=peek]),body.wait #screen b
    <li>던지는 사람은 팀 안에서 턴마다 돌아가며 맡습니다.</li>
    <li>라운드: 세 팀이 한 턴씩 하면 한 라운드입니다. 보드판을 쓰면 자동으로 넘어갑니다.</li>
    <li><b>잡기</b>: 한 번 이동으로 상대 말(업힌 묶음은 묶음째)을 대기석에 보내면 잡기 1회이고, 추가 던지기도 1번입니다. 거인·꼬마가 한 번에 여럿을 보내도 잡기 1회입니다. 함정과 거대한 눈덩이도 잡기로 셉니다. 화면에는 롤처럼 킬/데스(K/D)를 표시합니다. 킬은 내가 잡은 상대 말 수, 데스는 잡힌 내 말 수입니다. 사냥꾼 퀘스트는 킬로 셉니다. 금 뒤집개 같은 다른 카드가 세는 '잡기'는 말 수가 아니라 잡은 이동의 횟수입니다.</li>
-   <li>잡을 수 없는 말(방석, 보호 중, 거인)이 있는 칸에는 상대 말이 멈출 수 없습니다. 지나가는 것은 됩니다. 단, 거인은 상대 거인이 있는 칸에 멈추면 잡을 수 있습니다(앞뒤 칸 공격으로는 못 잡음).</li>
+   <li>잡을 수 없는 말(방석, 보호 중, 거인)이 있는 칸에는 상대 말이 멈출 수 없습니다. 지나가는 것은 됩니다. 단, 상대 거인이나 말 셋 이상 업힌 묶음은 거인 칸에 멈춰서 거인을 잡을 수 있습니다(앞뒤 칸 공격으로는 못 잡음).</li>
   </ol>
   <p class="note">PAINS에서 평소 쓰던 집안 규칙(빽도로 골인 처리 등)이 있으면 판 시작 전에 정하고 그대로 씁니다.</p>
  </div>
@@ -269,11 +269,11 @@ body.wait #side button:not([data-a=info]):not([data-a=peek]),body.wait #screen b
   <div class="scroll"><table>
    <thead><tr><th>진행자 윷</th><th>등급</th><th>확률(대략)</th></tr></thead>
    <tbody>
-    <tr><td>도</td><td><span class="chip S">실버</span></td><td>약 19%</td></tr>
-    <tr><td>개, 윷, 모</td><td><span class="chip G">골드</span></td><td>약 50%</td></tr>
-    <tr><td>걸, 빽도</td><td><span class="chip P">프리즘</span></td><td>약 31%</td></tr>
+    <tr><td>도, 모, 빽도</td><td><span class="chip S">실버</span></td><td>약 31%</td></tr>
+    <tr><td>개, 윷</td><td><span class="chip G">골드</span></td><td>약 44%</td></tr>
+    <tr><td>걸</td><td><span class="chip P">프리즘</span></td><td>약 25%</td></tr>
    </tbody></table></div>
-  <p class="note">윷가락 네 개가 반반으로 뒤집힌다고 보고 계산한 값이고, 랜덤 던지기도 이 확률을 따릅니다. 실제 윷은 평평한 면이 더 자주 나와서 실버가 더 줄고 프리즘이 조금 늘어납니다(대략 12%, 50%, 38%). 증바람 관측치(대략 실버 30%, 골드 45%, 프리즘 25%)보다 골드와 프리즘을 늘렸습니다.</p>
+  <p class="note">윷가락 네 개가 반반으로 뒤집힌다고 보고 계산한 값이고, 랜덤 던지기도 이 확률을 따릅니다. 실제 윷은 평평한 면이 더 자주 나와서 실버가 줄고 프리즘이 늘어납니다(대략 18%, 48%, 35%). 증바람 관측치(대략 실버 30%, 골드 45%, 프리즘 25%)에 맞췄습니다.</p>
   <p><b>다시 던지기 없음</b>: 등급 윷은 한 번 나온 결과를 그대로 씁니다. 다시 던지기는 다시 던지기 증강을 가진 팀만 보드판에서 씁니다.</p>
   <p>등급별 성격: 실버는 작은 수치 보정, 골드는 플레이 방식을 바꾸는 카드, 프리즘은 판을 뒤집는 카드와 퀘스트입니다.</p>
  </div>
@@ -288,7 +288,7 @@ body.wait #side button:not([data-a=info]):not([data-a=peek]),body.wait #screen b
  <div>
   <h3 style="margin-top:0">연속 잡힘 보호</h3>
   <p>한 라운드에 말이 두 번 잡힌 팀은 자기 다음 턴이 끝날 때까지 잡히지 않습니다. 증바람에서 군중 제어를 계속 받으면 잠시 면역이 되는 규칙(콤보 브레이커)을 옮겼습니다. 연달아 얻어맞은 팀에게 한 턴 숨 쉴 틈을 줍니다.</p>
-  <p><b>퀘스트 예외</b>: 퀘스트 승리 조건을 채우는 중인 말(방의 왕으로 방에 선 말)에는 방석, 등껍질, 부활 토큰, 무적 결계, 연속 잡힘 보호가 통하지 않습니다. 대신 방에 내 말이 2개 이상 업혀 있으면 잡혀도 왕 1개는 방에 남습니다.</p>
+  <p><b>퀘스트 예외</b>: 퀘스트 승리 조건을 채우는 중인 말(방의 왕으로 방에 선 말)에는 방석, 등껍질, 부활 토큰, 무적 결계, 연속 잡힘 보호, 전진 무적, 전운보초가 통하지 않습니다. 대신 방에 내 말이 2개 이상 업혀 있으면 잡혀도 왕 1개는 방에 남습니다.</p>
  </div>
 </div></section>
 
@@ -331,7 +331,7 @@ body.wait #side button:not([data-a=info]):not([data-a=peek]),body.wait #screen b
 
 <section class="band" id="cards"><div class="wrap">
  <h2>증강 카드 전체</h2>
- <p>실버 8장, 골드 12장, 프리즘 13장입니다. 인쇄해서 카드로 써도 되고, 콘솔에서 뽑아도 됩니다.</p>
+ <p>실버 8장, 골드 12장, 프리즘 15장입니다. 인쇄해서 카드로 써도 되고, 콘솔에서 뽑아도 됩니다.</p>
  <div id="catalog"></div>
 </div></section>
 
@@ -374,16 +374,18 @@ const A=[
 {id:'g9',t:'G',n:'변환: 프리즘',s:'도박',x:'받으면 무작위 프리즘 증강 1장으로 바뀐다.'},
 {id:'g12',t:'G',n:'퀘스트: 금 뒤집개',s:'사냥',x:'퀘스트: 받은 뒤 잡기 3번. 보상: 매 턴 첫 던지기 1칸 더.'},
 {id:'g13',t:'G',n:'퀘스트: 두 번째 심장',s:'도박',x:'퀘스트: 모루를 쓰지 않고 5개 모은다. 보상: 모루 5개를 내고 무작위 프리즘 1장.'},
-{id:'g16',t:'G',n:'대격변',s:'도박',x:'받자마자 우리 말 전부(대기석 포함, 골인한 말 제외)를 판 위 무작위 칸으로 흩뿌린다. 업힌 말도 따로 흩어진다. 상대 말이나 상대 함정이 있는 칸에는 떨어지지 않고 잡기도 없다. 말마다 2% 확률로 대기석으로 돌아간다. 거인은 바깥 길에만 떨어진다. 방의 왕 도전 중인 말이 방을 떠나면 도전이 끝난다.'},
+{id:'g17',t:'G',n:'전운보초',s:'철벽',x:'대기석에서 판으로 올린 말은 내 다음 턴이 끝날 때까지 잡히지 않는다(그 말이 있는 칸은 업힌 말까지 함께). 상대는 그 칸에 멈출 수 없고, 함정을 밟으면 함정만 사라진다.'},
+{id:'g16',t:'P',n:'대격변',s:'도박',x:'받자마자 우리 말 전부(대기석 포함, 골인한 말 제외)를 판 위 무작위 칸으로 흩뿌린다. 업힌 말도 따로 흩어진다. 상대 말이나 상대 함정이 있는 칸에는 떨어지지 않고 잡기도 없다. 말마다 2% 확률로 대기석으로 돌아간다. 거인은 바깥 길에만 떨어진다. 방의 왕 도전 중인 말이 방을 떠나면 도전이 끝난다.'},
 {id:'g15',t:'G',n:'상급 전진',s:'질주',x:'받자마자 내 말 전부(대기석 포함) 2칸 앞으로. 그 뒤 내 다음 턴이 끝날 때까지 우리 말은 잡히지 않는다. 전진으로 잡기는 되지만 추가 던지기는 없다. 방의 왕은 그대로.'},
 {id:'g14',t:'G',n:'EMP',s:'',x:'1번, 내 턴에 발동. 상대 팀 모루를 모두 없애고, 그 팀은 다음 턴 동안 증강이 꺼진다. 그동안 그 팀 함정은 밟아도 함정만 사라진다. 이미 정한 거인·꼬마는 그대로.'},
 {id:'p1',t:'P',n:'판도라의 상자',s:'도박',x:'무작위 프리즘 1장을 받고, 가진 증강도 전부 무작위 프리즘으로 바뀐다(역발상은 남음).'},
 {id:'p2',t:'P',n:'혼돈 변환',s:'도박',x:'등급까지 무작위인 증강 2장을 받는다. 이번 화면의 다른 후보는 사라진다.'},
 {id:'p3',t:'P',n:'기본으로 돌아가기',s:'질주',x:'움직일 때마다 1칸 더 · 1칸 덜 · 그대로 중에서 고른다(빽도 빼고, 최소 1칸). 대가: 윷·모가 나와도 추가 던지기 없음.'},
-{id:'p4',t:'P',n:'거인',s:'철벽',x:'내 말 하나가 거인이 된다(골인하면 내 턴에 새로 정함). 잡히지 않고(상대 거인이 내 칸에 멈추면 잡힘), 멈춘 칸 앞뒤 칸(갈림길이면 이어진 칸 모두)의 상대 말까지 잡는다. 대가: 지름길·업기 불가, 내 말이 있는 칸에 못 멈춤. 윷·모로 못 움직인다.'},
-{id:'p5',t:'P',n:'꼬마 자객',s:'사냥',x:'내 말 하나가 꼬마가 된다(골인하면 내 턴에 새로 정함). 지나가는 칸의 상대 말도 잡는다. 모로는 못 움직인다.'},
+{id:'p4',t:'P',n:'거인',s:'철벽',x:'내 말 하나가 거인이 된다(골인하면 내 턴에 새로 정함). 잡히지 않고(상대 거인이나 말 셋 이상 업힌 묶음이 내 칸에 멈추면 잡힘), 멈춘 칸 앞뒤 칸(갈림길이면 이어진 칸 모두)의 상대 말까지 잡는다. 대가: 지름길·업기 불가, 내 말이 있는 칸에 못 멈춤. 윷·모로 못 움직인다(골인 안 한 내 말이 거인 하나뿐이면 윷·모도 된다).'},
+{id:'p5',t:'P',n:'꼬마 자객',s:'사냥',x:'내 말 하나가 꼬마가 된다(골인하면 내 턴에 새로 정함). 지나가는 칸의 상대 말도 잡는다.'},
 {id:'p8',t:'P',n:'퀘스트: 방의 왕',s:'철벽',x:'퀘스트 승리: 내 말이 방에 멈춘 뒤 내 턴 5번을 버티면 승리. 방에 내 말이 있으면 턴마다 모루 1개. 2개 이상 업혀 있으면 잡혀도 왕 1개는 남는다. 왕에는 방석 같은 보호가 안 통한다.'},
 {id:'p9',t:'P',n:'퀘스트: 사냥꾼',s:'사냥',x:'퀘스트 승리: 받은 뒤 킬 10(잡은 상대 말 10개)이면 승리. 내 말이 멈출 때 바로 앞 칸의 상대 말도 잡는다.'},
+{id:'p16',t:'P',n:'어벤져스',s:'사냥',x:'우리 말을 잡은 상대 말에 표적이 붙는다. 표적 말을 우리가 잡으면, 그 말에게 잡혔던 수만큼 우리 말이 대기석에서 그 칸으로 바로 부활한다(대기석에 있는 만큼, 거인은 부활하지 않고 거인 칸이면 부활 없음). 표적은 그 말이 잡히거나 골인하거나 대기석에서 다시 나오면 사라진다.'},
 {id:'p13',t:'P',n:'무적 결계',s:'철벽',x:'상대 공격을 3번 막는다. 모든 잡기(거인·꼬마·사냥꾼 포함), 함정, 눈덩이, 자리 바꾸기, EMP. 한 번 이동에 여러 칸을 맞아도 1번으로 친다. 방의 왕은 못 지킨다.'},
 {id:'p14',t:'P',n:'최상급 전진',s:'질주',x:'받자마자 내 말 전부(대기석 포함) 3칸 앞으로. 그 뒤 내 다음 턴이 끝날 때까지 우리 말은 잡히지 않는다. 전진으로 잡기는 되지만 추가 던지기는 없다. 방의 왕은 그대로.'},
 {id:'p15',t:'P',n:'역발상',s:'도박',x:'고른 순간부터 우리 팀 말만 판을 거꾸로 돈다(판 위 말은 방향만 바뀜, 새 말은 참먹이 왼쪽 칸으로 출발). 빽도가 나오면 역역발상! 모로 친다. 무작위로는 얻지도 잃지도 않는다.'},
@@ -419,7 +421,7 @@ const L=[
 ['증강 세트(2026년 초 도입, 같은 해 삭제)','세트 규칙(선택)']];
 
 const tn={S:'실버',G:'골드',P:'프리즘'};
-const RES={'도':'S','개':'G','윷':'G','모':'G','걸':'P','빽도':'P'};
+const RES={'도':'S','모':'S','빽도':'S','개':'G','윷':'G','걸':'P'};
 const YT=['도','개','걸','윷','모','빽도'];
 const $=id=>document.getElementById(id);
 const TC=['var(--r)','var(--b)','var(--g)'];
@@ -434,8 +436,8 @@ const fresh=(np=4)=>({round:1,head:null,sets:false,scr:{},hand:null,tab:0,msg:''
 let st;
 const start=d=>{st=d&&d.teams?d:null;if(!st){try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){st=null}}if(!st||!st.teams)st=fresh();if(!st.pc){st.np=st.np||3;st.pc=mkPc(st.np)}st.g=Object.assign(freshG(),st.g||{});if(!st.traps)st.traps=[];if(!st.photo)st.photo=PHOTO();st.photo=Object.fromEntries(Object.entries(PHOTO()).map(([k,d])=>{const v=st.photo[k];return[k,Array.isArray(v)?v:[0,1,2].map(j=>v===j?1:0)]}));if(st.head==='hacker')st.head=null;if(st.hand&&st.hand.cards.some(c=>!byId(c.id)))st.hand=null;st.teams.forEach(t=>{t.aug=t.aug.filter(id=>byId(id))});st.g.acts=(st.g.acts||[]).filter(x=>x.type==='photo'||byId(x.type));if(st.g.act&&!byId(st.g.act.type))st.g.act=null;st.pc.forEach(tm=>tm.forEach(p=>{delete p.fake}));st.teams.forEach(t=>{t.used=t.used||{};t.cAt=t.cAt||{};if(t.kill===undefined)t.kill=t.catch||0;if(t.death===undefined)t.death=0});st.pc.forEach(tm=>tm.forEach((p,i)=>{if(p.i===undefined)p.i=i}));render()};
 
-const IC={chaos:'M12 2l1.8 5.5L19 5l-2.6 5 5.6 2-5.6 2 2.6 5-5.2-2.5L12 22l-1.8-5.5L5 19l2.6-5L2 12l5.6-2L5 5l5.2 2.5z',adv:'M6 12l6-6 6 6M6 19l6-6 6 6',rev:'M4 8h14l-3-3M20 16H6l3 3',flame:'M12 3c.5 3.5 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.6 1.6-4 2.4-6 .9 1 1.6 2.2 1.6 3.6 1.3-1.7 1.4-4.6 1-8.1z',flag:'M6 21V4M6 4h11l-2.5 4L17 12H6',anvil:'M3 7h14c0 3-2 4.5-5 4.5V15h3v3H7v-3h3v-3.5C6 11.5 3 10 3 7zM17 7h3',redo:'M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5',shield:'M12 3l8 3v6c0 4.8-3.4 7.8-8 9-4.6-1.2-8-4.2-8-9V6z',uturn:'M9 15L4 10l5-5M4 10h10a5.5 5.5 0 0 1 0 11h-3',eye:'M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z',chev:'M4 6l6 6-6 6M12 6l6 6-6 6',home:'M4 11l8-7 8 7v9H4zM9 20v-5h6v5',stack:'M5 8a7 3 0 1 0 14 0A7 3 0 1 0 5 8zM5 8v4c0 1.7 3.1 3 7 3s7-1.3 7-3V8M5 12v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4',swords:'M4 4l11 11M15 15l-2.5 2.5M15 15l2.5-2.5M20 4L9 15M9 15l2.5 2.5M9 15l-2.5-2.5M4 20l3-3M20 20l-3-3',diag:'M5 19L19 5M10 5h9v9',scis:'M9 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM8.2 7.8L20 18M8.2 16.2L20 6',counter:'M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4',target:'M12 2v5M12 17v5M2 12h5M17 12h5M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',cannon:'M3 15l11-6 3 5-11 5zM15 9l5-3M8 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',fork:'M12 21v-8M12 13L6 5M12 13l6-8M6 5v4M6 5h4M18 5v4M18 5h-4',trap:'M5 5l14 14M19 5L5 19',portal:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',prism:'M12 3l8 9-8 9-8-9zM4 12h16M12 3v18',coin:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 6.5v11M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5',blade:'M4 20L18 6l2-2-1 4-13 13zM7 14l3 3',trophy:'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8',heart:'M12 20s-8-4.7-8-10.5A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.5C20 15.3 12 20 12 20z',bolt:'M13 2L4 14h7l-1 8 9-12h-7z',box:'M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9',dice:'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8.5 8.5h.01M15.5 15.5h.01M15.5 8.5h.01M8.5 15.5h.01M12 12h.01',pm:'M12 3v8M8 7h8M8 18h8',giant:'M12 3l9 17H3zM12 10v4M12 17h.01',dagger:'M12 2l2 10h-4zM7 13h10M12 13v8',flask:'M9 3h6M10 3v6l-5 10.5c-.4.8.2 1.5 1 1.5h12c.8 0 1.4-.7 1-1.5L14 9V3M7 15h10',mask:'M4 6c3 1.2 13 1.2 16 0 0 8-3 13-8 13S4 14 4 6zM8 10.5h2.5M13.5 10.5H16M9 15c2 1.2 4 1.2 6 0',crown:'M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z',snow:'M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9 4l3 2 3-2M9 20l3-2 3 2',swap:'M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7',hexs:'M12 2l9 5v10l-9 5-9-5V7zM12 7.5l5 2.8v3.4l-5 2.8-5-2.8v-3.4z',cheer:'M3 10v4h4l7 5V5L7 10zM17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11',paw:'M8 17c0-2.5 2-4.5 4-4.5s4 2 4 4.5c0 1.7-1.6 2.5-4 2.5s-4-.8-4-2.5zM6.5 12a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2zM17.5 12a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2zM10 8a1.6 1.6 0 1 0 0-3.2A1.6 1.6 0 0 0 10 8zM14 8a1.6 1.6 0 1 0 0-3.2A1.6 1.6 0 0 0 14 8z'};
-const MK={s1:'flame',s2:'flag',s3:'anvil',s4:'redo',s5:'shield',s6:'uturn',s7:'paw',s8:'eye',s9:'cheer',s10:'chev',s11:'home',s12:'stack',g1:'swords',g2:'diag',g3:'scis',g4:'counter',g5:'cannon',g6:'fork',g7:'trap',g8:'portal',g9:'prism',g10:'coin',g11:'blade',g12:'trophy',g13:'heart',g14:'bolt',p1:'box',p2:'dice',p3:'pm',p4:'giant',p5:'dagger',p6:'flask',p7:'mask',p8:'crown',s13:'adv',g15:'adv',g16:'chaos',p14:'adv',p15:'rev',p9:'target',p11:'snow',p12:'swap',p13:'hexs'};
+const IC={guard:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',aveng:'M12 2v6M12 16v6M2 12h6M16 12h6M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8',chaos:'M12 2l1.8 5.5L19 5l-2.6 5 5.6 2-5.6 2 2.6 5-5.2-2.5L12 22l-1.8-5.5L5 19l2.6-5L2 12l5.6-2L5 5l5.2 2.5z',adv:'M6 12l6-6 6 6M6 19l6-6 6 6',rev:'M4 8h14l-3-3M20 16H6l3 3',flame:'M12 3c.5 3.5 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.6 1.6-4 2.4-6 .9 1 1.6 2.2 1.6 3.6 1.3-1.7 1.4-4.6 1-8.1z',flag:'M6 21V4M6 4h11l-2.5 4L17 12H6',anvil:'M3 7h14c0 3-2 4.5-5 4.5V15h3v3H7v-3h3v-3.5C6 11.5 3 10 3 7zM17 7h3',redo:'M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5',shield:'M12 3l8 3v6c0 4.8-3.4 7.8-8 9-4.6-1.2-8-4.2-8-9V6z',uturn:'M9 15L4 10l5-5M4 10h10a5.5 5.5 0 0 1 0 11h-3',eye:'M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z',chev:'M4 6l6 6-6 6M12 6l6 6-6 6',home:'M4 11l8-7 8 7v9H4zM9 20v-5h6v5',stack:'M5 8a7 3 0 1 0 14 0A7 3 0 1 0 5 8zM5 8v4c0 1.7 3.1 3 7 3s7-1.3 7-3V8M5 12v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4',swords:'M4 4l11 11M15 15l-2.5 2.5M15 15l2.5-2.5M20 4L9 15M9 15l2.5 2.5M9 15l-2.5-2.5M4 20l3-3M20 20l-3-3',diag:'M5 19L19 5M10 5h9v9',scis:'M9 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM8.2 7.8L20 18M8.2 16.2L20 6',counter:'M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4',target:'M12 2v5M12 17v5M2 12h5M17 12h5M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',cannon:'M3 15l11-6 3 5-11 5zM15 9l5-3M8 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',fork:'M12 21v-8M12 13L6 5M12 13l6-8M6 5v4M6 5h4M18 5v4M18 5h-4',trap:'M5 5l14 14M19 5L5 19',portal:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',prism:'M12 3l8 9-8 9-8-9zM4 12h16M12 3v18',coin:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 6.5v11M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5',blade:'M4 20L18 6l2-2-1 4-13 13zM7 14l3 3',trophy:'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8',heart:'M12 20s-8-4.7-8-10.5A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.5C20 15.3 12 20 12 20z',bolt:'M13 2L4 14h7l-1 8 9-12h-7z',box:'M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9',dice:'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8.5 8.5h.01M15.5 15.5h.01M15.5 8.5h.01M8.5 15.5h.01M12 12h.01',pm:'M12 3v8M8 7h8M8 18h8',giant:'M12 3l9 17H3zM12 10v4M12 17h.01',dagger:'M12 2l2 10h-4zM7 13h10M12 13v8',flask:'M9 3h6M10 3v6l-5 10.5c-.4.8.2 1.5 1 1.5h12c.8 0 1.4-.7 1-1.5L14 9V3M7 15h10',mask:'M4 6c3 1.2 13 1.2 16 0 0 8-3 13-8 13S4 14 4 6zM8 10.5h2.5M13.5 10.5H16M9 15c2 1.2 4 1.2 6 0',crown:'M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z',snow:'M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9 4l3 2 3-2M9 20l3-2 3 2',swap:'M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7',hexs:'M12 2l9 5v10l-9 5-9-5V7zM12 7.5l5 2.8v3.4l-5 2.8-5-2.8v-3.4z',cheer:'M3 10v4h4l7 5V5L7 10zM17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11',paw:'M8 17c0-2.5 2-4.5 4-4.5s4 2 4 4.5c0 1.7-1.6 2.5-4 2.5s-4-.8-4-2.5zM6.5 12a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2zM17.5 12a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2zM10 8a1.6 1.6 0 1 0 0-3.2A1.6 1.6 0 0 0 10 8zM14 8a1.6 1.6 0 1 0 0-3.2A1.6 1.6 0 0 0 14 8z'};
+const MK={s1:'flame',s2:'flag',s3:'anvil',s4:'redo',s5:'shield',s6:'uturn',s7:'paw',s8:'eye',s9:'cheer',s10:'chev',s11:'home',s12:'stack',g1:'swords',g2:'diag',g3:'scis',g4:'counter',g5:'cannon',g6:'fork',g7:'trap',g8:'portal',g9:'prism',g10:'coin',g11:'blade',g12:'trophy',g13:'heart',g14:'bolt',p1:'box',p2:'dice',p3:'pm',p4:'giant',p5:'dagger',p6:'flask',p7:'mask',p8:'crown',s13:'adv',g15:'adv',g16:'chaos',g17:'guard',p16:'aveng',p14:'adv',p15:'rev',p9:'target',p11:'snow',p12:'swap',p13:'hexs'};
 const gem=id=>`<span class="gem"><i><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="${IC[MK[id]]||IC.star}"/></svg></i></span>`;
 function augCard(id,o={}){const a=byId(id),btn=o.pick!==undefined;
  return`<${btn?'button':'div'} class="aug t${a.t}${o.fresh?' new':''}"${btn?` data-a="pick" data-v="${o.pick}"`:''}><span class="in">${gem(id)}<span class="tn">${tn[a.t]}${a.s&&st&&st.sets&&!o.cat?' · '+a.s:''}</span><span class="nm">${esc(a.n)}</span><span class="tx">${esc(a.x)}</span>${o.stk?'<span class="stk">스티커: 고르면 모루 2</span>':''}${o.cat?`<span class="note">${a.s?'세트 '+a.s:'세트 없음'}</span>`:''}</span></${btn?'button':'div'}>`}
@@ -528,13 +530,15 @@ function shielded(j,k,ga){
  if(ps.some(p=>p.giant)&&!ga)return true;
  const t=st.teams[j];
  if(k==='c'&&has(j,'p8')&&t.king&&ps.some(p=>p.i===t.king.i))return false;
+ if(ps.some(p=>p.sv))return true;
  if(st.g.prot[j])return true;
  if(st.g.adv&&st.g.adv[j])return true;
  if(k==='c'&&has(j,'s11'))return true;
  return false;
 }
+function whyBlocked(ti,k,ms){const G=st.g,ga=ms.some(p=>p.giant)||ms.length>=3;for(const j of [0,1,2]){if(j===ti||!live(j))continue;const ps=st.pc[j].filter(p=>p.pos===k);if(!ps.length||!shielded(j,k,ga))continue;if(ps.some(p=>p.sv))return'무적';if(ps.some(p=>p.giant)&&!ga)return'거인';if(G.prot[j])return'보호 중';if(G.adv&&G.adv[j])return'전진 무적';if(k==='c'&&has(j,'s11'))return'방석'}return'업기 불가'}
 function blockedFor(ti,k,ms){
- const ga=ms.some(p=>p.giant);if([0,1,2].some(j=>j!==ti&&live(j)&&shielded(j,k,ga)))return true;
+ const ga=ms.some(p=>p.giant)||ms.length>=3;if([0,1,2].some(j=>j!==ti&&live(j)&&shielded(j,k,ga)))return true;
  const others=st.pc[ti].filter(p=>p.pos===k&&!ms.includes(p));
  if(others.length&&(ms.some(p=>p.giant)||others.some(p=>p.giant)))return true;
  return false;
@@ -549,6 +553,7 @@ function resolveHit(ti,j,vs,ms,node,lbl,blk){
  const tj=st.teams[j],U=tj.used;
  const king=node==='c'&&tj.king&&vs.some(p=>p.i===tj.king.i);
  if(vs.some(p=>p.fake)&&!U.p7&&!ms.some(p=>p.giant)&&!(ms.length&&imm(ti)&&(useImm(ti,'가짜 말 반격'),1))){U.p7=1;if(!ms.length){glog(`${tname(j)} 광대의 속임수! 가짜 말이라 ${tname(ti)} 공격이 빗나갔습니다`);return'miss'}ms.forEach(p=>{p.pos='h';p.via=null;p.ret=false});glog(`${tname(j)} 광대의 속임수! 가짜 말이었습니다. ${tname(ti)} 말 ${ms.length}개가 대기석으로`);catchEvent(j,[{j:ti,n:ms.length}],false);return'rev'}
+ if(king&&imm(j))glog(`${tname(j)}: 방의 왕이라 무적 결계가 막지 못함`);
  if(!king){
   if(has(j,'s5')&&!U.s5){U.s5=1;glog(`${tname(j)}: 두꺼운 등껍질로 잡기 무효`);return 0}
   if(setc(j,'철벽')>=2&&!U.set2){U.set2=1;glog(`${tname(j)}: 철벽 세트로 잡기 무효`);return 0}
@@ -559,14 +564,16 @@ function resolveHit(ti,j,vs,ms,node,lbl,blk){
  let sent=vs;if((has(j,'g3')||setc(j,'철벽')>=3)&&vs.length>1){sent=[(node==='c'&&tj.king&&vs.filter(p=>p.i!==tj.king.i).pop())||vs[vs.length-1]];glog(`${tname(j)}: 철벽 세트, 1개만 대기석으로`)}
  else if(node==='c'&&has(j,'p8')&&vs.length>1){const keep=vs.find(p=>tj.king&&p.i===tj.king.i)||vs[0];sent=vs.filter(p=>p!==keep);glog(`${tname(j)}: 방의 왕, 말 1개는 방에 남음`)}
  sent.forEach(p=>{p.pos='h';p.via=null;p.ret=false});
+ let rv=0;sent.forEach(p=>{if(p.tg&&p.tg[ti])rv=Math.max(rv,p.tg[ti]);delete p.tg});
+ if(rv&&has(ti,'p16')){if(st.pc[ti].some(q=>q.pos===node&&q.giant))glog(`${tname(ti)}: 어벤져스 표적을 잡았지만 거인 칸이라 부활 못 함`);else{const ref=st.pc[ti].find(q=>q.pos===node),hs=st.pc[ti].filter(q=>q.pos==='h'&&!q.giant).slice(0,rv);hs.forEach(q=>{q.pos=node;q.via=ref?ref.via:viaOf(node);q.ret=ref?ref.ret:node==='o0'&&!own(ti,'p15')});if(hs.length){glog(`${tname(ti)}: 어벤져스! 표적을 잡아 우리 말 ${hs.length}개가 그 자리에서 부활`);fxAdd(ti,[{t:'어벤져스',s:`${tname(ti)} · 말 ${hs.length}개 부활`}])}}}
  return sent.length;
 }
-function catchEvent(ci,victims,own){
+function catchEvent(ci,victims,own,ms){
  const G=st.g,t=st.teams[ci];t.catch++;
  let bonus=has(ci,'g1')?2:1;if(setc(ci,'사냥')>=3)bonus++;
  let mo=0;if(has(ci,'s7'))mo++;if(setc(ci,'사냥')>=2)mo++;if(st.head==='bounty')mo++;
  victims.forEach(v=>{
-  const tj=st.teams[v.j];tj.moru++;tj.death=(tj.death||0)+v.n;t.kill=(t.kill||0)+v.n;tj.stk=0;
+  const tj=st.teams[v.j];tj.moru++;tj.death=(tj.death||0)+v.n;t.kill=(t.kill||0)+v.n;tj.stk=0;if(ms&&has(v.j,'p16'))ms.filter(p=>p.pos!=='h'&&p.pos!=='d').slice(0,1).forEach(p=>{p.tg=p.tg||{};p.tg[v.j]=(p.tg[v.j]||0)+v.n});
   if(has(ci,'g11')&&t.lastBy===v.j){mo+=2;glog(`${t.n}: 복수의 칼날 모루 +2`)}
   tj.lastBy=ci;
   const cr=G.cr[v.j];if(cr.r!==st.round){cr.r=st.round;cr.n=0}cr.n++;
@@ -581,9 +588,9 @@ function catchEvent(ci,victims,own){
  const sum=victims.reduce((a,v)=>a+v.n,0),key=st.round+'-'+(G.tn||0);G.mk=G.mk||{};const m=G.mk[ci]&&G.mk[ci].k===key?G.mk[ci]:(G.mk[ci]={k:key,n:0});m.n+=sum;t.stk=(t.stk||0)+sum;
  const FL=[{t:['','처치','더블킬','트리플킬','쿼드라킬'][m.n]||'펜타킬',s:`${t.n} · 말 ${sum}개 잡음`}];
  if(t.stk>=5)FL.push({t:'미쳐 날뛰고 있습니다',s:`${t.n} · 안 잡히고 연속 ${t.stk}킬`});
- if([0,1,2].every(j=>j===ci||!live(j)||!st.pc[j].some(p=>p.pos!=='h'&&p.pos!=='d')))FL.push({t:'전원 처치',s:`${t.n} · 판 위에 상대 말이 하나도 없음`});
+ if(m.n>=2&&[0,1,2].every(j=>j===ci||!live(j)||!st.pc[j].some(p=>p.pos!=='h'&&p.pos!=='d')))FL.push({t:'전원 처치',s:`${t.n} · 판 위에 상대 말이 하나도 없음`});
  if(m.n>1||FL.length>1)glog(`${t.n}: ${FL.map(x=>x.t).join(' · ')}`);
- if(fxOpen&&st.fx&&st.fx.id===fxOpen)FL.forEach(x=>st.fx.a.push(Object.assign({c:ci},x)));else{st.fx={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:Date.now(),c:ci,a:FL};fxOpen=st.fx.id;queueMicrotask(()=>{fxOpen=null})}
+ fxAdd(ci,FL);
  if(has(ci,'p9')&&(t.kill||0)-(t.cAt.p9||0)>=10)questWin(ci,'사냥꾼');
 }
 function photoPass(ti,cells){
@@ -592,18 +599,18 @@ function photoPass(ti,cells){
 }
 function kidPath(ti,ms,path,own){if(!ms.some(p=>p.kid)||!path||!path.length)return;const G=st.g,vic=[],blk=new Set();
  for(const nd of [...new Set(path)]){if(nd==='goal'||nd==='h')continue;for(let j=0;j<3;j++){if(j===ti||!live(j))continue;const vs=st.pc[j].filter(p=>p.pos===nd);if(!vs.length||shielded(j,nd)||(G.adv&&G.adv[j]))continue;const r=resolveHit(ti,j,vs,ms,nd,undefined,blk);if(r==='rev'){if(vic.length)catchEvent(ti,vic,false);return'rev'}if(r>0){const e=vic.find(x=>x.j===j);e?e.n+=r:vic.push({j,n:r})}}}
- if(vic.length)catchEvent(ti,vic,own)}
+ if(vic.length)catchEvent(ti,vic,own,ms)}
 function arrive(ti,k,ms,path,own){
  const G=st.g,t=st.teams[ti];
  const tr=st.traps.findIndex(x=>x.k===k&&x.ti!==ti);
- if(tr>=0&&G.adv&&G.adv[ti]){const o=st.traps[tr].ti;st.traps.splice(tr,1);glog(`${tname(ti)} 전진 무적이라 ${tname(o)} 함정만 사라짐`)}
+ if(tr>=0&&(G.adv&&G.adv[ti]||ms.some(p=>p.sv))){const o=st.traps[tr].ti;st.traps.splice(tr,1);glog(`${tname(ti)} 무적이라 ${tname(o)} 함정만 사라짐`)}
  else if(tr>=0&&G.emp&&G.emp[st.traps[tr].ti]){const o=st.traps[tr].ti;st.traps.splice(tr,1);glog(`${tname(o)} 함정이 EMP로 꺼져 있어 함정만 사라짐`)}
  else if(tr>=0&&!ms.some(p=>p.giant)&&imm(ti)){st.traps.splice(tr,1);useImm(ti,'함정')}
  else if(tr>=0&&!ms.some(p=>p.giant)){const o=st.traps[tr].ti;st.traps.splice(tr,1);ms.forEach(p=>{p.pos='h';p.via=null;p.ret=false});glog(`${t.n} 말 ${ms.length}개가 ${tname(o)} 함정에 걸려 대기석으로`);catchEvent(o,[{j:ti,n:ms.length}],false);return}
  let nodes=[k];if(ms.some(p=>p.kid))nodes=nodes.concat(path);if(has(ti,'p9'))nodes=nodes.concat((t.aug.includes('p15')?ropts:opts)(k,ms[0].via,true,ms.some(p=>p.giant),false).map(x=>x[0]).filter(x=>x!=='goal'&&x!=='h'));if(ms.some(p=>p.giant))nodes=nodes.concat(ADJ(k));nodes=[...new Set(nodes)];
  const vic=[],blk=new Set();
  for(const nd of nodes){for(let j=0;j<3;j++){if(j===ti||!live(j))continue;const vs=st.pc[j].filter(p=>p.pos===nd);if(!vs.length||(nd!==k&&shielded(j,nd))||(G.adv&&G.adv[j]))continue;const r=resolveHit(ti,j,vs,ms,nd,undefined,blk);if(r==='rev'){if(vic.length)catchEvent(ti,vic,false);return}if(r>0){const e=vic.find(x=>x.j===j);e?e.n+=r:vic.push({j,n:r})}}}
- if(vic.length)catchEvent(ti,vic,own);
+ if(vic.length)catchEvent(ti,vic,own,ms);
  if(['o5','o10','o15'].includes(k)&&has(ti,'g10')){t.moru++;glog(`${t.n}: 모서리 수금 모루 +1`)}
  if(k==='c'){
   if(st.head==='disco'){G.disco=(G.disco||0)+1;glog(`디스코 볼 ${G.disco}/5`);if(G.disco>=5){G.disco=0;st.teams.forEach(x=>x.moru+=2);glog('디스코 볼이 터졌습니다! 모든 팀 모루 +2')}}
@@ -617,6 +624,7 @@ function nextTurn(){
  if(live(ti)&&t.king){const kp=st.pc[ti].find(p=>p.i===t.king.i);if(kp&&kp.pos==='c'){if(t.king.fresh)t.king.fresh=0;else{t.king.cnt++;glog(`${t.n}: 방의 왕 ${t.king.cnt}/5`);if(t.king.cnt>=5)questWin(ti,'방의 왕')}}else t.king=null}
  if(G.prot[ti]){G.prot[ti]=false;glog(`${t.n}: 연속 잡힘 보호 끝`)}
  if(G.adv&&G.adv[ti]){if(G.adv[ti]===2)G.adv[ti]=1;else{delete G.adv[ti];glog(`${t.n}: 전진 무적 끝`)}}
+ st.pc[ti].forEach(p=>{if(p.sv){if(p.sv===2)p.sv=1;else delete p.sv}});
  G.q=[];G.left=1;G.ci=0;G.sel=null;G.mu=false;G.mp=null;G.nos=false;G.mad=null;G.thrown=0;G.last=-1;G.act=null;G.shown='';
  for(let k=1;k<=3;k++){const j=(ti+k)%3;if(live(j)){if(j<=ti){st.round=Math.min(40,st.round+1);st.msg='';st.warn=false;st.hand=null}G.turn=j;return}}
  G.left=0;
@@ -646,24 +654,24 @@ function moveOpts(){
  const G=st.g,c=G.q[G.ci];if(!c||G.sel===null||G.act)return[];
  const ti=G.turn,ms=movers(ti,G.sel);if(!ms.length)return[];
  if(c.ex&&G.sel===c.ex)return[];
- if(ms.some(p=>p.giant)&&(c.v==='윷'||c.v==='모'||c.src))return[];
- if(ms.some(p=>p.kid)&&(c.v==='모'||c.src==='모'))return[];
+ if(ms.some(p=>p.giant)&&(c.v==='윷'||c.v==='모'||c.src)&&st.pc[ti].filter(p=>p.pos!=='d').length>1)return[];
  const fromHome=G.sel[0]==='h',n=eff(c,ti,fromHome);
  if(n<0&&fromHome)return[];
  const rs=routes(fromHome?'h':G.sel,ms[0].via,n,ms.some(p=>p.giant)||G.nos,has(ti,'g2'),own(ti,'p15'));
- rs.forEach(r=>r.bl=r.pos!=='goal'&&blockedFor(ti,r.pos,ms));return rs;
+ rs.forEach(r=>{r.bl=r.pos!=='goal'&&blockedFor(ti,r.pos,ms);if(r.bl)r.why=whyBlocked(ti,r.pos,ms)});return rs;
 }
 function doMove(r){
  const G=st.g,ti=G.turn,c=G.q[G.ci];if(!r||r.bl||!c)return;save();
- const ms=movers(ti,G.sel),t=tname(ti),mn=eff(c,ti,G.sel[0]==='h'),lab=(c.fix?(c.v==='집념'?'집념':'나눔'):c.v)+' '+(mn<0?'1칸 뒤로':mn+'칸');
+ const fh=String(G.sel)[0]==='h',ms=movers(ti,G.sel),t=tname(ti),mn=eff(c,ti,G.sel[0]==='h'),lab=(c.fix?(c.v==='집념'?'집념':'나눔'):c.v)+' '+(mn<0?'1칸 뒤로':mn+'칸');
  G.q.splice(G.ci,1);G.ci=0;G.sel=null;G.last=-1;G.nos=false;
  if(c.v==='개'&&!c.fix&&has(ti,'s10'))G.q.push({v:'집념',n:1,fix:1,ex:r.pos==='goal'?'':r.pos});
  photoPass(ti,(r.path||[]).concat([r.pos]));
- if(r.pos==='goal'){if(kidPath(ti,ms,r.path,true)!=='rev'){ms.forEach(p=>{p.pos='d';p.via=null;p.ret=false});glog(`${t}: ${lab}, 말 ${ms.length}개 골인`)}}
+ if(r.pos==='goal'){if(kidPath(ti,ms,r.path,true)!=='rev'){ms.forEach(p=>{p.pos='d';p.via=null;p.ret=false;delete p.sv;delete p.tg});glog(`${t}: ${lab}, 말 ${ms.length}개 골인`);fxAdd(ti,[{t:'골인',s:`${t} · 말 ${ms.length}개`}])}}
  else if(r.pos==='h'){ms.forEach(p=>{p.pos='h';p.via=null;p.ret=false});glog(`${t}: ${lab}, 말 ${ms.length}개 대기석으로`)}
  else{
   const ret=r.pos==='o0'&&!r.back&&!own(ti,'p15');
-  ms.forEach(p=>{p.pos=r.pos;p.via=r.via;p.ret=ret});
+  ms.forEach(p=>{p.pos=r.pos;p.via=r.via;p.ret=ret;if(fh)delete p.tg});
+  if(fh&&has(ti,'g17')){ms.forEach(p=>{p.sv=G.intr?1:2});glog(`${t}: 전운보초, 새 말이 다음 턴 끝까지 무적`)}
   const stack=st.pc[ti].filter(p=>p.pos===r.pos);stack.forEach(p=>{p.via=r.via;p.ret=ret});
   glog(`${t}: ${lab}${NAME[r.pos]?' → '+NAME[r.pos]:''}${stack.length>1?`, ${stack.length}개 업힘`:''}`);
   arrive(ti,r.pos,ms,r.path,true);
@@ -679,7 +687,7 @@ function cands(){
  if(a.type==='g5')return a.step===1?oppN:BR(a).filter(x=>x!=='h');
  if(a.type==='g8')return a.step===1?ownN.filter(k=>!st.pc[ti].some(p=>p.pos===k&&p.giant)):ownN.filter(k=>k!==a.from&&!st.pc[ti].some(p=>p.pos===k&&p.giant));
  if(a.type==='s12')return a.step===1?ownN.filter(k=>!st.pc[ti].some(p=>p.pos===k&&p.giant)&&ADJ(k).some(x=>ownN.includes(x))):ADJ(a.from).filter(k=>ownN.includes(k)&&!st.pc[ti].some(p=>p.pos===k&&p.giant));
- if(a.type==='p12')return a.step===1?ownN:oppN.filter(k=>![0,1,2].some(j=>j!==ti&&G.adv&&G.adv[j]&&st.pc[j].some(p=>p.pos===k)));
+ if(a.type==='p12')return a.step===1?ownN:oppN.filter(k=>![0,1,2].some(j=>j!==ti&&st.pc[j].some(p=>p.pos===k&&(p.sv||G.adv&&G.adv[j]))));
  if(a.type==='p11')return a.step===1?ownN.filter(k=>oppN.some(o=>inLine3(k,o))):oppN.filter(o=>inLine3(a.from,o)&&!st.teams.some((x,j)=>j!==ti&&live(j)&&shielded(j,o)));
  return[];
 }
@@ -769,10 +777,10 @@ function renderBoard(){
   st.traps.filter(t=>t.k===k).forEach(t=>{s+=`<path d="M${x+10} ${y-22}l8 8m0-8l-8 8" stroke="${TC[t.ti]}" stroke-width="3"/>`});
   if(st.head==='photo'&&k in st.photo){const[dx,dy]=PH[k];[0,1,2].filter(j=>live(j)&&!st.photo[k][j]).forEach((j,i)=>{s+=`<rect x="${x+dx+i*9}" y="${y+dy}" width="8" height="12" rx="1.5" fill="${TC[j]}" stroke="#f0e6d2" stroke-width=".8"/>`})}
   const here=pcs(k);here.forEach(([j,ps],i)=>{const ox=here.length>1?(i-(here.length-1)/2)*18:0,n=ps.length,gi=ps.some(p=>p.giant),ki=ps.some(p=>p.kid)&&n===1;const sel=(!G.man&&G.sel===k&&j===G.turn)||(G.man&&G.mp&&G.mp.pos===k&&G.mp.ti===j)||(G.act&&G.act.from===k&&j===G.act.ti);const r=gi?20:ki?12:16;
-   s+=`<circle cx="${x+ox}" cy="${y}" r="${r}" fill="${TC[j]}" stroke="${sel?'#0ac8b9':'#f0e6d2'}" stroke-width="${sel?5:2}"/>`;const lab=n>1?n:gi?'거':ki?'꼬':'';if(lab!=='')s+=`<text x="${x+ox}" y="${y+5}" text-anchor="middle" font-size="${n>1?17:13}" fill="#fff" style="stroke:none">${lab}</text>`});
+   s+=`<circle cx="${x+ox}" cy="${y}" r="${r}" fill="${TC[j]}" stroke="${sel?'#0ac8b9':'#f0e6d2'}" stroke-width="${sel?5:2}"/>`;if(ps.some(p=>p.sv))s+=`<circle cx="${x+ox}" cy="${y}" r="${r+4}" fill="none" stroke="#ffe08a" stroke-width="2.5"/>`;[0,1,2].filter(h=>h!==j&&live(h)&&own(h,'p16')&&ps.some(p=>p.tg&&p.tg[h])).forEach((h,ii)=>{const cx=x+ox+r*.8+ii*9,cy=y-r*.8;s+=`<circle cx="${cx}" cy="${cy}" r="6" fill="#0a1428" stroke="${TC[h]}" stroke-width="2"/><path d="M${cx-9} ${cy}h18M${cx} ${cy-9}v18" stroke="${TC[h]}" stroke-width="1.6"/>`});const lab=n>1?n:gi?'거':ki?'꼬':'';if(lab!=='')s+=`<text x="${x+ox}" y="${y+5}" text-anchor="middle" font-size="${n>1?17:13}" fill="#fff" style="stroke:none">${lab}</text>`});
   s+='</g>';}
  const ring=(k,col,lab)=>{const[x,y]=k==='goal'?[328,328]:NODE[k];return`<g data-a="nd" data-v="${k}"><circle cx="${x}" cy="${y}" r="24" fill="color-mix(in srgb,${col} 20%,transparent)" stroke="${col}" stroke-width="3" stroke-dasharray="6 5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" fill="${col}">${lab}</text></g>`};
- if(!G.man){if(G.act)cands().forEach(k=>s+=ring(k,'#0ac8b9','선택'));else moveOpts().forEach(r=>s+=ring(r.pos,r.bl?'#8e98a3':TC[G.turn],r.pos==='goal'?'골인':r.bl?'못 멈춤':'여기'))}
+ if(!G.man){if(G.act)cands().forEach(k=>s+=ring(k,'#0ac8b9','선택'));else moveOpts().forEach(r=>s+=ring(r.pos,r.bl?'#8e98a3':TC[G.turn],r.pos==='goal'?'골인':r.bl?'못 멈춤'+(r.why?'·'+r.why:''):'여기'))}
  sv.innerHTML=s;
 }
 const ACTN={g5:'원거리 포격',g8:'순간이동',s12:'몰래 업기',p12:'자리 바꾸기',p11:'거대한 눈덩이'};
@@ -780,7 +788,7 @@ const ACTH={g5:['되돌릴 상대 말을 누르세요','되돌려 보낼 칸을 
 const SETUP={g7:'함정 설치: 빈 칸을 눌러 함정을 놓으세요',p4:'거인: 거인으로 만들 내 말을 판에서 누르거나 대기 말로 정하세요',p5:'꼬마 자객: 꼬마로 만들 내 말을 판에서 누르거나 대기 말로 정하세요',p7:'광대의 속임수: 진행자만 보고, 가짜로 정할 말을 판에서 누르거나 대기 말로 정하세요'};
 function statusOf(j){const t=st.teams[j],G=st.g,U=t.used,b=[],o=id=>own(j,id);
  if(G.emp&&G.emp[j])b.push('EMP: 다음 턴 증강 꺼짐');if(o('p13'))b.push(`무적 결계 ${Math.max(0,3-(t.immN||0))}/3`);if(o('p15'))b.push('역발상');
- if(G.prot[j])b.push('보호 중');if(G.adv&&G.adv[j])b.push('전진 무적');if(o('s5')&&!U.s5)b.push('등껍질 남음');if(st.sets&&setCount(t,'철벽')>=2&&!U.set2)b.push('철벽 무효 남음');if(st.head==='revive')b.push(`부활 ${t.rev||0}`);
+ if(G.prot[j])b.push('보호 중');if(G.adv&&G.adv[j])b.push('전진 무적');if(st.pc[j].some(p=>p.sv&&p.pos!=='h'&&p.pos!=='d'))b.push('전운보초 무적');if(o('s5')&&!U.s5)b.push('등껍질 남음');if(st.sets&&setCount(t,'철벽')>=2&&!U.set2)b.push('철벽 무효 남음');if(st.head==='revive')b.push(`부활 ${t.rev||0}`);
  if(o('p8')&&t.king)b.push(`방의 왕 ${t.king.cnt}/5`);if(o('p9'))b.push(`사냥꾼 킬 ${(t.kill||0)-(t.cAt.p9||0)}/10`);if(o('g12'))b.push(t.catch-(t.cAt.g12||0)>=3?'금 뒤집개 완성':`금 뒤집개 ${t.catch-(t.cAt.g12||0)}/3`);
  if(o('g13'))b.push(U.g13?'두 번째 심장 완성':`두 번째 심장 ${t.moru}/5`);if(o('g14')&&!U.g14)b.push('EMP 대기');if(st.head==='photo')b.push(`포토 ${Object.values(st.photo).filter(a=>a[j]).length}/4`);
  const tr=st.traps.filter(x=>x.ti===j).length;if(tr)b.push(`함정 ${tr}`);if(o('s9')&&isLast(j))b.push('응원 중');return b}
@@ -874,13 +882,13 @@ function advanceAll(ti,n){
  for(const k in groups){const ms=groups[k];if(!ms.every(p=>p.pos===k))continue;if(kg&&k==='c')ms.forEach(p=>{p.via=p.via||'B'});
   const r=routes(k,ms[0].via,n,ms.some(p=>p.giant),false,rev)[0];if(!r)continue;if(r.pos!=='goal'){const G=st.g,sv=G.adv;G.adv={};const bl=blockedFor(ti,r.pos,ms);G.adv=sv;if(bl)continue}
   photoPass(ti,(r.path||[]).concat([r.pos]));moved+=ms.length;
-  if(r.pos==='goal'){if(kidPath(ti,ms,r.path,false)!=='rev')ms.forEach(p=>{p.pos='d';p.via=null;p.ret=false})}
-  else{const ret=!rev&&r.pos==='o0';ms.forEach(p=>{p.pos=r.pos;p.via=r.via;p.ret=ret});st.pc[ti].filter(p=>p.pos===r.pos).forEach(p=>{p.via=r.via;p.ret=ret});arrive(ti,r.pos,ms,r.path,false)}}
+  if(r.pos==='goal'){if(kidPath(ti,ms,r.path,false)!=='rev'){ms.forEach(p=>{p.pos='d';p.via=null;p.ret=false;delete p.sv;delete p.tg});fxAdd(ti,[{t:'골인',s:`${tname(ti)} · 말 ${ms.length}개`}])}}
+  else{const ret=!rev&&r.pos==='o0';ms.forEach(p=>{p.pos=r.pos;p.via=r.via;p.ret=ret});if(k==='h')ms.forEach(p=>{delete p.tg});if(k==='h'&&has(ti,'g17'))ms.forEach(p=>{p.sv=(st.g.turn===ti&&!screenPending())?2:1});st.pc[ti].filter(p=>p.pos===r.pos).forEach(p=>{p.via=r.via;p.ret=ret});arrive(ti,r.pos,ms,r.path,false)}}
  glog(`${tname(ti)}: 전진! 말 ${moved}개가 ${n}칸씩 앞으로`);const G=st.g;G.adv=G.adv||{};G.adv[ti]=(G.turn===ti&&!screenPending())?2:1;glog(`${tname(ti)}: 전진 무적, 다음 턴이 끝날 때까지 잡히지 않음`);completeCheck(ti);
 }
 function gain(t,before){const ti=st.teams.indexOf(t);t.cAt=t.cAt||{};t.used=t.used||{};t.aug.filter(x=>!before.includes(x)).forEach(x=>{t.cAt[x]=x==='p9'?(t.kill||0):t.catch;if(x==='s3')t.moru+=2;if(x==='s8')t.rr+=2;if(['g7','p4','p5','p7'].includes(x))st.g.acts.push({type:x,ti,n:x==='g7'?2:1})});syncFlags(ti);t.aug.filter(x=>!before.includes(x)).forEach(x=>{const n={s13:1,g15:2,p14:3}[x];if(n)advanceAll(ti,n);if(x==='g16')chaos(ti)})}
 function chaos(ti){const t=st.teams[ti],rev=own(ti,'p15'),cells=Object.keys(NODE);let n=0,h=0;
- const ps=st.pc[ti].filter(p=>p.pos!=='d').sort(()=>Math.random()-.5);ps.forEach(p=>{p.pos='x'});
+ const ps=st.pc[ti].filter(p=>p.pos!=='d').sort(()=>Math.random()-.5);ps.forEach(p=>{if(p.pos==='h')delete p.tg;p.pos='x'});
  ps.forEach(p=>{const home=()=>{p.pos='h';p.via=null;p.ret=false;h++};if(Math.random()<.02)return home();
   const ok=cells.filter(k=>![0,1,2].some(j=>j!==ti&&st.pc[j].some(q=>q.pos===k))&&!st.traps.some(x=>x.k===k&&x.ti!==ti)&&(p.giant?k[0]==='o'&&!st.pc[ti].some(q=>q.pos===k):!st.pc[ti].some(q=>q.pos===k&&q.giant)));
   if(!ok.length)return home();const k=rnd(ok);p.pos=k;p.via=viaOf(k);p.ret=k==='o0'&&!rev;n++});
@@ -918,6 +926,7 @@ function renderTeams(){
   ${st.sets?`<div class="sets">세트 ${SETS.map(x=>`${x[0]} ${setCount(t,x[0])}`).join(' · ')}</div>`:''}</div>`}).join('');
 }
 const FXS=new Set(),fxQ=[];let fxT=null,fxOpen=null,fxInit=false;
+function fxAdd(ci,FL){FL=FL.map(x=>Object.assign({c:ci},x));if(fxOpen&&st.fx&&st.fx.id===fxOpen)FL.forEach(x=>st.fx.a.push(x));else{st.fx={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:Date.now(),c:ci,a:FL};fxOpen=st.fx.id;queueMicrotask(()=>{fxOpen=null})}}
 function fxCheck(){const f=st.fx;if(!fxInit){fxInit=true;if(f)FXS.add(f.id);return}if(!f||FXS.has(f.id))return;FXS.add(f.id);if(Math.abs(Date.now()-(f.at||0))>60000)return;fxQ.length=0;f.a.forEach(x=>fxQ.push(Object.assign({c:f.c},x)));clearTimeout(fxT);fxNext()}
 function fxNext(){const el=$('fx');if(!el)return;const x=fxQ.shift();if(!x){el.innerHTML='';fxT=null;return}el.style.setProperty('--fc',TC[x.c]);el.innerHTML=`<div class="k${x.t.length>5?' l':''}">${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</div>`;fxT=setTimeout(fxNext,1400)}
 function render(){
