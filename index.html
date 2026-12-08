@@ -283,7 +283,7 @@ body.wait #side button:not([data-a=info]):not([data-a=peek]),body.wait #screen b
    <li>같은 카드를 두 장 가질 수 없습니다. 콘솔은 같은 화면에서 다른 팀에게 이미 나온 카드, 다른 팀이 가진 카드, 그 팀이 전에 본 카드를 되도록 빼고 뽑습니다. 남은 카드가 모자랄 때만 겹칩니다.</li>
    <li>첫 화면(R1)에는 판도라의 상자와 대격변이 나오지 않습니다. 세 번째 화면(R9)부터는 퀘스트 카드가 나오지 않습니다(판도라·변환·운명으로 얻는 카드도 같음).</li>
    <li>판 위의 말 아래 작은 방패는 그 말을 지키는 효과입니다. 흰색은 연속 잡힘 보호, 파랑은 전진 무적, 주황은 방석, 보라는 무적 결계(숫자는 남은 횟수), 초록은 두꺼운 등껍질, 금색은 철벽 세트, 하늘색은 부활 토큰입니다. 노란 테두리는 전운보초입니다. 방의 왕에게는 표시하지 않습니다.</li>
-   <li>증강 칸은 4칸입니다. 혼돈 변환, 두 번째 심장 보상, 포토카드 보상, 앙코르로만 5칸째가 생깁니다. 보상 증강은 자동으로 들어갑니다. 손으로 넣어야 할 때는 진행자 보정의 증강 버튼을 씁니다.</li>
+   <li>증강 칸은 4칸입니다. 혼돈 변환, 포토카드 보상, 앙코르로만 5칸째가 생깁니다. 보상 증강은 자동으로 들어갑니다. 손으로 넣어야 할 때는 진행자 보정의 증강 버튼을 씁니다.</li>
   </ol>
  </div>
  <div>
@@ -304,7 +304,7 @@ body.wait #side button:not([data-a=info]):not([data-a=peek]),body.wait #screen b
 <section class="band alt" id="moru"><div class="wrap two">
  <div>
   <h2>모루와 보호</h2>
-  <p><b>모루 토큰</b>은 증바람의 스탯 모루를 옮긴 것입니다. 내 던지기 결과에 1칸을 더합니다. 턴에 1개까지 쓰고, 빽도에는 쓸 수 없습니다.</p>
+  <p><b>모루 토큰</b>은 증바람의 스탯 모루를 옮긴 것입니다. 내 던지기 결과에 1칸을 더합니다. 턴에 1개까지 쓰고(두 번째 심장이 있으면 원하는 만큼), 빽도에는 쓸 수 없습니다.</p>
   <p>모루 얻는 법: 내 말이 잡히면 1개. 증바람에서 죽으면 상점이 열리듯, 잡힌 팀이 조금 보상을 받습니다. 그 밖에는 카드와 헤드라이너로 얻습니다.</p>
  </div>
  <div>
@@ -395,7 +395,7 @@ const A=[
 {id:'g8',t:'G',n:'순간이동',s:'철벽',x:'1번, 내 말 하나를 다른 내 말이 있는 칸으로 옮겨 업는다.'},
 {id:'g9',t:'G',n:'변환: 프리즘',s:'도박',x:'받으면 무작위 프리즘 증강 1장으로 바뀐다.'},
 {id:'g12',t:'G',n:'퀘스트: 금 뒤집개',s:'사냥',x:'퀘스트: 받은 뒤 잡기 3번. 보상: 매 턴 첫 던지기 1칸 더.'},
-{id:'g13',t:'G',n:'퀘스트: 두 번째 심장',s:'도박',x:'퀘스트: 모루를 쓰지 않고 5개 모은다. 보상: 모루 5개를 내고 무작위 프리즘 1장.'},
+{id:'g13',t:'G',n:'퀘스트: 두 번째 심장',s:'도박',x:'이 카드가 있는 동안 모루를 한 턴에 원하는 만큼 쓸 수 있다(한 번 이동에 여러 개도). 퀘스트: 받은 뒤 모루 5개를 쓴다. 보상: 이 카드가 무작위 프리즘 1장으로 바뀐다(모루 무제한은 사라짐).'},
 {id:'g17',t:'G',n:'전운보초',s:'철벽',x:'대기석에서 판으로 올린 말은 내 다음 턴이 끝날 때까지 잡히지 않는다(그 말이 있는 칸은 업힌 말까지 함께). 상대가 그 칸에 멈춰도 잡지 못하고 함께 있게 되며, 함정을 밟으면 함정만 사라진다.'},
 {id:'g16',t:'P',n:'대격변',s:'도박',x:'받자마자 우리 말 전부(대기석 포함, 골인한 말 제외)를 판 위 무작위 칸으로 흩뿌린다. 업힌 말도 따로 흩어진다. 상대 말이나 상대 함정이 있는 칸에는 떨어지지 않고 잡기도 없다. 말마다 2% 확률로 대기석으로 돌아간다. 방의 왕 도전 중인 말이 방을 떠나면 도전이 끝난다.'},
 {id:'g15',t:'G',n:'상급 전진',s:'질주',x:'받자마자 내 말 전부(대기석 포함) 2칸 앞으로. 그 뒤 내 다음 턴이 끝날 때까지 우리 말은 잡히지 않는다. 전진으로 잡기는 되지만 추가 던지기는 없다. 방의 왕은 그대로.'},
@@ -570,7 +570,7 @@ function screenPending(){const r=screens();if(!r.includes(st.round))return false
 function gate(){const G=st.g;if(G.intr)return null;if(screenPending())return'screen';if(G.acts.length)return'acts';if(st.head==='bees'&&G.beeR!==st.round)return'bees';if(has(G.turn,'p6')&&G.mad===null)return'mad';return null}
 function syncFlags(ti){const t=st.teams[ti];st.pc[ti].forEach(p=>{if(!own(ti,'p4'))delete p.giant;if(!own(ti,'p5'))delete p.kid;if(!own(ti,'p7'))delete p.fake});if(!own(ti,'p8'))t.king=null;if(!own(ti,'g7'))st.traps=st.traps.filter(x=>x.ti!==ti);st.g.acts=st.g.acts.filter(a=>own(a.ti,a.type)||a.type==='photo')}
 function questWin(ti,nm){if(st.teams[ti].rank)return;finish(ti,`퀘스트 승리(${nm})`,1);glog(`${tname(ti)}: ${nm} 달성! ${st.teams[ti].rank}위`)}
-function heartCheck(){[0,1,2].forEach(j=>{const t=st.teams[j];if(live(j)&&has(j,'g13')&&!t.used.g13&&t.moru>=5){t.used.g13=1;t.moru-=5;const before=t.aug.slice();const a=rnd(A.filter(x=>x.t==='P'&&!SPEC.includes(x.id)&&!t.aug.includes(x.id)&&noQ(x)));if(a){t.aug.push(a.id);t.seen.push(a.id);gain(t,before)}glog(`${t.n}: 두 번째 심장 완성, 모루 5개로 ${a?a.n:'프리즘'} 획득`);AF(j,'g13',null,`→ ${a?a.n:'프리즘'}`)}})}
+function heartCheck(){[0,1,2].forEach(j=>{const t=st.teams[j];if(live(j)&&own(j,'g13')&&(t.h13||0)>=5){const before=t.aug.slice();t.aug=t.aug.filter(x=>x!=='g13');t.h13=0;const a=randP(t,['g13']);if(a){t.aug.push(a.id);t.seen.push(a.id)}gain(t,before.filter(x=>x!=='g13'));glog(`${t.n}: 두 번째 심장 완성, 모루 5개를 써서 ${a?a.n:'프리즘'}(으)로 바뀜`);AF(j,'g13',null,`퀘스트 완료 → ${a?a.n:'프리즘'}`)}})}
 function completeCheck(ti){if(live(ti)&&st.pc[ti].every(p=>p.pos==='d')){finish(ti,'완주 승리',1);glog(`${tname(ti)}: 말을 모두 들여보냄, ${st.teams[ti].rank}위`)}}
 function resolveHit(ti,j,vs,ms,node,lbl,blk){
  const tj=st.teams[j],U=tj.used;
@@ -769,7 +769,7 @@ function boardClick(a,v,b){
  else if(a==='emp'){if(has(ti,'g14')&&!T.used.g14&&!G.intr){save();T.used.g14=1;const hit=[0,1,2].filter(x=>x!==ti&&live(x)&&!(imm(x)&&(useImm(x,'EMP'),1)));hit.forEach(x=>{st.teams[x].moru=0;G.emp[x]=1});AF(ti,'g14',null,hit.length?hit.map(tname).join('·')+' 증강 꺼짐':'통하는 팀 없음');glog(`${T.n}: EMP 발동! ${hit.length?hit.map(tname).join('·')+' 모루 0, 다음 턴 증강 꺼짐':'통하는 팀 없음'}`)}}
  else if(a==='qs'){G.ci=j;G.act=null}
  else if(a==='qx'){save();G.q.splice(G.ci,1);G.ci=0;G.sel=null;G.act=null;checkEnd()}
- else if(a==='mo'){if(c&&c.n>0&&!c.fix&&!G.mu&&T.moru>0){save();c.m=1;T.moru--;G.mu=true}}
+ else if(a==='mo'){const hh=has(ti,'g13');if(c&&c.n>0&&!c.fix&&(hh||!G.mu)&&T.moru>0){save();c.m=(c.m||0)+1;T.moru--;G.mu=true;if(hh){T.h13=(T.h13||0)+1;glog(`${T.n}: 모루 사용 (두 번째 심장 ${T.h13}/5)`);if(T.h13<5)AF(ti,'g13',null,`모루 ${T.h13}/5`)}}}
  else if(a==='hp'){G.sel=G.sel===v?null:v;G.act=null}
  else if(a==='nd')nodeTap(v);
  else if(a==='rethrow'){const lc=G.q[G.last];if(lc&&has(ti,'s4')&&!T.used.s4){save();G.q.splice(G.last,1);if((lc.v==='윷'||lc.v==='모')&&!has(ti,'p3'))G.left--;G.left++;T.used.s4=1;G.last=-1;G.ci=0;glog(`${T.n}: 다시 던지기 (${lc.v} 버림)`);AF(ti,'s4',null,`${lc.v} 버림`)}}
@@ -829,7 +829,7 @@ function statusOf(j){const t=st.teams[j],G=st.g,U=t.used,b=[],o=id=>own(j,id);
  if(G.emp&&G.emp[j])b.push('EMP: 다음 턴 증강 꺼짐');if(o('p15'))b.push('역발상');
  if(G.prot[j])b.push('보호 중');if(G.adv&&G.adv[j])b.push('전진 무적');if(st.pc[j].some(p=>p.sv&&p.pos!=='h'&&p.pos!=='d'))b.push('전운보초 무적');
  if(o('p8')&&t.king)b.push(`방의 왕 ${t.king.cnt}/5`);if(o('p9'))b.push(`사냥꾼 킬 ${(t.kill||0)-(t.cAt.p9||0)}/10`);if(o('g12'))b.push(t.catch-(t.cAt.g12||0)>=3?'금 뒤집개 완성':`금 뒤집개 ${t.catch-(t.cAt.g12||0)}/3`);
- if(o('g13'))b.push(U.g13?'두 번째 심장 완성':`두 번째 심장 ${t.moru}/5`);if(o('g14')&&!U.g14)b.push('EMP 대기');if(st.head==='photo')b.push(`포토 ${Object.values(st.photo).filter(a=>a[j]).length}/4`);
+ if(o('g13'))b.push(`두 번째 심장 ${t.h13||0}/5`);if(o('g14')&&!U.g14)b.push('EMP 대기');if(st.head==='photo')b.push(`포토 ${Object.values(st.photo).filter(a=>a[j]).length}/4`);
  const tr=st.traps.filter(x=>x.ti===j).length;if(tr)b.push(`함정 ${tr}`);if(o('s9')&&isLast(j))b.push('응원 중');return b}
 function renderSide(){
  const G=st.g,ti=G.turn,t=st.teams[ti],el=$('side'),U=t.used;
@@ -850,7 +850,7 @@ function renderSide(){
   if(G.q.length)s+=`<div class="qrow"><span class="lab">움직일 결과</span>${G.q.map((q,i)=>`<button data-a="qs" data-v="${i}" class="${i===G.ci?'on':''}">${esc(clab(q,ti))}</button>`).join('')}</div>`;
   if(c&&has(ti,'p3')&&!c.fix&&c.v!=='빽도')s+=`<div class="qrow"><span class="lab">기본으로 돌아가기: 이번 이동</span>${[-1,0,1].map(x=>`<button data-a="p3b" data-v="${x}" class="${(c.b||0)===x?'on':''}">${x>0?'+1칸':x<0?'−1칸':'그대로'}</button>`).join('')}</div>`;
   const cb=[];
-  if(c&&c.n>0&&!c.fix&&!G.mu&&t.moru>0)cb.push(`<button data-a="mo">모루 +1칸 (${t.moru}개)</button>`);
+  if(c&&c.n>0&&!c.fix&&(!G.mu||has(ti,'g13'))&&t.moru>0)cb.push(`<button data-a="mo">모루 +1칸 (${t.moru}개${c.m?`, 이번 ${c.m}개 씀`:''})</button>`);
   if(has(ti,'s4')&&!U.s4&&G.last>=0&&G.q[G.last])cb.push(`<button data-a="rethrow">다시 던지기 (${G.q[G.last].v} 버림)</button>`);
   if(c&&c.v==='빽도'&&has(ti,'s6'))cb.push(`<button data-a="flip" class="${c.f?'on':''}">빽도 장인: 앞으로 1칸</button>`);
   if(c&&has(ti,'g6')&&!c.fix&&(c.v==='윷'||c.v==='모')){const e=eff(c,ti,false);for(let x=1;x<=Math.floor(e/2);x++)cb.push(`<button data-a="split" data-v="${x}">나눠 걷기 ${x}+${e-x}</button>`)}
