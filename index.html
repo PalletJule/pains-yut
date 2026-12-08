@@ -157,6 +157,9 @@ button.aug:hover{filter:brightness(1.12);transform:translateY(-4px)}
 #fx{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:60}
 #fx .k{font-weight:900;font-size:clamp(44px,9vw,128px);line-height:1;color:#fff;text-align:center;letter-spacing:.03em;-webkit-text-stroke:2px var(--fc);text-shadow:0 0 18px var(--fc),0 0 48px var(--fc),0 4px 0 #000;padding:.3em .6em;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);animation:fxk 1.4s ease-out both}
 #fx .k.l{font-size:clamp(32px,6vw,84px)}
+#fx .at{position:fixed;transform:translate(-50%,-115%)}
+#fx .at .k,#fx .at .k.l{font-size:clamp(22px,3.4vw,46px);padding:.12em .35em;white-space:nowrap;-webkit-text-stroke:1.5px var(--fc)}
+#fx .at .k small{font-size:.42em}
 #fx .k small{display:block;font-size:.3em;margin-top:.35em;-webkit-text-stroke:0;color:#fff;text-shadow:0 0 10px var(--fc),0 2px 0 #000}
 @keyframes fxk{0%{opacity:0;transform:scale(2.4)}14%{opacity:1;transform:scale(1)}78%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){#fx .k{animation:fxr 1.4s both}}
@@ -410,7 +413,7 @@ const H=[
 {id:'photo',n:'포토카드',c:'#c46bff',x:'모, 뒷모, 찌모, 방에 팀마다 포토카드가 1장씩 있다. 그 칸을 지나가거나 멈추면 자기 팀 카드를 가져가고, 네 곳 카드를 모두 모은 팀은 즉시 증강 1장을 더 받는다(등급 윷).',o:'K/DA: 포토카드 4종 모으면 추가 증강'},
 {id:'sticker',n:'스티커',c:'#ff8a2b',x:'후보 맨 앞 카드에 스티커가 붙는다. 그 카드를 고르면 모루 2개.',o:'HEARTSTEEL: 스티커 붙은 증강에 보너스'},
 {id:'bounty',n:'현상금',c:'#e5383b',x:'잡기에 성공하면 모루 1개를 더 받는다.',o:'True Damage: 처치 시 스탯 모루 드롭'},
-{id:'revive',n:'부활 토큰',c:'#22d3ee',x:'잡기 2번마다 부활 토큰 1개. 내 말이 잡힐 때 자동으로 내서 그 말은 그 칸에 남는다.',o:'Bit Rush: 토큰 모으면 부활'},
+{id:'revive',n:'부활 토큰',c:'#22d3ee',x:'잡기 4번마다 부활 토큰 1개. 내 말이 잡힐 때 자동으로 내서 그 말은 그 칸에 남는다.',o:'Bit Rush: 토큰 모으면 부활'},
 {id:'disco',n:'디스코 볼',c:'#9dff3c',x:'아무 팀이든 방에 멈출 때마다 1칸 칠한다. 5칸이 차면 모든 팀 모루 2개, 다시 0부터.',o:'Space Groove: 디스코볼 터지면 전원 골드'},
 {id:'bees',n:'벌떼',c:'#ffc21a',x:'라운드마다 시작할 때 진행자가 윷을 던진다. 참먹이에서 그 칸 수만큼 간 자리의 말은 모두 1칸 뒤로(도 자리면 대기석으로).',o:'The Bee Band: 벌이 맵을 날며 피해'},
 {id:'none',n:'헤드라이너 없음',c:'#5b6b7a',x:'기본 규칙만. 첫 판에 추천.',o:''}];
@@ -515,7 +518,7 @@ const own=(ti,id)=>st.teams[ti].aug.includes(id);
 const empOn=ti=>!!(st.g.emp&&st.g.emp[ti]&&st.g.turn===ti);
 const has=(ti,id)=>own(ti,id)&&!empOn(ti);
 const imm=j=>own(j,'p13')&&(st.teams[j].immN||0)<3;
-function useImm(j,what){const t=st.teams[j];t.immN=(t.immN||0)+1;glog(`${t.n}: 무적 결계로 ${what} 막음 (남은 ${3-t.immN}번)`)}
+function useImm(j,what){const t=st.teams[j];t.immN=(t.immN||0)+1;glog(`${t.n}: 무적 결계로 ${what} 막음 (남은 ${3-t.immN}번)`);fxAdd(j,[{t:'방어',s:`${t.n} · 무적 결계`}])}
 const setc=(ti,nm)=>st.sets&&!empOn(ti)?setCount(st.teams[ti],nm):0;
 const tname=ti=>st.teams[ti].n;
 const live=j=>!st.teams[j].rank;
@@ -570,9 +573,9 @@ function resolveHit(ti,j,vs,ms,node,lbl,blk){
  if(vs.some(p=>p.fake)&&!U.p7&&!ms.some(p=>p.giant)&&!(ms.length&&imm(ti)&&(useImm(ti,'가짜 말 반격'),1))){U.p7=1;if(!ms.length){glog(`${tname(j)} 광대의 속임수! 가짜 말이라 ${tname(ti)} 공격이 빗나갔습니다`);return'miss'}ms.forEach(p=>{p.pos='h';p.via=null;p.ret=false});glog(`${tname(j)} 광대의 속임수! 가짜 말이었습니다. ${tname(ti)} 말 ${ms.length}개가 대기석으로`);catchEvent(j,[{j:ti,n:ms.length}],false);return'rev'}
  if(king&&imm(j))glog(`${tname(j)}: 방의 왕이라 무적 결계가 막지 못함`);
  if(!king){
-  if(has(j,'s5')&&!U.s5){U.s5=1;glog(`${tname(j)}: 두꺼운 등껍질로 잡기 무효`);return 0}
-  if(setc(j,'철벽')>=2&&!U.set2){U.set2=1;glog(`${tname(j)}: 철벽 세트로 잡기 무효`);return 0}
-  if(st.head==='revive'&&tj.rev>0){tj.rev--;glog(`${tname(j)}: 부활 토큰으로 버팀`);return 0}
+  if(has(j,'s5')&&!U.s5){U.s5=1;glog(`${tname(j)}: 두꺼운 등껍질로 잡기 무효`);fxAdd(j,[{t:'방어',s:`${tname(j)} · 두꺼운 등껍질`,k:node}]);return 0}
+  if(setc(j,'철벽')>=2&&!U.set2){U.set2=1;glog(`${tname(j)}: 철벽 세트로 잡기 무효`);fxAdd(j,[{t:'방어',s:`${tname(j)} · 철벽 세트`,k:node}]);return 0}
+  if(st.head==='revive'&&tj.rev>0){tj.rev--;glog(`${tname(j)}: 부활 토큰으로 버팀`);fxAdd(j,[{t:'부활',s:`${tname(j)} · 부활 토큰`,k:node}]);return 0}
   if(blk&&blk.has(j))return 0;
   if(imm(j)){useImm(j,lbl||'잡기');if(blk)blk.add(j);return 0}
  }
@@ -580,7 +583,7 @@ function resolveHit(ti,j,vs,ms,node,lbl,blk){
  else if(node==='c'&&has(j,'p8')&&vs.length>1){const keep=vs.find(p=>tj.king&&p.i===tj.king.i)||vs[0];sent=vs.filter(p=>p!==keep);glog(`${tname(j)}: 방의 왕, 말 1개는 방에 남음`)}
  sent.forEach(p=>{p.pos='h';p.via=null;p.ret=false});
  let rv=0;sent.forEach(p=>{if(p.tg&&p.tg[ti])rv=Math.max(rv,p.tg[ti]);delete p.tg});
- if(rv&&has(ti,'p16')){if(st.pc[ti].some(q=>q.pos===node&&q.giant))glog(`${tname(ti)}: 어벤져스 표적을 잡았지만 거인 칸이라 부활 못 함`);else{const ref=st.pc[ti].find(q=>q.pos===node),hs=st.pc[ti].filter(q=>q.pos==='h'&&!q.giant).slice(0,rv);hs.forEach(q=>{q.pos=node;q.via=ref?ref.via:viaOf(node);q.ret=ref?ref.ret:node==='o0'&&!own(ti,'p15')});if(hs.length){glog(`${tname(ti)}: 복수: 부활! 표적을 잡아 우리 말 ${hs.length}개가 그 자리에서 부활`);fxAdd(ti,[{t:'복수: 부활',s:`${tname(ti)} · 말 ${hs.length}개 부활`}])}}}
+ if(rv&&has(ti,'p16')){if(st.pc[ti].some(q=>q.pos===node&&q.giant))glog(`${tname(ti)}: 어벤져스 표적을 잡았지만 거인 칸이라 부활 못 함`);else{const ref=st.pc[ti].find(q=>q.pos===node),hs=st.pc[ti].filter(q=>q.pos==='h'&&!q.giant).slice(0,rv);hs.forEach(q=>{q.pos=node;q.via=ref?ref.via:viaOf(node);q.ret=ref?ref.ret:node==='o0'&&!own(ti,'p15')});if(hs.length){glog(`${tname(ti)}: 복수: 부활! 표적을 잡아 우리 말 ${hs.length}개가 그 자리에서 부활`);fxAdd(ti,[{t:'복수: 부활',s:`${tname(ti)} · 말 ${hs.length}개 부활`,k:node}])}}}
  return sent.length;
 }
 function catchEvent(ci,victims,own,ms){
@@ -597,7 +600,7 @@ function catchEvent(ci,victims,own,ms){
   glog(`${t.n}: ${tj.n} 말 ${v.n}개 잡음 (${tj.n} 모루 +1)`);
  });
  t.moru+=mo;if(mo)glog(`${t.n}: 잡기 보상 모루 +${mo}`);
- if(st.head==='revive'){t.revc=(t.revc||0)+1;if(t.revc%2===0){t.rev=(t.rev||0)+1;glog(`${t.n}: 부활 토큰 +1`)}}
+ if(st.head==='revive'){t.revc=(t.revc||0)+1;if(t.revc%4===0){t.rev=(t.rev||0)+1;glog(`${t.n}: 부활 토큰 +1`)}}
  if(own&&ci===G.turn){G.left+=bonus;glog(`${t.n}: 한 번 더 던지기 +${bonus}`)}
  if(has(ci,'g12')&&t.catch-(t.cAt.g12||0)===3)glog(`${t.n}: 금 뒤집개 완성, 매 턴 첫 던지기 +1칸`);
  const sum=victims.reduce((a,v)=>a+v.n,0),key=st.round+'-'+(G.tn||0);G.mk=G.mk||{};const m=G.mk[ci]&&G.mk[ci].k===key?G.mk[ci]:(G.mk[ci]={k:key,n:0});m.n+=sum;t.stk=(t.stk||0)+sum;
@@ -612,11 +615,11 @@ function photoPass(ti,cells){
  if(st.head!=='photo')return;const got=[...new Set(cells)].filter(x=>x in st.photo&&!st.photo[x][ti]);if(!got.length)return;
  got.forEach(x=>{st.photo[x][ti]=1});const n=Object.values(st.photo).filter(a=>a[ti]).length;glog(`${tname(ti)}: 포토카드 ${got.length}장 획득 (${n}/4)`);if(n===4)st.g.acts.push({type:'photo',ti});
 }
-function kidPath(ti,ms,path,own){if(!ms.some(p=>p.kid)||!path||!path.length)return;const G=st.g,vic=[],blk=new Set();
+function kidPath(ti,ms,path,own){if(!ms.some(p=>p.kid)||!path||!path.length)return;fxK=[...path].reverse().find(n=>n!=='goal'&&n!=='h')||fxK;const G=st.g,vic=[],blk=new Set();
  for(const nd of [...new Set(path)]){if(nd==='goal'||nd==='h')continue;for(let j=0;j<3;j++){if(j===ti||!live(j))continue;const vs=st.pc[j].filter(p=>p.pos===nd);if(!vs.length||shielded(j,nd)||(G.adv&&G.adv[j]))continue;const r=resolveHit(ti,j,vs,ms,nd,undefined,blk);if(r==='rev'){if(vic.length)catchEvent(ti,vic,false);return'rev'}if(r>0){const e=vic.find(x=>x.j===j);e?e.n+=r:vic.push({j,n:r})}}}
  if(vic.length)catchEvent(ti,vic,own,ms)}
 function arrive(ti,k,ms,path,own){
- const G=st.g,t=st.teams[ti];
+ const G=st.g,t=st.teams[ti];fxK=k;
  const tr=st.traps.findIndex(x=>x.k===k&&x.ti!==ti);
  if(tr>=0&&(G.adv&&G.adv[ti]||ms.some(p=>p.sv))){const o=st.traps[tr].ti;st.traps.splice(tr,1);glog(`${tname(ti)} 무적이라 ${tname(o)} 함정만 사라짐`)}
  else if(tr>=0&&G.emp&&G.emp[st.traps[tr].ti]){const o=st.traps[tr].ti;st.traps.splice(tr,1);glog(`${tname(o)} 함정이 EMP로 꺼져 있어 함정만 사라짐`)}
@@ -624,7 +627,7 @@ function arrive(ti,k,ms,path,own){
  else if(tr>=0&&!ms.some(p=>p.giant)){const o=st.traps[tr].ti;st.traps.splice(tr,1);ms.forEach(p=>{p.pos='h';p.via=null;p.ret=false});glog(`${t.n} 말 ${ms.length}개가 ${tname(o)} 함정에 걸려 대기석으로`);catchEvent(o,[{j:ti,n:ms.length}],false);return}
  let nodes=[k];if(ms.some(p=>p.kid))nodes=nodes.concat(path);if(has(ti,'p9'))nodes=nodes.concat((t.aug.includes('p15')?ropts:opts)(k,ms[0].via,true,ms.some(p=>p.giant),false).map(x=>x[0]).filter(x=>x!=='goal'&&x!=='h'));if(ms.some(p=>p.giant))nodes=nodes.concat(ADJ(k));nodes=[...new Set(nodes)];
  const vic=[],blk=new Set(),ga=ms.some(p=>p.giant)||ms.length>=3;
- for(const nd of nodes){for(let j=0;j<3;j++){if(j===ti||!live(j))continue;const vs=st.pc[j].filter(p=>p.pos===nd);if(nd===k&&vs.length&&(shielded(j,k,ga)||(G.adv&&G.adv[j]))){glog(`${t.n} 말이 ${tname(j)} 말과 같은 칸에 멈춤 (무적이라 못 잡음)`);continue}if(!vs.length||(nd!==k&&shielded(j,nd))||(G.adv&&G.adv[j]))continue;const r=resolveHit(ti,j,vs,ms,nd,undefined,blk);if(r==='rev'){if(vic.length)catchEvent(ti,vic,false);return}if(r>0){const e=vic.find(x=>x.j===j);e?e.n+=r:vic.push({j,n:r})}}}
+ for(const nd of nodes){for(let j=0;j<3;j++){if(j===ti||!live(j))continue;const vs=st.pc[j].filter(p=>p.pos===nd);if(nd===k&&vs.length&&(shielded(j,k,ga)||(G.adv&&G.adv[j]))){glog(`${t.n} 말이 ${tname(j)} 말과 같은 칸에 멈춤 (무적이라 못 잡음)`);fxAdd(j,[{t:'방어',s:`${tname(j)} · ${vs.some(p=>p.sv)?'전운보초':G.prot[j]?'연속 잡힘 보호':G.adv&&G.adv[j]?'전진 무적':'방석'}`}]);continue}if(!vs.length||(nd!==k&&shielded(j,nd))||(G.adv&&G.adv[j]))continue;const r=resolveHit(ti,j,vs,ms,nd,undefined,blk);if(r==='rev'){if(vic.length)catchEvent(ti,vic,false);return}if(r>0){const e=vic.find(x=>x.j===j);e?e.n+=r:vic.push({j,n:r})}}}
  if(vic.length)catchEvent(ti,vic,own,ms);
  if(['o5','o10','o15'].includes(k)&&has(ti,'g10')){t.moru++;glog(`${t.n}: 모서리 수금 모루 +1`)}
  if(k==='c'){
@@ -681,7 +684,7 @@ function doMove(r){
  G.q.splice(G.ci,1);G.ci=0;G.sel=null;G.last=-1;G.nos=false;
  if(c.v==='개'&&!c.fix&&has(ti,'s10'))G.q.push({v:'집념',n:1,fix:1});
  photoPass(ti,(r.path||[]).concat([r.pos]));
- if(r.pos==='goal'){if(kidPath(ti,ms,r.path,true)!=='rev'){ms.forEach(p=>{p.pos='d';p.via=null;p.ret=false;delete p.sv;delete p.tg});glog(`${t}: ${lab}, 말 ${ms.length}개 골인`);fxAdd(ti,[{t:'골인',s:`${t} · 말 ${ms.length}개`}])}}
+ if(r.pos==='goal'){if(kidPath(ti,ms,r.path,true)!=='rev'){ms.forEach(p=>{p.pos='d';p.via=null;p.ret=false;delete p.sv;delete p.tg});glog(`${t}: ${lab}, 말 ${ms.length}개 골인`);fxAdd(ti,[{t:'골인',s:`${t} · 말 ${ms.length}개`,k:'goal'}])}}
  else if(r.pos==='h'){ms.forEach(p=>{p.pos='h';p.via=null;p.ret=false});glog(`${t}: ${lab}, 말 ${ms.length}개 대기석으로`)}
  else{
   const ret=r.pos==='o0'&&!r.back&&!own(ti,'p15');
@@ -707,7 +710,7 @@ function cands(){
  return[];
 }
 function actTap(k){
- const G=st.g,a=G.act,ti=a.ti,T=st.teams[ti];if(!cands().includes(k)&&!(k==='h'&&a.type==='g5'&&a.step===2&&BR(a).includes('h')))return;
+ fxK=k;const G=st.g,a=G.act,ti=a.ti,T=st.teams[ti];if(!cands().includes(k)&&!(k==='h'&&a.type==='g5'&&a.step===2&&BR(a).includes('h')))return;
  if(a.step===1){a.from=k;a.step=2;if(a.type==='g5'){const j=[0,1,2].find(j=>j!==ti&&live(j)&&st.pc[j].some(p=>p.pos===k));a.tj=j;a.ret=st.pc[j].find(p=>p.pos===k).ret;a.rv=own(j,'p15')}return}
  save();
  if(a.type==='g5'&&imm(a.tj)){useImm(a.tj,'원거리 포격');G.q.splice(G.ci,1);G.ci=0}
@@ -907,7 +910,7 @@ function advanceAll(ti,n){
  for(const k in groups){const ms=groups[k];if(!ms.every(p=>p.pos===k))continue;if(kg&&k==='c')ms.forEach(p=>{p.via=p.via||'B'});
   const r=routes(k,ms[0].via,n,ms.some(p=>p.giant),false,rev)[0];if(!r)continue;if(r.pos!=='goal'&&blockedFor(ti,r.pos,ms))continue;
   photoPass(ti,(r.path||[]).concat([r.pos]));moved+=ms.length;
-  if(r.pos==='goal'){if(kidPath(ti,ms,r.path,false)!=='rev'){ms.forEach(p=>{p.pos='d';p.via=null;p.ret=false;delete p.sv;delete p.tg});fxAdd(ti,[{t:'골인',s:`${tname(ti)} · 말 ${ms.length}개`}])}}
+  if(r.pos==='goal'){if(kidPath(ti,ms,r.path,false)!=='rev'){ms.forEach(p=>{p.pos='d';p.via=null;p.ret=false;delete p.sv;delete p.tg});fxAdd(ti,[{t:'골인',s:`${tname(ti)} · 말 ${ms.length}개`,k:'goal'}])}}
   else{const ret=!rev&&r.pos==='o0';ms.forEach(p=>{p.pos=r.pos;p.via=r.via;p.ret=ret});if(k==='h')ms.forEach(p=>{delete p.tg});if(k==='h'&&has(ti,'g17'))ms.forEach(p=>{p.sv=(st.g.turn===ti&&!screenPending())?2:1});st.pc[ti].filter(p=>p.pos===r.pos).forEach(p=>{p.via=r.via;p.ret=ret});arrive(ti,r.pos,ms,r.path,false)}}
  glog(`${tname(ti)}: 전진! 말 ${moved}개가 ${n}칸씩 앞으로`);const G=st.g;G.adv=G.adv||{};G.adv[ti]=(G.turn===ti&&!screenPending())?2:1;glog(`${tname(ti)}: 전진 무적, 다음 턴이 끝날 때까지 잡히지 않음`);completeCheck(ti);
 }
@@ -962,10 +965,11 @@ function renderTeams(){
   ${inf?`<p class="desc"><b>${esc(inf.n)}</b> ${esc(inf.x)}${(inf.id==='p9'||inf.id==='g12')&&t.cAt[inf.id]!==undefined?(inf.id==='p9'?` (받을 때 킬 ${t.cAt.p9} → 지금 ${t.kill||0})`:` (받을 때 잡기 ${t.cAt[inf.id]} → 지금 ${t.catch})`):''}</p>`:''}
   ${st.sets?`<div class="sets">세트 ${SETS.map(x=>`${x[0]} ${setCount(t,x[0])}`).join(' · ')}</div>`:''}</div>`}).join('');
 }
-const FXS=new Set(),fxQ=[];let fxT=null,fxOpen=null,fxInit=false;
-function fxAdd(ci,FL){FL=FL.map(x=>Object.assign({c:ci},x));if(fxOpen&&st.fx&&st.fx.id===fxOpen)FL.forEach(x=>st.fx.a.push(x));else{st.fx={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:Date.now(),c:ci,a:FL};fxOpen=st.fx.id;queueMicrotask(()=>{fxOpen=null})}}
+const FXS=new Set(),fxQ=[];let fxT=null,fxOpen=null,fxInit=false,fxK=null;
+function fxAdd(ci,FL){FL=FL.map(x=>Object.assign({c:ci,k:fxK},x));if(fxOpen&&st.fx&&st.fx.id===fxOpen)FL.forEach(x=>st.fx.a.push(x));else{st.fx={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:Date.now(),c:ci,a:FL};fxOpen=st.fx.id;queueMicrotask(()=>{fxOpen=null})}}
 function fxCheck(){const f=st.fx;if(!fxInit){fxInit=true;if(f)FXS.add(f.id);return}if(!f||FXS.has(f.id))return;FXS.add(f.id);if(Math.abs(Date.now()-(f.at||0))>60000)return;fxQ.length=0;f.a.forEach(x=>fxQ.push(Object.assign({c:f.c},x)));clearTimeout(fxT);fxNext()}
-function fxNext(){const el=$('fx');if(!el)return;const x=fxQ.shift();if(!x){el.innerHTML='';fxT=null;return}el.style.setProperty('--fc',TC[x.c]);el.innerHTML=`<div class="k${x.t.length>5?' l':''}">${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</div>`;fxT=setTimeout(fxNext,1400)}
+function fxPos(k){if(!k)return null;const sv=$('pb'),scr=$('screen');if(!sv||(scr&&scr.classList.contains('on')))return null;const n=NODE[k==='goal'?'o0':k];if(!n)return null;const m=sv.getScreenCTM();if(!m)return null;const p=new DOMPoint(n[0],n[1]).matrixTransform(m);if(p.y<60||p.y>innerHeight-10||p.x<0||p.x>innerWidth)return null;return p}
+function fxNext(){const el=$('fx');if(!el)return;const x=fxQ.shift();if(!x){el.innerHTML='';fxT=null;return}el.style.setProperty('--fc',TC[x.c]);const P=fxPos(x.k),body=`<div class="k${x.t.length>5?' l':''}">${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</div>`;el.innerHTML=P?`<div class="at" style="left:${Math.max(90,Math.min(innerWidth-90,P.x))}px;top:${P.y}px">${body}</div>`:body;fxT=setTimeout(fxNext,1400)}
 function render(){
  const r=screens(),hd=H.find(x=>x.id===st.head);
  document.documentElement.style.setProperty('--hc',hd?hd.c:'#4a5866');
@@ -975,7 +979,7 @@ function render(){
  $('sets').checked=!!st.sets;
  renderScreen();renderTeams();renderBoard();renderSide();
  $('undo').disabled=!hist.length;
- persist();fxCheck();SHR=st.round;NOBRK=false;if(BRK.some(x=>Date.now()-x.t<1200)){clearTimeout(window.__brk);window.__brk=setTimeout(()=>{for(let i=BRK.length-1;i>=0;i--)if(Date.now()-BRK[i].t>=1200)BRK.splice(i,1);renderTeams()},1250)}
+ persist();fxCheck();fxK=null;SHR=st.round;NOBRK=false;if(BRK.some(x=>Date.now()-x.t<1200)){clearTimeout(window.__brk);window.__brk=setTimeout(()=>{for(let i=BRK.length-1;i>=0;i--)if(Date.now()-BRK[i].t>=1200)BRK.splice(i,1);renderTeams()},1250)}
 }
 
 document.body.addEventListener('click',e=>{
