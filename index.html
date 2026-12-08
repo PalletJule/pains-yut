@@ -160,6 +160,11 @@ button.aug:hover{filter:brightness(1.12);transform:translateY(-4px)}
 #fx .at{position:fixed;transform:translate(-50%,-115%)}
 #fx .at .k,#fx .at .k.l{font-size:clamp(22px,3.4vw,46px);padding:.12em .35em;white-space:nowrap;-webkit-text-stroke:1.5px var(--fc)}
 #fx .at .k small{font-size:.42em}
+#fx .k.au{animation-duration:.95s;font-size:clamp(30px,5.5vw,72px)}
+#fx .at .k.au{font-size:clamp(18px,2.8vw,36px);-webkit-text-stroke:1px var(--fc)}
+#fx .k em{display:block;font-style:normal;font-size:.36em;letter-spacing:.2em;color:#f0e6d2;-webkit-text-stroke:0;text-shadow:0 0 8px var(--fc)}
+#fx .fsh{display:inline-block;vertical-align:middle;margin-right:.15em;width:.9em;height:.9em;animation:brk 1.2s .25s ease-out both}
+#fx .fsh svg{width:100%;height:100%}
 #fx .k small{display:block;font-size:.3em;margin-top:.35em;-webkit-text-stroke:0;color:#fff;text-shadow:0 0 10px var(--fc),0 2px 0 #000}
 @keyframes fxk{0%{opacity:0;transform:scale(2.4)}14%{opacity:1;transform:scale(1)}78%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){#fx .k{animation:fxr 1.4s both}}
@@ -414,7 +419,7 @@ const H=[
 {id:'sticker',n:'스티커',c:'#ff8a2b',x:'후보 맨 앞 카드에 스티커가 붙는다. 그 카드를 고르면 모루 2개.',o:'HEARTSTEEL: 스티커 붙은 증강에 보너스'},
 {id:'bounty',n:'현상금',c:'#e5383b',x:'잡기에 성공하면 모루 1개를 더 받는다.',o:'True Damage: 처치 시 스탯 모루 드롭'},
 {id:'revive',n:'부활 토큰',c:'#22d3ee',x:'잡기 4번마다 부활 토큰 1개. 내 말이 잡힐 때 자동으로 내서 그 말은 그 칸에 남는다.',o:'Bit Rush: 토큰 모으면 부활'},
-{id:'disco',n:'디스코 볼',c:'#9dff3c',x:'아무 팀이든 방에 멈출 때마다 1칸 칠한다. 5칸이 차면 모든 팀 모루 2개, 다시 0부터.',o:'Space Groove: 디스코볼 터지면 전원 골드'},
+{id:'disco',n:'디스코 볼',c:'#9dff3c',x:'아무 팀이든 방이나 네 모서리(참먹이·모·뒷모·찌모)에 멈출 때마다 1칸 칠한다. 5칸이 차면 모든 팀 모루 2개, 다시 0부터.',o:'Space Groove: 디스코볼 터지면 전원 골드'},
 {id:'bees',n:'벌떼',c:'#ffc21a',x:'라운드마다 시작할 때 진행자가 윷을 던진다. 참먹이에서 그 칸 수만큼 간 자리의 말은 모두 1칸 뒤로(도 자리면 대기석으로).',o:'The Bee Band: 벌이 맵을 날며 피해'},
 {id:'none',n:'헤드라이너 없음',c:'#5b6b7a',x:'기본 규칙만. 첫 판에 추천.',o:''}];
 const SETS=[['질주','대기석 말을 올릴 때 1칸 더','매 턴 첫 던지기에 1칸 더'],['사냥','잡을 때 모루 1개','잡을 때 추가 던지기 1번 더'],['철벽','판 전체 1번, 잡기를 없던 일로','업힌 묶음이 잡혀도 1개만 대기석으로'],['도박','증강 화면마다 카드 바꾸기 1번 더','증강 화면마다 후보 1장 더']];
@@ -518,7 +523,7 @@ const own=(ti,id)=>st.teams[ti].aug.includes(id);
 const empOn=ti=>!!(st.g.emp&&st.g.emp[ti]&&st.g.turn===ti);
 const has=(ti,id)=>own(ti,id)&&!empOn(ti);
 const imm=j=>own(j,'p13')&&(st.teams[j].immN||0)<3;
-function useImm(j,what){const t=st.teams[j];t.immN=(t.immN||0)+1;glog(`${t.n}: 무적 결계로 ${what} 막음 (남은 ${3-t.immN}번)`);fxAdd(j,[{t:'방어',s:`${t.n} · 무적 결계`}])}
+function useImm(j,what){const t=st.teams[j];t.immN=(t.immN||0)+1;glog(`${t.n}: 무적 결계로 ${what} 막음 (남은 ${3-t.immN}번)`);fxAdd(j,[{t:'방어',s:`${t.n} · 무적 결계 (남은 ${Math.max(0,3-t.immN)}번)`,sh:'#c084fc'}])}
 const setc=(ti,nm)=>st.sets&&!empOn(ti)?setCount(st.teams[ti],nm):0;
 const tname=ti=>st.teams[ti].n;
 const live=j=>!st.teams[j].rank;
@@ -565,7 +570,7 @@ function screenPending(){const r=screens();if(!r.includes(st.round))return false
 function gate(){const G=st.g;if(G.intr)return null;if(screenPending())return'screen';if(G.acts.length)return'acts';if(st.head==='bees'&&G.beeR!==st.round)return'bees';if(has(G.turn,'p6')&&G.mad===null)return'mad';return null}
 function syncFlags(ti){const t=st.teams[ti];st.pc[ti].forEach(p=>{if(!own(ti,'p4'))delete p.giant;if(!own(ti,'p5'))delete p.kid;if(!own(ti,'p7'))delete p.fake});if(!own(ti,'p8'))t.king=null;if(!own(ti,'g7'))st.traps=st.traps.filter(x=>x.ti!==ti);st.g.acts=st.g.acts.filter(a=>own(a.ti,a.type)||a.type==='photo')}
 function questWin(ti,nm){if(st.teams[ti].rank)return;finish(ti,`퀘스트 승리(${nm})`,1);glog(`${tname(ti)}: ${nm} 달성! ${st.teams[ti].rank}위`)}
-function heartCheck(){[0,1,2].forEach(j=>{const t=st.teams[j];if(live(j)&&has(j,'g13')&&!t.used.g13&&t.moru>=5){t.used.g13=1;t.moru-=5;const before=t.aug.slice();const a=rnd(A.filter(x=>x.t==='P'&&!SPEC.includes(x.id)&&!t.aug.includes(x.id)&&noQ(x)));if(a){t.aug.push(a.id);t.seen.push(a.id);gain(t,before)}glog(`${t.n}: 두 번째 심장 완성, 모루 5개로 ${a?a.n:'프리즘'} 획득`)}})}
+function heartCheck(){[0,1,2].forEach(j=>{const t=st.teams[j];if(live(j)&&has(j,'g13')&&!t.used.g13&&t.moru>=5){t.used.g13=1;t.moru-=5;const before=t.aug.slice();const a=rnd(A.filter(x=>x.t==='P'&&!SPEC.includes(x.id)&&!t.aug.includes(x.id)&&noQ(x)));if(a){t.aug.push(a.id);t.seen.push(a.id);gain(t,before)}glog(`${t.n}: 두 번째 심장 완성, 모루 5개로 ${a?a.n:'프리즘'} 획득`);AF(j,'g13',null,`→ ${a?a.n:'프리즘'}`)}})}
 function completeCheck(ti){if(live(ti)&&st.pc[ti].every(p=>p.pos==='d')){finish(ti,'완주 승리',1);glog(`${tname(ti)}: 말을 모두 들여보냄, ${st.teams[ti].rank}위`)}}
 function resolveHit(ti,j,vs,ms,node,lbl,blk){
  const tj=st.teams[j],U=tj.used;
@@ -573,9 +578,9 @@ function resolveHit(ti,j,vs,ms,node,lbl,blk){
  if(vs.some(p=>p.fake)&&!U.p7&&!ms.some(p=>p.giant)&&!(ms.length&&imm(ti)&&(useImm(ti,'가짜 말 반격'),1))){U.p7=1;if(!ms.length){glog(`${tname(j)} 광대의 속임수! 가짜 말이라 ${tname(ti)} 공격이 빗나갔습니다`);return'miss'}ms.forEach(p=>{p.pos='h';p.via=null;p.ret=false});glog(`${tname(j)} 광대의 속임수! 가짜 말이었습니다. ${tname(ti)} 말 ${ms.length}개가 대기석으로`);catchEvent(j,[{j:ti,n:ms.length}],false);return'rev'}
  if(king&&imm(j))glog(`${tname(j)}: 방의 왕이라 무적 결계가 막지 못함`);
  if(!king){
-  if(has(j,'s5')&&!U.s5){U.s5=1;glog(`${tname(j)}: 두꺼운 등껍질로 잡기 무효`);fxAdd(j,[{t:'방어',s:`${tname(j)} · 두꺼운 등껍질`,k:node}]);return 0}
-  if(setc(j,'철벽')>=2&&!U.set2){U.set2=1;glog(`${tname(j)}: 철벽 세트로 잡기 무효`);fxAdd(j,[{t:'방어',s:`${tname(j)} · 철벽 세트`,k:node}]);return 0}
-  if(st.head==='revive'&&tj.rev>0){tj.rev--;glog(`${tname(j)}: 부활 토큰으로 버팀`);fxAdd(j,[{t:'부활',s:`${tname(j)} · 부활 토큰`,k:node}]);return 0}
+  if(has(j,'s5')&&!U.s5){U.s5=1;glog(`${tname(j)}: 두꺼운 등껍질로 잡기 무효`);fxAdd(j,[{t:'방어',s:`${tname(j)} · 두꺼운 등껍질`,k:node,sh:'#4ade80'}]);return 0}
+  if(setc(j,'철벽')>=2&&!U.set2){U.set2=1;glog(`${tname(j)}: 철벽 세트로 잡기 무효`);fxAdd(j,[{t:'방어',s:`${tname(j)} · 철벽 세트`,k:node,sh:'#c8aa6e'}]);return 0}
+  if(st.head==='revive'&&tj.rev>0){tj.rev--;glog(`${tname(j)}: 부활 토큰으로 버팀`);fxAdd(j,[{t:'부활',s:`${tname(j)} · 부활 토큰`,k:node,sh:'#22d3ee'}]);return 0}
   if(blk&&blk.has(j))return 0;
   if(imm(j)){useImm(j,lbl||'잡기');if(blk)blk.add(j);return 0}
  }
@@ -588,21 +593,21 @@ function resolveHit(ti,j,vs,ms,node,lbl,blk){
 }
 function catchEvent(ci,victims,own,ms){
  const G=st.g,t=st.teams[ci];t.catch++;
- let bonus=has(ci,'g1')?2:1;if(setc(ci,'사냥')>=3)bonus++;
+ let bonus=has(ci,'g1')?2:1;if(has(ci,'g1')&&own&&ci===G.turn)AF(ci,'g1',fxK,'2번 더 던짐');if(setc(ci,'사냥')>=3)bonus++;
  let mo=0;if(has(ci,'s7'))mo++;if(setc(ci,'사냥')>=2)mo++;if(st.head==='bounty')mo++;
  victims.forEach(v=>{
-  const tj=st.teams[v.j];tj.moru++;tj.death=(tj.death||0)+v.n;t.kill=(t.kill||0)+v.n;tj.stk=0;if(ms&&has(v.j,'p16'))ms.filter(p=>p.pos!=='h'&&p.pos!=='d').slice(0,1).forEach(p=>{p.tg=p.tg||{};p.tg[v.j]=(p.tg[v.j]||0)+v.n});
+  const tj=st.teams[v.j];tj.moru++;tj.death=(tj.death||0)+v.n;t.kill=(t.kill||0)+v.n;tj.stk=0;if(ms&&has(v.j,'p16'))ms.filter(p=>p.pos!=='h'&&p.pos!=='d').slice(0,1).forEach(p=>{p.tg=p.tg||{};p.tg[v.j]=(p.tg[v.j]||0)+v.n;AF(v.j,'p16',p.pos,'표적 표시')});
   if(has(ci,'g11')&&t.lastBy===v.j){mo+=2;glog(`${t.n}: 복수의 칼날 모루 +2`)}
   tj.lastBy=ci;
   const cr=G.cr[v.j];if(cr.r!==st.round){cr.r=st.round;cr.n=0}cr.n++;
   if(cr.n>=2&&!G.prot[v.j]){G.prot[v.j]=true;glog(`${tj.n}: 연속 잡힘 보호, 자기 다음 턴 끝까지 잡히지 않음`)}
-  if(has(v.j,'g4')&&!G.intr&&live(v.j)&&v.j!==G.turn)G.pend.push(v.j);
+  if(has(v.j,'g4')&&!G.intr&&live(v.j)&&v.j!==G.turn){G.pend.push(v.j);AF(v.j,'g4',fxK,'잡힌 뒤 1번 던짐')}
   glog(`${t.n}: ${tj.n} 말 ${v.n}개 잡음 (${tj.n} 모루 +1)`);
  });
  t.moru+=mo;if(mo)glog(`${t.n}: 잡기 보상 모루 +${mo}`);
  if(st.head==='revive'){t.revc=(t.revc||0)+1;if(t.revc%4===0){t.rev=(t.rev||0)+1;glog(`${t.n}: 부활 토큰 +1`)}}
  if(own&&ci===G.turn){G.left+=bonus;glog(`${t.n}: 한 번 더 던지기 +${bonus}`)}
- if(has(ci,'g12')&&t.catch-(t.cAt.g12||0)===3)glog(`${t.n}: 금 뒤집개 완성, 매 턴 첫 던지기 +1칸`);
+ if(has(ci,'g12')&&t.catch-(t.cAt.g12||0)===3){glog(`${t.n}: 금 뒤집개 완성, 매 턴 첫 던지기 +1칸`);AF(ci,'g12',fxK,'퀘스트 완료')}
  const sum=victims.reduce((a,v)=>a+v.n,0),key=st.round+'-'+(G.tn||0);G.mk=G.mk||{};const m=G.mk[ci]&&G.mk[ci].k===key?G.mk[ci]:(G.mk[ci]={k:key,n:0});m.n+=sum;t.stk=(t.stk||0)+sum;
  const FL=[{t:['','처치','더블킬','트리플킬','쿼드라킬'][m.n]||'펜타킬',s:`${t.n} · 말 ${sum}개 잡음`}];
  if(t.stk>=5)FL.push({t:'미쳐 날뛰고 있습니다',s:`${t.n} · 안 잡히고 연속 ${t.stk}킬`});
@@ -617,29 +622,29 @@ function photoPass(ti,cells){
 }
 function kidPath(ti,ms,path,own){if(!ms.some(p=>p.kid)||!path||!path.length)return;fxK=[...path].reverse().find(n=>n!=='goal'&&n!=='h')||fxK;const G=st.g,vic=[],blk=new Set();
  for(const nd of [...new Set(path)]){if(nd==='goal'||nd==='h')continue;for(let j=0;j<3;j++){if(j===ti||!live(j))continue;const vs=st.pc[j].filter(p=>p.pos===nd);if(!vs.length||shielded(j,nd)||(G.adv&&G.adv[j]))continue;const r=resolveHit(ti,j,vs,ms,nd,undefined,blk);if(r==='rev'){if(vic.length)catchEvent(ti,vic,false);return'rev'}if(r>0){const e=vic.find(x=>x.j===j);e?e.n+=r:vic.push({j,n:r})}}}
- if(vic.length)catchEvent(ti,vic,own,ms)}
+ if(vic.length){AF(ti,'p5',fxK,'지나가며 잡기');catchEvent(ti,vic,own,ms)}}
 function arrive(ti,k,ms,path,own){
  const G=st.g,t=st.teams[ti];fxK=k;
  const tr=st.traps.findIndex(x=>x.k===k&&x.ti!==ti);
  if(tr>=0&&(G.adv&&G.adv[ti]||ms.some(p=>p.sv))){const o=st.traps[tr].ti;st.traps.splice(tr,1);glog(`${tname(ti)} 무적이라 ${tname(o)} 함정만 사라짐`)}
  else if(tr>=0&&G.emp&&G.emp[st.traps[tr].ti]){const o=st.traps[tr].ti;st.traps.splice(tr,1);glog(`${tname(o)} 함정이 EMP로 꺼져 있어 함정만 사라짐`)}
  else if(tr>=0&&!ms.some(p=>p.giant)&&imm(ti)){st.traps.splice(tr,1);useImm(ti,'함정')}
- else if(tr>=0&&!ms.some(p=>p.giant)){const o=st.traps[tr].ti;st.traps.splice(tr,1);ms.forEach(p=>{p.pos='h';p.via=null;p.ret=false});glog(`${t.n} 말 ${ms.length}개가 ${tname(o)} 함정에 걸려 대기석으로`);catchEvent(o,[{j:ti,n:ms.length}],false);return}
- let nodes=[k];if(ms.some(p=>p.kid))nodes=nodes.concat(path);if(has(ti,'p9'))nodes=nodes.concat((t.aug.includes('p15')?ropts:opts)(k,ms[0].via,true,ms.some(p=>p.giant),false).map(x=>x[0]).filter(x=>x!=='goal'&&x!=='h'));if(ms.some(p=>p.giant))nodes=nodes.concat(ADJ(k));nodes=[...new Set(nodes)];
- const vic=[],blk=new Set(),ga=ms.some(p=>p.giant)||ms.length>=3;
- for(const nd of nodes){for(let j=0;j<3;j++){if(j===ti||!live(j))continue;const vs=st.pc[j].filter(p=>p.pos===nd);if(nd===k&&vs.length&&(shielded(j,k,ga)||(G.adv&&G.adv[j]))){glog(`${t.n} 말이 ${tname(j)} 말과 같은 칸에 멈춤 (무적이라 못 잡음)`);fxAdd(j,[{t:'방어',s:`${tname(j)} · ${vs.some(p=>p.sv)?'전운보초':G.prot[j]?'연속 잡힘 보호':G.adv&&G.adv[j]?'전진 무적':'방석'}`}]);continue}if(!vs.length||(nd!==k&&shielded(j,nd))||(G.adv&&G.adv[j]))continue;const r=resolveHit(ti,j,vs,ms,nd,undefined,blk);if(r==='rev'){if(vic.length)catchEvent(ti,vic,false);return}if(r>0){const e=vic.find(x=>x.j===j);e?e.n+=r:vic.push({j,n:r})}}}
+ else if(tr>=0&&!ms.some(p=>p.giant)){const o=st.traps[tr].ti;st.traps.splice(tr,1);AF(o,'g7',k,'함정 발동');ms.forEach(p=>{p.pos='h';p.via=null;p.ret=false});glog(`${t.n} 말 ${ms.length}개가 ${tname(o)} 함정에 걸려 대기석으로`);catchEvent(o,[{j:ti,n:ms.length}],false);return}
+ let nodes=[k],hN=[];if(ms.some(p=>p.kid))nodes=nodes.concat(path);if(has(ti,'p9'))nodes=nodes.concat(hN=(t.aug.includes('p15')?ropts:opts)(k,ms[0].via,true,ms.some(p=>p.giant),false).map(x=>x[0]).filter(x=>x!=='goal'&&x!=='h'));if(ms.some(p=>p.giant))nodes=nodes.concat(ADJ(k));nodes=[...new Set(nodes)];
+ const vic=[],blk=new Set(),ga=ms.some(p=>p.giant)||ms.length>=3,ufx=new Set();
+ for(const nd of nodes){for(let j=0;j<3;j++){if(j===ti||!live(j))continue;const vs=st.pc[j].filter(p=>p.pos===nd);if(nd===k&&vs.length&&(shielded(j,k,ga)||(G.adv&&G.adv[j]))){glog(`${t.n} 말이 ${tname(j)} 말과 같은 칸에 멈춤 (무적이라 못 잡음)`);fxAdd(j,[{t:'방어',s:`${tname(j)} · ${vs.some(p=>p.sv)?'전운보초':G.prot[j]?'연속 잡힘 보호':G.adv&&G.adv[j]?'전진 무적':'방석'}`}]);continue}if(!vs.length||(nd!==k&&shielded(j,nd))||(G.adv&&G.adv[j]))continue;const r=resolveHit(ti,j,vs,ms,nd,undefined,blk);if(r==='rev'){if(vic.length)catchEvent(ti,vic,false);return}if(r>0){const e=vic.find(x=>x.j===j);e?e.n+=r:vic.push({j,n:r});if(nd!==k&&!ufx.has(nd)){ufx.add(nd);AF(ti,hN.includes(nd)?'p9':'p5',nd,hN.includes(nd)?'앞 칸 잡기':'지나가며 잡기')}}}}
  if(vic.length)catchEvent(ti,vic,own,ms);
  if(['o5','o10','o15'].includes(k)&&has(ti,'g10')){t.moru++;glog(`${t.n}: 모서리 수금 모루 +1`)}
+ if(st.head==='disco'&&['c','o0','o5','o10','o15'].includes(k)){G.disco=(G.disco||0)+1;glog(`디스코 볼 ${G.disco}/5`);if(G.disco>=5){G.disco=0;st.teams.forEach(x=>x.moru+=2);glog('디스코 볼이 터졌습니다! 모든 팀 모루 +2');fxAdd(ti,[{t:'디스코 볼 폭발',s:'모든 팀 모루 +2',k,col:'#9dff3c'}])}else fxAdd(ti,[{t:'디스코 볼',s:`${G.disco}/5`,k,a:1,col:'#9dff3c'}])}
  if(k==='c'){
-  if(st.head==='disco'){G.disco=(G.disco||0)+1;glog(`디스코 볼 ${G.disco}/5`);if(G.disco>=5){G.disco=0;st.teams.forEach(x=>x.moru+=2);glog('디스코 볼이 터졌습니다! 모든 팀 모루 +2')}}
-  if(has(ti,'p8')&&!(t.king&&st.pc[ti].some(p=>p.i===t.king.i&&p.pos==='c'))){t.king={i:ms[0].i,cnt:0,fresh:1};glog(`${t.n}: 방의 왕 도전 시작 (다음 내 턴 5번)`)}
+  if(has(ti,'p8')&&!(t.king&&st.pc[ti].some(p=>p.i===t.king.i&&p.pos==='c'))){t.king={i:ms[0].i,cnt:0,fresh:1};AF(ti,'p8','c','도전 시작');glog(`${t.n}: 방의 왕 도전 시작 (다음 내 턴 5번)`)}
  }
 }
 function nextTurn(){
  const G=st.g,ti=G.turn,t=st.teams[ti];G.tn=(G.tn||0)+1;
  if(live(ti)&&has(ti,'p8')&&st.pc[ti].some(p=>p.pos==='c')){t.moru++;glog(`${t.n}: 방을 지켜 모루 +1`)}
  if(G.emp&&G.emp[ti]){G.emp[ti]=0;glog(`${t.n}: EMP 효과 끝`)}
- if(live(ti)&&t.king){const kp=st.pc[ti].find(p=>p.i===t.king.i);if(kp&&kp.pos==='c'){if(t.king.fresh)t.king.fresh=0;else{t.king.cnt++;glog(`${t.n}: 방의 왕 ${t.king.cnt}/5`);if(t.king.cnt>=5)questWin(ti,'방의 왕')}}else t.king=null}
+ if(live(ti)&&t.king){const kp=st.pc[ti].find(p=>p.i===t.king.i);if(kp&&kp.pos==='c'){if(t.king.fresh)t.king.fresh=0;else{t.king.cnt++;glog(`${t.n}: 방의 왕 ${t.king.cnt}/5`);AF(ti,'p8','c',`${t.king.cnt}/5`);if(t.king.cnt>=5)questWin(ti,'방의 왕')}}else t.king=null}
  if(G.prot[ti]){G.prot[ti]=false;glog(`${t.n}: 연속 잡힘 보호 끝`)}
  if(G.adv&&G.adv[ti]){if(G.adv[ti]===2)G.adv[ti]=1;else{delete G.adv[ti];glog(`${t.n}: 전진 무적 끝`)}}
  st.pc[ti].forEach(p=>{if(p.sv){if(p.sv===2)p.sv=1;else delete p.sv}});G.rm={};
@@ -660,11 +665,11 @@ function after(){heartCheck();checkEnd()}
 function throwIn(v,rz){
  const G=st.g;if(G.left<=0||gate())return;save();
  G.left--;const ti=G.turn,t=tname(ti)+(rz?' (랜덤)':'');G.last=-1;G.shown=(rz?'랜덤 ':'')+v;
- if(v==='빽도'&&own(ti,'p15')){v='모';glog(`${t}: 빽도! 역역발상 발동, 모로 칩니다`)}
+ if(v==='빽도'&&own(ti,'p15')){v='모';glog(`${t}: 빽도! 역역발상 발동, 모로 칩니다`);AF(ti,'p15',null,'빽도 → 모')}
  if(v==='낙')glog(`${t}: 낙(무효)`);
  else if(v==='빽도'&&!onBoard(ti)&&!G.q.some(c=>c.v!=='빽도')&&!has(ti,'s6'))glog(`${t}: 빽도인데 판에 말이 없어 넘어감`);
  else{const c={v,n:STEP[v],m:0,first:G.thrown===0&&!G.intr};if(has(ti,'p6')&&!G.intr&&G.mad)c.mad=G.mad;G.q.push(c);G.last=G.q.length-1;
-  if(v==='윷'||v==='모'){if(has(ti,'p3'))glog(`${t}: ${v} (기본으로 돌아가기라 추가 던지기 없음)`);else{G.left++;glog(`${t}: ${v}! 한 번 더`)}}else glog(`${t}: ${v}`)}
+  if(v==='윷'||v==='모'){if(has(ti,'p3')){glog(`${t}: ${v} (기본으로 돌아가기라 추가 던지기 없음)`);AF(ti,'p3',null,'추가 던지기 없음')}else{G.left++;glog(`${t}: ${v}! 한 번 더`)}}else glog(`${t}: ${v}`)}
  G.thrown++;G.ci=G.q.length?G.q.length-1:0;
  checkEnd();
 }
@@ -680,6 +685,12 @@ function moveOpts(){
 }
 function doMove(r){
  const G=st.g,ti=G.turn,c=G.q[G.ci];if(!r||r.bl||!c)return;save();
+ const fh0=String(G.sel)[0]==='h',ms0=movers(ti,G.sel),mv=[];
+ if(c.v==='집념')mv.push(['s10','1칸 더']);else if(c.v==='나눔')mv.push(['g6',`${c.n}칸`]);
+ else{if(c.v==='도'&&has(ti,'s1'))mv.push(['s1','도 2칸']);if(fh0&&has(ti,'s2'))mv.push(['s2','칸 +1']);if(c.first&&g12on(ti))mv.push(['g12','첫 던지기 +1칸']);if(c.v==='빽도'&&c.f&&has(ti,'s6'))mv.push(['s6','빽도로 1칸 앞']);if(has(ti,'p3')&&c.b)mv.push(['p3',c.b>0?'1칸 더':'1칸 덜'])}
+ if(!fh0&&has(ti,'g2')&&r.pos!=='goal'&&r.pos!=='h'&&ms0.length){const n0=eff(c,ti,false);if(!routes(G.sel,ms0[0].via,n0,ms0.some(p=>p.giant)||G.nos,false,own(ti,'p15')).some(x=>x.pos===r.pos&&x.via===r.via))mv.push(['g2','지름길로 꺾음'])}
+ if(fh0&&has(ti,'g17'))mv.push(['g17','새 말 무적']);
+ mv.forEach(([id,sub])=>AF(ti,id,r.pos,sub));
  const fh=String(G.sel)[0]==='h',ms=movers(ti,G.sel),t=tname(ti),mn=eff(c,ti,G.sel[0]==='h'),lab=(c.fix?(c.v==='집념'?'집념':'나눔'):c.v)+' '+(mn<0?'1칸 뒤로':mn+'칸');
  G.q.splice(G.ci,1);G.ci=0;G.sel=null;G.last=-1;G.nos=false;
  if(c.v==='개'&&!c.fix&&has(ti,'s10'))G.q.push({v:'집념',n:1,fix:1});
@@ -715,20 +726,20 @@ function actTap(k){
  save();
  if(a.type==='g5'&&imm(a.tj)){useImm(a.tj,'원거리 포격');G.q.splice(G.ci,1);G.ci=0}
  else if(a.type==='g5'){const ps=st.pc[a.tj].filter(p=>p.pos===a.from);ps.forEach(p=>{p.pos=k;p.via=k==='h'?null:viaOf(k);p.ret=false});G.q.splice(G.ci,1);G.ci=0;glog(`${T.n}: 원거리 포격, ${tname(a.tj)} 말 ${ps.length}개를 3칸 되돌림`)}
- else if(a.type==='g8'||a.type==='s12'){const ps=st.pc[ti].filter(p=>p.pos===a.from),tg=st.pc[ti].find(p=>p.pos===k);ps.forEach(p=>{p.pos=k;p.via=tg.via;p.ret=tg.ret});T.used[a.type]=1;glog(`${T.n}: ${a.type==='g8'?'순간이동':'몰래 업기'}, 말 ${ps.length}개를 옮겨 업음`)}
+ else if(a.type==='g8'||a.type==='s12'){const ps=st.pc[ti].filter(p=>p.pos===a.from),tg=st.pc[ti].find(p=>p.pos===k);ps.forEach(p=>{p.pos=k;p.via=tg.via;p.ret=tg.ret});T.used[a.type]=1;glog(`${T.n}: ${a.type==='g8'?'순간이동':'몰래 업기'}, 말 ${ps.length}개를 옮겨 업음`);AF(ti,a.type,k,`말 ${ps.length}개`)}
  else if(a.type==='p12'&&imm([0,1,2].find(j=>j!==ti&&live(j)&&st.pc[j].some(p=>p.pos===k)))){useImm([0,1,2].find(j=>j!==ti&&live(j)&&st.pc[j].some(p=>p.pos===k)),'자리 바꾸기');T.used.p12=1}
- else if(a.type==='p12'){const j=[0,1,2].find(j=>j!==ti&&live(j)&&st.pc[j].some(p=>p.pos===k));const mine=st.pc[ti].filter(p=>p.pos===a.from),th=st.pc[j].filter(p=>p.pos===k);const mv=mine[0].via,mr=mine[0].ret;mine.forEach(p=>{p.pos=k;p.via=th[0].via;p.ret=th[0].ret});th.forEach(p=>{p.pos=a.from;p.via=mv;p.ret=mr});T.used.p12=1;glog(`${T.n}: 자리 바꾸기, ${tname(j)} 말과 맞바꿈`)}
- else if(a.type==='p11'){const vic=[];for(let j=0;j<3;j++){if(j===ti||!live(j))continue;const vs=st.pc[j].filter(p=>p.pos===k);if(vs.length){const r=resolveHit(ti,j,vs,[],k,'눈덩이');if(r>0)vic.push({j,n:r})}}G.left--;T.snow=(T.snow||0)+1;glog(`${T.n}: 거대한 눈덩이 (${T.snow}/2)`);if(vic.length)catchEvent(ti,vic,true)}
+ else if(a.type==='p12'){const j=[0,1,2].find(j=>j!==ti&&live(j)&&st.pc[j].some(p=>p.pos===k));const mine=st.pc[ti].filter(p=>p.pos===a.from),th=st.pc[j].filter(p=>p.pos===k);const mv=mine[0].via,mr=mine[0].ret;mine.forEach(p=>{p.pos=k;p.via=th[0].via;p.ret=th[0].ret});th.forEach(p=>{p.pos=a.from;p.via=mv;p.ret=mr});T.used.p12=1;glog(`${T.n}: 자리 바꾸기, ${tname(j)} 말과 맞바꿈`);AF(ti,'p12',k,`${tname(j)} 말과 맞바꿈`)}
+ else if(a.type==='p11'){const vic=[];for(let j=0;j<3;j++){if(j===ti||!live(j))continue;const vs=st.pc[j].filter(p=>p.pos===k);if(vs.length){const r=resolveHit(ti,j,vs,[],k,'눈덩이');if(r>0)vic.push({j,n:r})}}G.left--;T.snow=(T.snow||0)+1;glog(`${T.n}: 거대한 눈덩이 (${T.snow}/2)`);AF(ti,'p11',k,`${T.snow}/2`);if(vic.length)catchEvent(ti,vic,true)}
  G.act=null;completeCheck(ti);after();
 }
 function setupTap(k){
  const G=st.g,a=G.acts[0],ti=a.ti;
- if(a.type==='g7'){if(st.pc.some(t=>t.some(p=>p.pos===k))||st.traps.some(x=>x.k===k))return;save();st.traps.push({k,ti});a.n--;glog(`${tname(ti)}: 함정 설치`);if(a.n<=0)G.acts.shift();return}
+ if(a.type==='g7'){if(st.pc.some(t=>t.some(p=>p.pos===k))||st.traps.some(x=>x.k===k))return;save();st.traps.push({k,ti});a.n--;glog(`${tname(ti)}: 함정 설치`);AF(ti,'g7',k,'설치');if(a.n<=0)G.acts.shift();return}
  const p=st.pc[ti].find(p=>p.pos===k&&!p.giant&&!p.kid);if(!p)return;if(a.type==='p4'&&st.pc[ti].filter(q=>q.pos===k).length>1){glog(`${tname(ti)}: 업힌 말은 거인이 될 수 없음`);render();return}save();markPiece(a.type,p);G.acts.shift();
 }
 const MKN={p4:'거인',p5:'꼬마',p7:'가짜 말'};
 function canMark(ti,x){const ps=st.pc[ti];if(!ps.some(p=>p.pos!=='d'&&!p.giant&&!p.kid))return false;if(x==='p4')return!ps.some(p=>p.giant&&p.pos!=='d');if(x==='p5')return!ps.some(p=>p.kid&&p.pos!=='d');return!st.teams[ti].used.p7&&!ps.some(p=>p.fake&&p.pos!=='d')}
-function markPiece(type,p){const G=st.g,ac=G.acts[0],ti=ac.ti;if(ac.re&&(type==='p4'||type==='p5')){const f=type==='p4'?'giant':'kid';st.pc[ti].forEach(q=>{if(q!==p)delete q[f]});G.rm=G.rm||{};G.rm[type]=1}if(type==='p4'){p.giant=1;glog(`${tname(ti)}: 거인이 생겼습니다`)}else if(type==='p5'){p.kid=1;glog(`${tname(ti)}: 꼬마 자객이 생겼습니다`)}else{p.fake=1;glog(`${tname(ti)}: 가짜 말을 몰래 정했습니다`)}}
+function markPiece(type,p){const G=st.g,ac=G.acts[0],ti=ac.ti;if(ac.re&&(type==='p4'||type==='p5')){const f=type==='p4'?'giant':'kid';st.pc[ti].forEach(q=>{if(q!==p)delete q[f]});G.rm=G.rm||{};G.rm[type]=1}if(type==='p4'){p.giant=1;glog(`${tname(ti)}: 거인이 생겼습니다`)}else if(type==='p5'){p.kid=1;glog(`${tname(ti)}: 꼬마 자객이 생겼습니다`);AF(ti,'p5',p.pos==='h'?null:p.pos,'꼬마 정함')}else{p.fake=1;glog(`${tname(ti)}: 가짜 말을 몰래 정했습니다`)}}
 function nodeTap(k){
  const G=st.g;
  if(G.man){
@@ -755,13 +766,13 @@ function boardClick(a,v,b){
  if(a==='th')throwIn(v);
  else if(a==='thr')throwIn(throwSticks(),1);
  else if(a==='p3b'){if(c&&has(ti,'p3')&&!c.fix&&c.v!=='빽도')c.b=j}
- else if(a==='emp'){if(has(ti,'g14')&&!T.used.g14&&!G.intr){save();T.used.g14=1;const hit=[0,1,2].filter(x=>x!==ti&&live(x)&&!(imm(x)&&(useImm(x,'EMP'),1)));hit.forEach(x=>{st.teams[x].moru=0;G.emp[x]=1});glog(`${T.n}: EMP 발동! ${hit.length?hit.map(tname).join('·')+' 모루 0, 다음 턴 증강 꺼짐':'통하는 팀 없음'}`)}}
+ else if(a==='emp'){if(has(ti,'g14')&&!T.used.g14&&!G.intr){save();T.used.g14=1;const hit=[0,1,2].filter(x=>x!==ti&&live(x)&&!(imm(x)&&(useImm(x,'EMP'),1)));hit.forEach(x=>{st.teams[x].moru=0;G.emp[x]=1});AF(ti,'g14',null,hit.length?hit.map(tname).join('·')+' 증강 꺼짐':'통하는 팀 없음');glog(`${T.n}: EMP 발동! ${hit.length?hit.map(tname).join('·')+' 모루 0, 다음 턴 증강 꺼짐':'통하는 팀 없음'}`)}}
  else if(a==='qs'){G.ci=j;G.act=null}
  else if(a==='qx'){save();G.q.splice(G.ci,1);G.ci=0;G.sel=null;G.act=null;checkEnd()}
  else if(a==='mo'){if(c&&c.n>0&&!c.fix&&!G.mu&&T.moru>0){save();c.m=1;T.moru--;G.mu=true}}
  else if(a==='hp'){G.sel=G.sel===v?null:v;G.act=null}
  else if(a==='nd')nodeTap(v);
- else if(a==='rethrow'){const lc=G.q[G.last];if(lc&&has(ti,'s4')&&!T.used.s4){save();G.q.splice(G.last,1);if((lc.v==='윷'||lc.v==='모')&&!has(ti,'p3'))G.left--;G.left++;T.used.s4=1;G.last=-1;G.ci=0;glog(`${T.n}: 다시 던지기 (${lc.v} 버림)`)}}
+ else if(a==='rethrow'){const lc=G.q[G.last];if(lc&&has(ti,'s4')&&!T.used.s4){save();G.q.splice(G.last,1);if((lc.v==='윷'||lc.v==='모')&&!has(ti,'p3'))G.left--;G.left++;T.used.s4=1;G.last=-1;G.ci=0;glog(`${T.n}: 다시 던지기 (${lc.v} 버림)`);AF(ti,'s4',null,`${lc.v} 버림`)}}
  else if(a==='flip'){if(c&&c.v==='빽도'&&has(ti,'s6')){save();c.f=!c.f}}
  else if(a==='split'){if(c&&has(ti,'g6')&&(c.v==='윷'||c.v==='모')){save();const x=j,y=eff(c,ti,false)-j;G.q.splice(G.ci,1,{v:'나눔',n:x,fix:1,src:c.v},{v:'나눔',n:y,fix:1,src:c.v});glog(`${T.n}: 나눠 걷기 ${x}+${y}`)}}
  else if(a==='acth'){if(G.act)actTap('h')}
@@ -808,6 +819,7 @@ function renderBoard(){
  const ring=(k,col,lab)=>{const[x,y]=k==='goal'?[328,328]:NODE[k];return`<g data-a="nd" data-v="${k}"><circle cx="${x}" cy="${y}" r="24" fill="color-mix(in srgb,${col} 20%,transparent)" stroke="${col}" stroke-width="3" stroke-dasharray="6 5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" fill="${col}">${lab}</text></g>`};
  if(!G.man){if(G.act)cands().forEach(k=>s+=ring(k,'#0ac8b9','선택'));else moveOpts().forEach(r=>s+=ring(r.pos,r.bl?'#8e98a3':TC[G.turn],r.pos==='goal'?'골인':r.bl?'못 멈춤'+(r.why?'·'+r.why:''):'여기'))}
  if(!G.man&&!G.act&&G.sel!==null)s+=killRange();
+ if(st.head==='disco'){const d=G.disco||0;s+=`<g pointer-events="none"><circle cx="75" cy="128" r="15" fill="#0a1428" stroke="#9dff3c" stroke-width="2"/><path d="M60 128h30M75 113v30M64 118q11 10 22 0M64 138q11-10 22 0" stroke="#9dff3c" stroke-width="1.2" fill="none" opacity=".7"/>${[0,1,2,3,4].map(i=>`<rect x="${53+i*9}" y="149" width="7" height="9" rx="1.5" fill="${i<d?'#9dff3c':'transparent'}" stroke="#9dff3c" stroke-width="1.2"/>`).join('')}<text x="75" y="172" text-anchor="middle" font-size="11" fill="#9dff3c" style="stroke:none">디스코 ${d}/5</text></g>`}
  sv.innerHTML=s;
 }
 const ACTN={g5:'원거리 포격',g8:'순간이동',s12:'몰래 업기',p12:'자리 바꾸기',p11:'거대한 눈덩이'};
@@ -896,9 +908,9 @@ const lateQ=()=>st.round>=screens()[2],noQ=a=>!(lateQ()&&a.n.startsWith('퀘스�
 const randP=(t,ex)=>{const c=A.filter(a=>a.t==='P'&&!SPEC.includes(a.id)&&!t.aug.includes(a.id)&&!ex.includes(a.id)&&noQ(a)),u=c.filter(a=>!st.teams.some(x=>x!==t&&x.aug.includes(a.id)));return rnd(u.length?u:c)};
 function pick(i){
  const h=st.hand,t=st.teams[h.ti],id=h.cards[i].id;save();const before=t.aug.slice();
- if(id==='g9'){const a=randP(t,[]);if(a)t.aug.push(a.id)}
- else if(id==='p1'){const k=t.aug.length+1,out=t.aug.includes('p15')?['p15']:[];for(let j=0;j<k;j++){const a=rnd(A.filter(x=>x.t==='P'&&!SPEC.includes(x.id)&&!out.includes(x.id)&&noQ(x)));if(a)out.push(a.id)}t.aug=out}
- else if(id==='p2'){const ex=h.cards.map(c=>c.id);for(let j=0;j<2;j++){const a=rnd(A.filter(x=>!SPEC.includes(x.id)&&!t.aug.includes(x.id)&&!ex.includes(x.id)&&noQ(x)));if(a)t.aug.push(a.id)}}
+ if(id==='g9'){const a=randP(t,[]);if(a){t.aug.push(a.id);AF(h.ti,'g9',null,`→ ${a.n}`)}}
+ else if(id==='p1'){const k=t.aug.length+1,out=t.aug.includes('p15')?['p15']:[];for(let j=0;j<k;j++){const a=rnd(A.filter(x=>x.t==='P'&&!SPEC.includes(x.id)&&!out.includes(x.id)&&noQ(x)));if(a)out.push(a.id)}t.aug=out;AF(h.ti,'p1',null,'증강 전부 프리즘으로')}
+ else if(id==='p2'){const ex=h.cards.map(c=>c.id);for(let j=0;j<2;j++){const a=rnd(A.filter(x=>!SPEC.includes(x.id)&&!t.aug.includes(x.id)&&!ex.includes(x.id)&&noQ(x)));if(a)t.aug.push(a.id)}AF(h.ti,'p2',null,'무작위 2장')}
  else t.aug.push(id);
  gain(t,before);
  if(h.stk===i)t.moru+=2;
@@ -911,10 +923,10 @@ function advanceAll(ti,n){
   const r=routes(k,ms[0].via,n,ms.some(p=>p.giant),false,rev)[0];if(!r)continue;if(r.pos!=='goal'&&blockedFor(ti,r.pos,ms))continue;
   photoPass(ti,(r.path||[]).concat([r.pos]));moved+=ms.length;
   if(r.pos==='goal'){if(kidPath(ti,ms,r.path,false)!=='rev'){ms.forEach(p=>{p.pos='d';p.via=null;p.ret=false;delete p.sv;delete p.tg});fxAdd(ti,[{t:'골인',s:`${tname(ti)} · 말 ${ms.length}개`,k:'goal'}])}}
-  else{const ret=!rev&&r.pos==='o0';ms.forEach(p=>{p.pos=r.pos;p.via=r.via;p.ret=ret});if(k==='h')ms.forEach(p=>{delete p.tg});if(k==='h'&&has(ti,'g17'))ms.forEach(p=>{p.sv=(st.g.turn===ti&&!screenPending())?2:1});st.pc[ti].filter(p=>p.pos===r.pos).forEach(p=>{p.via=r.via;p.ret=ret});arrive(ti,r.pos,ms,r.path,false)}}
+  else{const ret=!rev&&r.pos==='o0';ms.forEach(p=>{p.pos=r.pos;p.via=r.via;p.ret=ret});if(k==='h')ms.forEach(p=>{delete p.tg});if(k==='h'&&has(ti,'g17'))ms.forEach(p=>{p.sv=(st.g.turn===ti&&!screenPending())?2:1});st.pc[ti].filter(p=>p.pos===r.pos).forEach(p=>{p.via=r.via;p.ret=ret});arrive(ti,r.pos,ms,r.path,false)}if(moved===ms.length)AF(ti,{1:'s13',2:'g15',3:'p14'}[n],r.pos,`말 전부 ${n}칸`)}
  glog(`${tname(ti)}: 전진! 말 ${moved}개가 ${n}칸씩 앞으로`);const G=st.g;G.adv=G.adv||{};G.adv[ti]=(G.turn===ti&&!screenPending())?2:1;glog(`${tname(ti)}: 전진 무적, 다음 턴이 끝날 때까지 잡히지 않음`);completeCheck(ti);
 }
-function gain(t,before){const ti=st.teams.indexOf(t);t.cAt=t.cAt||{};t.used=t.used||{};t.aug.filter(x=>!before.includes(x)).forEach(x=>{t.cAt[x]=x==='p9'?(t.kill||0):t.catch;if(x==='s3')t.moru+=2;if(x==='s8')t.rr+=2;if(['g7','p4','p5','p7'].includes(x))st.g.acts.push({type:x,ti,n:x==='g7'?2:1})});syncFlags(ti);t.aug.filter(x=>!before.includes(x)).forEach(x=>{const n={s13:1,g15:2,p14:3}[x];if(n)advanceAll(ti,n);if(x==='g16')chaos(ti)})}
+function gain(t,before){const ti=st.teams.indexOf(t);t.cAt=t.cAt||{};t.used=t.used||{};t.aug.filter(x=>!before.includes(x)).forEach(x=>{t.cAt[x]=x==='p9'?(t.kill||0):t.catch;if(x==='s3')t.moru+=2;if(x==='s8')t.rr+=2;if(['g7','p4','p5','p7'].includes(x))st.g.acts.push({type:x,ti,n:x==='g7'?2:1})});syncFlags(ti);t.aug.filter(x=>!before.includes(x)).forEach(x=>{const n={s13:1,g15:2,p14:3}[x];if(n)advanceAll(ti,n);if(x==='g16'){AF(ti,'g16',null,'말 전부 무작위 칸');chaos(ti)}})}
 function chaos(ti){const t=st.teams[ti],rev=own(ti,'p15'),cells=Object.keys(NODE);let n=0,h=0;
  const ps=st.pc[ti].filter(p=>p.pos!=='d').sort(()=>Math.random()-.5);ps.forEach(p=>{if(p.pos==='h')delete p.tg;p.pos='x'});
  ps.forEach(p=>{const home=()=>{p.pos='h';p.via=null;p.ret=false;h++};if(Math.random()<.02)return home();
@@ -966,10 +978,11 @@ function renderTeams(){
   ${st.sets?`<div class="sets">세트 ${SETS.map(x=>`${x[0]} ${setCount(t,x[0])}`).join(' · ')}</div>`:''}</div>`}).join('');
 }
 const FXS=new Set(),fxQ=[];let fxT=null,fxOpen=null,fxInit=false,fxK=null;
+const AF=(ti,id,k,sub)=>{const a=byId(id);if(a)fxAdd(ti,[{t:a.n,s:sub?`${tname(ti)} · ${sub}`:tname(ti),k:k===undefined?fxK:k,a:1}])};
 function fxAdd(ci,FL){FL=FL.map(x=>Object.assign({c:ci,k:fxK},x));if(fxOpen&&st.fx&&st.fx.id===fxOpen)FL.forEach(x=>st.fx.a.push(x));else{st.fx={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:Date.now(),c:ci,a:FL};fxOpen=st.fx.id;queueMicrotask(()=>{fxOpen=null})}}
 function fxCheck(){const f=st.fx;if(!fxInit){fxInit=true;if(f)FXS.add(f.id);return}if(!f||FXS.has(f.id))return;FXS.add(f.id);if(Math.abs(Date.now()-(f.at||0))>60000)return;fxQ.length=0;f.a.forEach(x=>fxQ.push(Object.assign({c:f.c},x)));clearTimeout(fxT);fxNext()}
 function fxPos(k){if(!k)return null;const sv=$('pb'),scr=$('screen');if(!sv||(scr&&scr.classList.contains('on')))return null;const n=NODE[k==='goal'?'o0':k];if(!n)return null;const m=sv.getScreenCTM();if(!m)return null;const p=new DOMPoint(n[0],n[1]).matrixTransform(m);if(p.y<60||p.y>innerHeight-10||p.x<0||p.x>innerWidth)return null;return p}
-function fxNext(){const el=$('fx');if(!el)return;const x=fxQ.shift();if(!x){el.innerHTML='';fxT=null;return}el.style.setProperty('--fc',TC[x.c]);const P=fxPos(x.k),body=`<div class="k${x.t.length>5?' l':''}">${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</div>`;el.innerHTML=P?`<div class="at" style="left:${Math.max(90,Math.min(innerWidth-90,P.x))}px;top:${P.y}px">${body}</div>`:body;fxT=setTimeout(fxNext,1400)}
+function fxNext(){const el=$('fx');if(!el)return;const x=fxQ.shift();if(!x){el.innerHTML='';fxT=null;return}el.style.setProperty('--fc',x.col||TC[x.c]);const P=fxPos(x.k),body=`<div class="k${x.t.length>5?' l':''}${x.a?' au':''}">${x.a?'<em>증강</em>':''}${x.sh?`<span class="fsh">${SHI(x.sh,1)}</span>`:''}${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</div>`;el.innerHTML=P?`<div class="at" style="left:${Math.max(90,Math.min(innerWidth-90,P.x))}px;top:${P.y}px">${body}</div>`:body;fxT=setTimeout(fxNext,x.a?950:1400)}
 function render(){
  const r=screens(),hd=H.find(x=>x.id===st.head);
  document.documentElement.style.setProperty('--hc',hd?hd.c:'#4a5866');
