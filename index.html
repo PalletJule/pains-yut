@@ -374,7 +374,7 @@ const A=[
 {id:'p4',t:'P',n:'거인',s:'철벽',x:'내 말 하나가 거인이 된다(골인하면 내 턴에 새로 정함). 잡히지 않고, 멈춘 칸 앞뒤 칸(갈림길이면 이어진 칸 모두)의 상대 말까지 잡는다. 대가: 지름길·업기 불가, 내 말이 있는 칸에 못 멈춤.'},
 {id:'p5',t:'P',n:'꼬마 자객',s:'사냥',x:'내 말 하나가 꼬마가 된다(골인하면 내 턴에 새로 정함). 지나가는 칸의 상대 말도 잡는다. 대가: 꼬마는 윷·모로 못 움직인다.'},
 {id:'p8',t:'P',n:'퀘스트: 방의 왕',s:'철벽',x:'퀘스트 승리: 내 말이 방에 멈춘 뒤 내 턴 5번을 버티면 승리. 방에 내 말이 있으면 턴마다 모루 1개. 2개 이상 업혀 있으면 잡혀도 왕 1개는 남는다. 왕에는 방석 같은 보호가 안 통한다.'},
-{id:'p9',t:'P',n:'퀘스트: 사냥꾼',s:'사냥',x:'퀘스트 승리: 받은 뒤 킬 7(잡은 상대 말 7개)이면 승리. 내 말이 멈출 때 바로 앞 칸의 상대 말도 잡는다.'},
+{id:'p9',t:'P',n:'퀘스트: 사냥꾼',s:'사냥',x:'퀘스트 승리: 받은 뒤 킬 10(잡은 상대 말 10개)이면 승리. 내 말이 멈출 때 바로 앞 칸의 상대 말도 잡는다.'},
 {id:'p13',t:'P',n:'무적 결계',s:'철벽',x:'상대 공격을 3번 막는다. 모든 잡기(거인·꼬마·사냥꾼 포함), 함정, 눈덩이, 자리 바꾸기, EMP. 한 번 이동에 여러 칸을 맞아도 1번으로 친다. 방의 왕은 못 지킨다.'},
 {id:'p14',t:'P',n:'최상급 전진',s:'질주',x:'받자마자 내 말 전부(대기석 포함) 3칸 앞으로. 잡기는 되지만 추가 던지기는 없다. 방의 왕은 그대로.'},
 {id:'p15',t:'P',n:'역발상',s:'도박',x:'고른 순간부터 우리 팀 말만 판을 거꾸로 돈다(판 위 말은 방향만 바뀜, 새 말은 참먹이 왼쪽 칸으로 출발). 빽도가 나오면 역역발상! 모로 친다. 무작위로는 얻지도 잃지도 않는다.'},
@@ -568,7 +568,7 @@ function catchEvent(ci,victims,own){
  if(st.head==='revive'){t.revc=(t.revc||0)+1;if(t.revc%2===0){t.rev=(t.rev||0)+1;glog(`${t.n}: 부활 토큰 +1`)}}
  if(own&&ci===G.turn){G.left+=bonus;glog(`${t.n}: 한 번 더 던지기 +${bonus}`)}
  if(has(ci,'g12')&&t.catch-(t.cAt.g12||0)===3)glog(`${t.n}: 금 뒤집개 완성, 매 턴 첫 던지기 +1칸`);
- if(has(ci,'p9')&&(t.kill||0)-(t.cAt.p9||0)>=7)questWin(ci,'사냥꾼');
+ if(has(ci,'p9')&&(t.kill||0)-(t.cAt.p9||0)>=10)questWin(ci,'사냥꾼');
 }
 function photoPass(ti,cells){
  if(st.head!=='photo')return;const got=[...new Set(cells)].filter(x=>x in st.photo&&!st.photo[x][ti]);if(!got.length)return;
@@ -759,7 +759,7 @@ const SETUP={g7:'함정 설치: 빈 칸을 눌러 함정을 놓으세요',p4:'�
 function statusOf(j){const t=st.teams[j],G=st.g,U=t.used,b=[],o=id=>own(j,id);
  if(G.emp&&G.emp[j])b.push('EMP: 다음 턴 증강 꺼짐');if(o('p13'))b.push(`무적 결계 ${Math.max(0,3-(t.immN||0))}/3`);if(o('p15'))b.push('역발상');
  if(G.prot[j])b.push('보호 중');if(o('s5')&&!U.s5)b.push('등껍질 남음');if(st.sets&&setCount(t,'철벽')>=2&&!U.set2)b.push('철벽 무효 남음');if(st.head==='revive')b.push(`부활 ${t.rev||0}`);
- if(o('p8')&&t.king)b.push(`방의 왕 ${t.king.cnt}/5`);if(o('p9'))b.push(`사냥꾼 킬 ${(t.kill||0)-(t.cAt.p9||0)}/7`);if(o('g12'))b.push(t.catch-(t.cAt.g12||0)>=3?'금 뒤집개 완성':`금 뒤집개 ${t.catch-(t.cAt.g12||0)}/3`);
+ if(o('p8')&&t.king)b.push(`방의 왕 ${t.king.cnt}/5`);if(o('p9'))b.push(`사냥꾼 킬 ${(t.kill||0)-(t.cAt.p9||0)}/10`);if(o('g12'))b.push(t.catch-(t.cAt.g12||0)>=3?'금 뒤집개 완성':`금 뒤집개 ${t.catch-(t.cAt.g12||0)}/3`);
  if(o('g13'))b.push(U.g13?'두 번째 심장 완성':`두 번째 심장 ${t.moru}/5`);if(o('g14')&&!U.g14)b.push('EMP 대기');if(st.head==='photo')b.push(`포토 ${Object.values(st.photo).filter(a=>a[j]).length}/4`);
  const tr=st.traps.filter(x=>x.ti===j).length;if(tr)b.push(`함정 ${tr}`);if(o('s9')&&isLast(j))b.push('응원 중');return b}
 function renderSide(){
