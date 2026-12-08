@@ -138,6 +138,17 @@ button.aug:hover{filter:brightness(1.12);transform:translateY(-4px)}
 .tabs .ok{color:var(--tc)}
 .hand{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,260px));justify-content:center;gap:clamp(12px,2vw,26px)}
 .pickc{display:grid;gap:8px}
+.mine{max-width:820px;margin:18px auto 0;padding:12px 14px;border:1px solid #3c4650;border-radius:10px;background:rgba(10,20,28,.6);text-align:left}
+.mine h3{margin:0 0 8px;font-size:15px}
+.mine .em{opacity:.7;font-size:14px}
+.mine ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mine li{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:baseline;font-size:13.5px;line-height:1.45}
+.mine .tg{font-size:12px;font-weight:700;padding:1px 6px;border-radius:5px;border:1px solid currentColor;white-space:nowrap}
+.mine .tg.cS{color:#e3e9ee}.mine .tg.cG{color:#f3d88f}.mine .tg.cP{color:#e9d2ff}
+.mine b{font-size:14px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:0 auto 14px;max-width:900px;font-size:14px}
+.chips .cp{padding:3px 9px;border-radius:999px;border:1px solid currentColor;font-weight:700;font-size:13px}
+.chips .cp.cS{color:#e3e9ee}.chips .cp.cG{color:#f3d88f}.chips .cp.cP{color:#e9d2ff}.mine .x{grid-column:2;opacity:.8}
 .rr{justify-self:center}
 .peek{position:absolute;top:12px;right:12px}
 .saved{margin:0;padding:8px max(1.5vw,12px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
@@ -363,7 +374,7 @@ const A=[
 {id:'s4',t:'S',n:'다시 던지기',s:'도박',x:'한 판에 1번, 방금 던진 결과를 버리고 다시 던진다.'},
 {id:'s5',t:'S',n:'두꺼운 등껍질',s:'철벽',x:'처음 잡힐 때 1번 버틴다. 잡으려던 팀은 추가 던지기도 없다.'},
 {id:'s6',t:'S',n:'빽도 장인',s:'질주',x:'빽도가 나오면 1칸 앞으로 가도 된다.'},
-{id:'s10',t:'P',n:'개 같은 집념',s:'질주',x:'개가 나오면 다른 내 말 하나도 1칸 앞으로.'},
+{id:'s10',t:'P',n:'개 같은 집념',s:'질주',x:'개가 나오면 내 말 하나를 1칸 더 앞으로(방금 움직인 말도 된다).'},
 {id:'s11',t:'S',n:'방석',s:'철벽',x:'방에 있는 내 말은 잡히지 않는다.'},
 {id:'s13',t:'S',n:'전진',s:'질주',x:'받자마자 내 말 전부(대기석 포함) 1칸 앞으로. 그 뒤 내 다음 턴이 끝날 때까지 우리 말은 잡히지 않는다. 전진으로 잡기는 되지만 추가 던지기는 없다. 방의 왕은 그대로.'},
 {id:'s12',t:'S',n:'몰래 업기',s:'철벽',x:'1번, 내 말 하나를 바로 옆 칸의 내 말 위로 옮겨 업는다.'},
@@ -667,7 +678,7 @@ function doMove(r){
  const G=st.g,ti=G.turn,c=G.q[G.ci];if(!r||r.bl||!c)return;save();
  const fh=String(G.sel)[0]==='h',ms=movers(ti,G.sel),t=tname(ti),mn=eff(c,ti,G.sel[0]==='h'),lab=(c.fix?(c.v==='집념'?'집념':'나눔'):c.v)+' '+(mn<0?'1칸 뒤로':mn+'칸');
  G.q.splice(G.ci,1);G.ci=0;G.sel=null;G.last=-1;G.nos=false;
- if(c.v==='개'&&!c.fix&&has(ti,'s10'))G.q.push({v:'집념',n:1,fix:1,ex:r.pos==='goal'?'':r.pos});
+ if(c.v==='개'&&!c.fix&&has(ti,'s10'))G.q.push({v:'집념',n:1,fix:1});
  photoPass(ti,(r.path||[]).concat([r.pos]));
  if(r.pos==='goal'){if(kidPath(ti,ms,r.path,true)!=='rev'){ms.forEach(p=>{p.pos='d';p.via=null;p.ret=false;delete p.sv;delete p.tg});glog(`${t}: ${lab}, 말 ${ms.length}개 골인`);fxAdd(ti,[{t:'골인',s:`${t} · 말 ${ms.length}개`}])}}
  else if(r.pos==='h'){ms.forEach(p=>{p.pos='h';p.via=null;p.ret=false});glog(`${t}: ${lab}, 말 ${ms.length}개 대기석으로`)}
@@ -834,7 +845,7 @@ function renderSide(){
   if(cb.length)s+=`<div class="qrow"><span class="lab">카드</span>${cb.join('')}</div>`;
   if(!G.man&&c&&!G.act){const hb=[],hp=homeP(ti,'');if(hp&&!hp.giant&&!hp.kid)hb.push(`<button data-a="hp" data-v="h" class="${G.sel==='h'?'on':''}">새 말 올리기</button>`);if(homeP(ti,'G'))hb.push(`<button data-a="hp" data-v="hG" class="${G.sel==='hG'?'on':''}">거인 올리기</button>`);if(homeP(ti,'K'))hb.push(`<button data-a="hp" data-v="hK" class="${G.sel==='hK'?'on':''}">꼬마 올리기</button>`);if(hb.length)s+=`<div class="qrow">${hb.join('')}</div>`}
   if(G.act)s+=`<p class="msg">${ACTN[G.act.type]}: ${ACTH[G.act.type][G.act.step-1]}. 청록 점선 칸 중에서 고르세요. 취소하려면 버튼을 다시 누르세요.</p>${G.act.type==='g5'&&G.act.step===2&&BR(G.act).includes('h')?'<div class="qrow"><button data-a="acth">대기석으로 밀어내기</button></div>':''}`;
-  else if(c&&!gt)s+=`<p class="note">${G.sel===null?'움직일 말을 판에서 누르거나 새 말을 올리세요. 점선 칸을 누르면 이동합니다.':'점선 칸을 누르면 이동합니다. 다른 말을 누르면 바꿉니다.'}${c.ex?' 집념: 방금 움직인 말 말고 다른 말을 1칸 움직입니다.':''}</p>`;
+  else if(c&&!gt)s+=`<p class="note">${G.sel===null?'움직일 말을 판에서 누르거나 새 말을 올리세요. 점선 칸을 누르면 이동합니다.':'점선 칸을 누르면 이동합니다. 다른 말을 누르면 바꿉니다.'}${c.v==='집념'?' 집념: 내 말 하나를 1칸 움직입니다(방금 움직인 말도 됩니다).':''}</p>`;
   else if(!gt&&G.left>0)s+=`<p class="note">윷을 던져 나온 결과를 누르거나, 랜덤 던지기를 누르세요.</p>`;
  }
  s+=`<details class="fix" ${G.fixOpen?'open':''}><summary data-a="fixo">진행자 보정(예외 상황용)</summary><div class="qrow"><button data-a="man" class="${G.man?'man':''}">${G.man?'직접 옮기기 끄기':'직접 옮기기'}</button>${G.man&&G.mp?`<button data-a="mh">대기석으로</button><button data-a="mg">골인으로</button>`:''}${G.man?st.teams.map((x,j)=>live(j)&&st.pc[j].some(p=>p.pos==='h')?`<button data-a="mpk" data-v="${j}">${esc(x.n)} 대기 말 집기</button>`:'').join(''):''}${c?`<button data-a="adj" data-v="-1">결과 −1칸</button><button data-a="adj" data-v="1">결과 +1칸</button>`:''}<button data-a="nos" class="${G.nos?'on':''}">이번 이동 지름길 안 탐</button><button data-a="plus">던지기 +1</button>${!over?'<button data-a="skip">턴 넘기기</button>':''}</div><p class="note">${G.man?(G.mp?`${esc(tname(G.mp.ti))} 말을 집었습니다. 놓을 칸을 누르세요.`:'말을 누르고 놓을 칸을 누릅니다. 이 모드에서는 자동 잡기가 없습니다.'):'카드 효과는 자동으로 처리됩니다. 규칙 해석이 갈릴 때만 씁니다.'}</p>${st.teams.map((x,j)=>`<div class="fr" style="--tc:${TC[j]}"><b>${esc(x.n)}</b><span>모루 <button data-a="m-" data-v="${j}" aria-label="모루 빼기">−</button> <button data-a="m+" data-v="${j}" aria-label="모루 더하기">+</button></span><span>잡기(퀘스트) <button data-a="c-" data-v="${j}" aria-label="잡기 빼기">−</button> <button data-a="c+" data-v="${j}" aria-label="잡기 더하기">+</button></span><span>킬 <button data-a="k-" data-v="${j}" aria-label="킬 빼기">−</button> <button data-a="k+" data-v="${j}" aria-label="킬 더하기">+</button></span><span>데스 <button data-a="d-" data-v="${j}" aria-label="데스 빼기">−</button> <button data-a="d+" data-v="${j}" aria-label="데스 더하기">+</button></span><span>증강 ${['S','G','P'].map(T=>`<button data-a="add" data-v="${j}" data-h="${T}">${tn[T]}</button>`).join(' ')}</span>${x.rank?'':`<button data-a="win" data-v="${j}" data-h="완주">완주 승리</button><button data-a="win" data-v="${j}" data-h="퀘스트">퀘스트 승리</button>`}</div>`).join('')}</details>`;
@@ -904,8 +915,10 @@ function chaos(ti){const t=st.teams[ti],rev=own(ti,'p15'),cells=Object.keys(NODE
  if(t.king&&!st.pc[ti].some(p=>p.i===t.king.i&&p.pos==='c')){t.king=null;glog(`${t.n}: 왕이 방을 떠나 방의 왕 도전이 끝남`)}
  glog(`${t.n}: 대격변! 말 ${n}개가 무작위 칸으로${h?`, ${h}개는 대기석으로`:''}`)}
 function addAug(ti,tier,ns){const t=st.teams[ti];const a=pickCard(tier,ti,SPEC);if(!a)return;if(!ns)save();const before=t.aug.slice();t.aug.push(a.id);t.seen.push(a.id);gain(t,before)}
-function finish(ti,how,ns){if(!ns)save();const t=st.teams[ti];t.rank=st.teams.filter(x=>x.rank).length+1;t.how=how;const left=st.teams.filter(x=>!x.rank);if(left.length===1){left[0].rank=3;left[0].how='남은 팀'}}
+function finish(ti,how,ns){if(!ns)save();const t=st.teams[ti];t.rank=st.teams.filter(x=>x.rank).length+1;t.how=how;const FL=[{t:t.rank+'위',s:`${t.n} · ${how}`}];const left=st.teams.filter(x=>!x.rank);if(left.length===1){left[0].rank=3;left[0].how='남은 팀';FL.push({t:'3위',s:`${left[0].n} · 판이 끝났습니다`,c:st.teams.indexOf(left[0])})}fxAdd(ti,FL)}
 
+function mineChips(j){const t=st.teams[j];if(!t)return'';const ids=t.aug.filter(id=>byId(id));return`<div class="chips"><span style="color:${TC[j]};font-weight:700">${esc(t.n)} 보유</span>${ids.length?ids.map(id=>{const a=byId(id);return`<span class="cp c${a.t}">${esc(a.n)}</span>`}).join(''):'<span class="em" style="opacity:.7">아직 없음</span>'}${ids.length?'<span style="opacity:.6;font-size:12px">(설명은 아래)</span>':''}</div>`}
+function mineList(j){const t=st.teams[j];if(!t)return'';const ids=t.aug.filter(id=>byId(id));return`<div class="mine" style="border-color:${TC[j]}"><h3 style="color:${TC[j]}">${esc(t.n)} 팀이 가진 증강 ${ids.length}개</h3>${ids.length?`<ul>${ids.map(id=>{const a=byId(id);return`<li><span class="tg c${a.t}">${tn[a.t]}</span><span><b>${esc(a.n)}</b>${st.sets&&a.s?` · 세트 ${esc(a.s)}`:''}</span><span class="x">${esc(a.x)}</span></li>`}).join('')}</ul>`:'<span class="em">아직 없습니다</span>'}</div>`}
 function renderScreen(){
  const el=$('screen'),sc=cur(),pend=screenPending();
  el.classList.toggle('on',pend&&!st.peek);
@@ -915,9 +928,10 @@ function renderScreen(){
  else{
   s+=`<div class="tierb t${sc.tier}"><span>${tn[sc.tier]} 증강</span></div><p>${esc(sc.roll)}${sc.auto?'(랜덤)':''} · 카드마다 한 번 바꿀 수 있습니다</p>`;
   s+=`<div class="tabs">${st.teams.map((x,j)=>`<span style="--tc:${TC[j]}" class="${sc.done[j]?'ok':j===st.tab?'go':''}">${esc(x.n)}${x.rank?' · 끝남':sc.done[j]?' · 완료':j===st.tab?' · 고르는 중':''}</span>`).join('')}</div>`;
-  const h=st.hand;
+  const h=st.hand;s+=mineChips(h?h.ti:st.tab);
   if(!h)s+=`<div class="rolls tr"><button class="pri" data-a="draw">${esc(st.teams[st.tab].n)} 후보 펼치기</button></div>`;
   else{s+=`${h.bonus?`<p>추가로 ${h.bonus}번 더 바꿀 수 있습니다</p>`:''}<div class="hand">${h.cards.map((c,i)=>`<div class="pickc">${augCard(c.id,{pick:i,stk:h.stk===i,fresh:c.fresh})}<button class="rr" data-a="rr" data-v="${i}" ${c.rr&&h.bonus<=0?'disabled':''}>↻ 바꾸기</button></div>`).join('')}</div><p>카드를 누르면 ${esc(st.teams[h.ti].n)} 팀이 그 증강을 가져갑니다.</p>`;h.cards.forEach(c=>delete c.fresh)}
+  s+=mineList(h?h.ti:st.tab);
  }
  el.innerHTML=s;
 }
