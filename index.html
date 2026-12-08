@@ -175,6 +175,7 @@ a{color:var(--hex)}
 .nbox .qrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.nbox button[style*="--tc"]{border-color:var(--tc)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--panel);border:1px solid var(--gold);color:var(--ink);padding:10px 16px;border-radius:8px;opacity:0;transition:.2s;z-index:70;pointer-events:none;max-width:90vw}
 #toast.on{opacity:1;transform:translateX(-50%)}
+body.rndonly [data-a="th"],body.rndonly [data-a="roll"],body.rndonly [data-a="bee"],body.rndonly [data-a="mad"],body.rndonly [data-a="photo"]{display:none}
 body.wait #side button:not([data-a=info]):not([data-a=peek]),body.wait #screen button:not([data-a=peek]),body.wait #pb g[data-v]{opacity:.5}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -962,9 +963,10 @@ ${P.filter(p=>p[3]).map(p=>{const dx=p[0]>=300?-22:p[0]<=0?22:0,dy=p[1]>=300?-20
 
 /* 온라인 방: 판 상태 전체를 방 서버에 올리고, 다른 기기는 1초마다 받아 온다. 먼저 저장한 기기가 이긴다. */
 const NET={url:'',key:''};
-const ON={code:null,ver:0,role:'solo',seat:-1,hk:null,busy:false,pend:null,last:null,undo:0,fail:0,applying:false,t:null,mock:false};
+const ON={code:null,ver:0,role:'solo',seat:-1,hk:null,busy:false,pend:null,last:null,undo:0,fail:0,wfail:0,applying:false,t:null,mock:false};
 const NET_HOST=['hd','undo','new','newok','m+','m-','d+','d-','k+','k-','c+','c-','win','add','man','mpk','mh','mg','adj','plus','skip'];
-const NET_FREE=['peek','info','newno','fixo','net','netx','netseat','netmk','netjoin','netcopy','netleave','tab'];
+const NET_FREE=['peek','info','newno','fixo','net','netx','netseat','netmk','netjoin','netcopy','netleave','nethost','netreal'];
+const NET_REAL=['th','roll','bee','mad','photo'];
 const SEATN=()=>['빨강','파랑','초록'].map((x,j)=>st.teams[j]?st.teams[j].n:x);
 const qp=new URLSearchParams(location.search);
 ON.mock=!NET.url&&qp.get('mock')==='1';
@@ -991,11 +993,13 @@ function netAllow(a){
  if(!ON.code||NET_FREE.includes(a))return true;
  if(ON.role==='host')return true;
  if(NET_HOST.includes(a)||st.g.man)return false;
+ if(!st.yutReal&&NET_REAL.includes(a))return false;
  if(ON.seat<0)return false;
  const t=actorTeam();return t===-2||t===ON.seat;
 }
 function netDeny(a){
  if(ON.seat<0&&ON.role!=='host')toast('보는 중입니다. 위의 방 버튼에서 팀을 고르면 참여할 수 있습니다');
+ else if(!st.yutReal&&NET_REAL.includes(a))toast('온라인 방에서는 랜덤 버튼으로 던집니다(실물 윷은 진행자가 방 메뉴에서 켤 수 있음)');
  else if(NET_HOST.includes(a)||st.g.man)toast('진행자(방을 만든 기기)만 할 수 있습니다');
  else{const t=actorTeam();toast(`지금은 ${esc(SEATN()[t]||'')} 팀 차례입니다`)}
 }
@@ -1008,8 +1012,8 @@ function netDirty(){
 async function netFlush(){
  if(ON.busy||!ON.pend||!ON.code)return;
  ON.busy=true;const s=ON.pend;ON.pend=null;let nv;
- try{nv=await rpc('yut_put',{p_code:ON.code,p_ver:ON.ver,p_state:JSON.parse(s)});ON.fail=0}
- catch(e){ON.busy=false;ON.fail++;if(!ON.pend)ON.pend=s;netChip();setTimeout(netFlush,1500);return}
+ try{nv=await rpc('yut_put',{p_code:ON.code,p_ver:ON.ver,p_state:JSON.parse(s)});ON.wfail=0}
+ catch(e){ON.busy=false;ON.wfail++;const m=/ (4\d\d)$/.exec(e.message||'');if(m){ON.pend=null;ON.wfail=0;toast('저장이 거부되어 최신 판으로 맞춥니다');netPull(true);return}if(!ON.pend)ON.pend=s;netChip();setTimeout(netFlush,1500);return}
  ON.busy=false;
  if(nv===null){toast('방이 사라졌습니다');netLeave();return}
  if(nv<0){ON.pend=null;toast('다른 기기가 먼저 눌렀습니다. 최신 판으로 맞춥니다');await netPull(true);return}
@@ -1025,14 +1029,15 @@ async function netPull(force){
  if(!ON.code||(ON.busy&&!force))return;
  let r;try{r=await rpc('yut_get',{p_code:ON.code,p_ver:force?-1:ON.ver});ON.fail=0}catch(e){ON.fail++;netChip();return}
  if(r===null){toast('방을 찾지 못했습니다');netLeave();return}
- if(r.state&&!ON.busy&&!ON.pend&&(force||r.ver!==ON.ver)){ON.ver=r.ver;ON.undo=r.undo||0;netApply(r.state)}
+ if(r.state&&r.ver>ON.ver&&(force||(!ON.busy&&!ON.pend))){ON.ver=r.ver;ON.undo=r.undo||0;netApply(r.state)}
  netChip();
 }
+function netWake(){if(!ON.code||document.hidden)return;netPull();netLoop()}
+document.addEventListener('visibilitychange',netWake);window.addEventListener('focus',netWake);window.addEventListener('online',netWake);
 function netLoop(){clearTimeout(ON.t);if(!ON.code)return;ON.t=setTimeout(async()=>{await netPull();netLoop()},document.hidden?5000:1000)}
 async function netCreate(fresh4){
  const hk=Array.from(crypto.getRandomValues(new Uint8Array(18)),b=>b.toString(16).padStart(2,'0')).join('');
- if(fresh4){st=fresh(4)}
- const state=shareSt();let c;
+ const state=fresh4?fresh(4):shareSt();state.yutReal=false;let c;
  try{c=await rpc('yut_create',{p_state:state,p_host_key:hk})}catch(e){toast('방을 만들지 못했습니다. 인터넷 연결을 확인하세요');return}
  localStorage.setItem('yut-host:'+c,hk);await netEnter(c,true);
 }
@@ -1040,11 +1045,13 @@ async function netEnter(code,made){
  code=(code||'').trim().toUpperCase();if(!/^[A-Z0-9]{4,8}$/.test(code)){toast('방 코드를 확인하세요');return}
  let r;try{r=await rpc('yut_get',{p_code:code,p_ver:-1})}catch(e){toast('연결하지 못했습니다');return}
  if(!r||!r.state){toast('그런 방이 없습니다');return}
+ const hm=/hk=([0-9a-f]{36})/.exec(location.hash);if(hm)localStorage.setItem('yut-host:'+code,hm[1]);
  const hk=localStorage.getItem('yut-host:'+code);let host=false;
  if(hk){try{host=!!(await rpc('yut_is_host',{p_code:code,p_host_key:hk}))}catch(e){}}
  Object.assign(ON,{code,ver:r.ver,undo:r.undo||0,role:host?'host':'player',hk:host?hk:null,pend:null,busy:false});
  const sv=localStorage.getItem('yut-seat:'+code);ON.seat=sv===null?-1:+sv;
- const u=new URL(location.href);u.searchParams.set('room',code);history.replaceState(null,'',u);
+ const u=new URL(location.href);u.searchParams.set('room',code);u.hash='';history.replaceState(null,'',u);
+ if(hm&&!host)toast('진행자 주소가 맞지 않습니다');
  netApply(r.state);netLoop();
  ON.open=ON.seat<0&&!host;netPanel();
  toast(made?`방을 만들었습니다(코드 ${code}). 주소를 친구에게 보내세요`:`방에 들어왔습니다(코드 ${code})`);
@@ -1064,8 +1071,10 @@ function netChip(){
  if(!ON.code){el.innerHTML='<button data-a="net">온라인 방</button>';return}
  const t=actorTeam(),mine=ON.role==='host'||t===ON.seat||(t===-2&&ON.seat>=0);
  const who=ON.role==='host'?'진행자'+(ON.seat>=0?' · '+SEATN()[ON.seat]:''):ON.seat>=0?SEATN()[ON.seat]+' 팀':'보는 중';
- el.innerHTML=`<button data-a="net" class="${mine?'mine':''}">방 ${ON.code} · ${esc(who)}${ON.fail>1?' · 연결 끊김':mine&&ON.role!=='host'?' · 내 차례':''}</button>`;
+ el.innerHTML=`<button data-a="net" class="${mine?'mine':''}">방 ${ON.code} · ${esc(who)}${ON.fail>1||ON.wfail>1?' · 연결 끊김':mine&&ON.role!=='host'?' · 내 차례':''}</button>`;
  document.body.classList.toggle('wait',!!ON.code&&!mine);
+ document.body.classList.toggle('rndonly',!!ON.code&&ON.role!=='host'&&!st.yutReal);
+ document.querySelectorAll('#teams input[data-t]').forEach(x=>{x.readOnly=!!ON.code&&ON.role!=='host'});
 }
 function netPanel(){
  let el=document.getElementById('netp');if(!el){el=document.createElement('div');el.id='netp';el.className='netp';document.body.appendChild(el)}
@@ -1080,7 +1089,9 @@ function netPanel(){
   s+=`<p class="code">${ON.code}</p><div class="qrow"><input readonly value="${esc(link)}" aria-label="방 주소"><button data-a="netcopy">주소 복사</button></div>
   <p>내 팀을 고르세요. 한 팀에 여러 기기가 같이 들어와도 됩니다. 자기 팀 차례에만 누를 수 있습니다.</p>
   <div class="qrow">${SEATN().map((n,j)=>`<button data-a="netseat" data-v="${j}" class="${ON.seat===j?'pri':''}" style="--tc:${TC[j]}">${esc(n)}</button>`).join('')}<button data-a="netseat" data-v="-1" class="${ON.seat<0?'pri':''}">보기만</button></div>
-  ${ON.role==='host'?'<p class="note">이 기기가 진행자입니다. 진행자는 모든 팀 대신 누를 수 있으니 플레이어 기기가 누르게 두세요.</p>':''}
+  ${ON.role==='host'?`<p class="note">이 기기가 진행자입니다. 진행자는 모든 팀 대신 누를 수 있으니 플레이어 기기가 누르게 두세요. 되돌리기는 누른 동작(말 고르기 포함) 단위로 30번까지입니다.</p>
+  <div class="qrow"><button data-a="netreal" class="${st.yutReal?'pri':''}">실물 윷 결과 버튼 ${st.yutReal?'켜짐':'꺼짐'}</button><button data-a="nethost">진행자 주소 복사</button></div>
+  <p class="note">실물 윷: 모두 한자리에서 진짜 윷을 던질 때만 켜세요. 꺼져 있으면 플레이어는 랜덤 던지기만 씁니다. 진행자 주소는 다른 폰·브라우저에서 진행자 권한을 되찾을 때 씁니다. 남에게 보내지 마세요.</p>`:''}
   <div class="qrow"><button data-a="netleave">방 나가기</button></div>`;
  }
  s+='<div class="qrow"><button data-a="netx">닫기</button></div></div>';
@@ -1093,6 +1104,8 @@ function netClick(a,v){
  if(a==='netjoin'){const c=document.getElementById('netcode').value;ON.open=false;netEnter(c);return true}
  if(a==='netseat'){ON.seat=+v;localStorage.setItem('yut-seat:'+ON.code,v);ON.open=false;netPanel();toast(ON.seat<0?'보기만 합니다':`${SEATN()[ON.seat]} 팀으로 참여합니다`);return true}
  if(a==='netcopy'){navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>toast('주소를 복사했습니다'),()=>toast('주소를 길게 눌러 복사하세요'));return true}
+ if(a==='nethost'){if(ON.role==='host'){const u=new URL(location.href);u.hash='hk='+ON.hk;const t=u.toString();navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast('진행자 주소를 복사했습니다'),()=>prompt('진행자 주소',t)):prompt('진행자 주소',t)}return true}
+ if(a==='netreal'){if(ON.role==='host'){st.yutReal=!st.yutReal;render();netPanel()}return true}
  if(a==='netleave'){ON.open=false;netLeave();return true}
  if(a==='undo'&&ON.code){netUndo();return true}
  return false;
