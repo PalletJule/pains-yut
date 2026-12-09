@@ -167,6 +167,7 @@ button.aug:hover{filter:brightness(1.12);transform:translateY(-4px)}
 #fx .fsh{display:inline-block;vertical-align:middle;margin-right:.15em;width:.9em;height:.9em;animation:brk 1.2s .25s ease-out both}
 #fx .fsh svg{width:100%;height:100%}
 #fx .k small{display:block;font-size:.3em;margin-top:.35em;-webkit-text-stroke:0;color:#fff;text-shadow:0 0 10px var(--fc),0 2px 0 #000}
+#pbx{filter:drop-shadow(0 0 3px rgba(255,255,255,.8))}#pbx .vt{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:vdraw .9s ease-out forwards}#pbx .vg,#pbx .vm,#pbx .vf,#pbx .vgh,#pbx .vsp{transform-box:fill-box;transform-origin:center}#pbx .vg{opacity:0;animation:vstar .6s ease-out forwards}#pbx .vm{opacity:0;animation:vstar .35s ease-out forwards}#pbx .vs{stroke-linecap:round;stroke-dasharray:.4 1;stroke-dashoffset:.4;opacity:0;animation:vshot .32s linear forwards}#pbx .vgh{opacity:0;animation:vghost .7s var(--d,0s) ease-out forwards}#pbx .vf{opacity:0;animation:vflash .55s var(--d,0s) ease-out forwards}#pbx .vr{stroke-dasharray:.4 1;stroke-dashoffset:.4;opacity:0;animation:vray .5s var(--d,0s) ease-out forwards}#pbx .vsp{opacity:0;animation:vstar .6s var(--d,0s) ease-out forwards}@keyframes vdraw{0%{stroke-dashoffset:1;opacity:1}30%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}@keyframes vstar{0%{opacity:0;transform:scale(.2) rotate(0)}30%{opacity:1;transform:scale(1.3) rotate(25deg)}100%{opacity:0;transform:scale(.4) rotate(60deg)}}@keyframes vshot{0%{stroke-dashoffset:.4;opacity:1}85%{opacity:1}100%{stroke-dashoffset:-.9;opacity:0}}@keyframes vghost{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.8)}}@keyframes vflash{0%{opacity:1;transform:scale(.4)}40%{opacity:.95;transform:scale(2.6)}100%{opacity:0;transform:scale(3.4)}}@keyframes vray{0%{stroke-dashoffset:.4;opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
 @keyframes fxk{0%{opacity:0;transform:scale(2.4)}14%{opacity:1;transform:scale(1)}78%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){#fx .k{animation:fxr 1.4s both}}
 @keyframes fxr{0%,100%{opacity:0}14%,78%{opacity:1}}
@@ -414,7 +415,7 @@ const H=[
 {id:'encore',n:'앙코르',c:'#ff4f8b',x:'라운드 17에 증강 화면이 한 번 더 열린다. 이 판은 증강 칸이 5칸.',o:'Superfans: 레벨 상한 21, 21레벨에 증강 추가'},
 {id:'maestro',n:'지휘자',c:'#6f7bff',x:'증강 화면에서 후보가 3장이 아니라 4장.',o:'Maestro: 선택지 4개'},
 {id:'photo',n:'포토카드',c:'#c46bff',x:'모, 뒷모, 찌모, 방에 팀마다 포토카드가 1장씩 있다. 그 칸을 지나가거나 멈추면 자기 팀 카드를 가져가고, 네 곳 카드를 모두 모은 팀은 즉시 증강 1장을 더 받는다(등급 윷).',o:'K/DA: 포토카드 4종 모으면 추가 증강'},
-{id:'bounty',n:'현상금',c:'#e5383b',x:'1등 팀(골인한 말이 가장 많은 팀, 같으면 모두) 말을 잡으면 추가 던지기 1번 더. 아직 아무도 골인하지 않았으면 대상이 없다.',o:'True Damage: 처치 시 보상'},
+{id:'bounty',n:'자이언트 킬링',c:'#e5383b',x:'1등 팀(골인한 말이 가장 많은 팀, 같으면 모두) 말을 잡으면 추가 던지기 1번 더. 아직 아무도 골인하지 않았으면 대상이 없다.',o:'True Damage: 처치 시 보상'},
 {id:'revive',n:'부활 토큰',c:'#22d3ee',x:'잡기 4번마다 부활 토큰 1개. 내 말이 잡힐 때 자동으로 내서 그 말은 그 칸에 남는다.',o:'Bit Rush: 토큰 모으면 부활'},
 {id:'disco',n:'크리스마스 파티',c:'#1fae5b',x:'아무 팀이든 방이나 네 모서리(참먹이·모·뒷모·찌모)에 멈출 때마다 트리에 장식 1개를 단다. 5번째 장식을 단 말은 선물로 2칸 더 간다(갈 칸이 막혔거나 방의 왕 말이면 그대로). 그다음 0부터.',o:'Space Groove 변형: 디스코 볼 대신 크리스마스 트리'},
 {id:'none',n:'헤드라이너 없음',c:'#5b6b7a',x:'기본 규칙만. 첫 판에 추천.',o:''}];
@@ -572,7 +573,7 @@ function completeCheck(ti){if(live(ti)&&st.pc[ti].every(p=>p.pos==='d')){finish(
 function resolveHit(ti,j,vs,ms,node,lbl,blk){
  const tj=st.teams[j],U=tj.used;
  const king=node==='c'&&tj.king&&vs.some(p=>p.i===tj.king.i);
- if(vs.some(p=>p.fake)&&!U.p7&&!ms.some(p=>p.giant)&&!(ms.length&&imm(ti)&&(useImm(ti,'가짜 말 반격'),1))){U.p7=1;if(!ms.length){glog(`${tname(j)} 광대의 속임수! 가짜 말이라 ${tname(ti)} 공격이 빗나갔습니다`);return'miss'}ms.forEach(p=>{p.pos='h';p.via=null;p.ret=false});glog(`${tname(j)} 광대의 속임수! 가짜 말이었습니다. ${tname(ti)} 말 ${ms.length}개가 대기석으로`);catchEvent(j,[{j:ti,n:ms.length}],false);return'rev'}
+ if(vs.some(p=>p.fake)&&!U.p7&&!ms.some(p=>p.giant)&&!(ms.length&&imm(ti)&&(useImm(ti,'가짜 말 반격'),1))){U.p7=1;if(ms.length&&node)vfx({t:'flash',k:node,j:ti,c:j});if(!ms.length){glog(`${tname(j)} 광대의 속임수! 가짜 말이라 ${tname(ti)} 공격이 빗나갔습니다`);return'miss'}ms.forEach(p=>{p.pos='h';p.via=null;p.ret=false});glog(`${tname(j)} 광대의 속임수! 가짜 말이었습니다. ${tname(ti)} 말 ${ms.length}개가 대기석으로`);catchEvent(j,[{j:ti,n:ms.length}],false);return'rev'}
  if(king&&tj.king.sh&&has(j,'p8')){tj.king.sh=0;glog(`${tname(j)}: 방의 왕이 한 번 버팀`);fxAdd(j,[{t:'방어',s:`${tname(j)} · 왕의 버팀`,k:node,sh:'#facc15'}]);return 0}
  if(king&&imm(j))glog(`${tname(j)}: 방의 왕이라 무적 결계가 막지 못함`);
  if(!king){
@@ -584,7 +585,7 @@ function resolveHit(ti,j,vs,ms,node,lbl,blk){
  }
  let sent=vs;if((has(j,'g3')||setc(j,'철벽')>=3)&&vs.length>1){sent=[(node==='c'&&tj.king&&vs.filter(p=>p.i!==tj.king.i).pop())||vs[vs.length-1]];glog(`${tname(j)}: 철벽 세트, 1개만 대기석으로`)}
  else if(node==='c'&&has(j,'p8')&&vs.length>1){const keep=vs.find(p=>tj.king&&p.i===tj.king.i)||vs[0];sent=vs.filter(p=>p!==keep);glog(`${tname(j)}: 방의 왕, 말 1개는 방에 남음`)}
- sent.forEach(p=>{p.pos='h';p.via=null;p.ret=false});
+ sent.forEach(p=>{p.pos='h';p.via=null;p.ret=false});if(sent.length)vfx({t:'flash',k:node,j,c:ti});
  let rv=0;sent.forEach(p=>{if(p.tg&&p.tg[ti])rv=Math.max(rv,p.tg[ti]);delete p.tg});
  if(rv&&has(ti,'p16')){if(st.pc[ti].some(q=>q.pos===node&&q.giant))glog(`${tname(ti)}: 어벤져스 표적을 잡았지만 거인 칸이라 부활 못 함`);else{const ref=st.pc[ti].find(q=>q.pos===node),hs=st.pc[ti].filter(q=>q.pos==='h'&&!q.giant).slice(0,rv);hs.forEach(q=>{q.pos=node;q.via=ref?ref.via:viaOf(node);q.ret=ref?ref.ret:node==='o0'&&!own(ti,'p15')});if(hs.length){glog(`${tname(ti)}: 복수: 부활! 표적을 잡아 우리 말 ${hs.length}개가 그 자리에서 부활`);fxAdd(ti,[{t:'복수: 부활',s:`${tname(ti)} · 말 ${hs.length}개 부활`,k:node}])}}}
  return sent.length;
@@ -592,7 +593,7 @@ function resolveHit(ti,j,vs,ms,node,lbl,blk){
 function catchEvent(ci,victims,own,ms){
  const G=st.g,t=st.teams[ci];t.catch++;
  let bonus=has(ci,'g1')?2:1;if(has(ci,'g1')&&own&&ci===G.turn)AF(ci,'g1',fxK,'2번 더 던짐');if(setc(ci,'사냥')>=3)bonus++;
- if(st.head==='bounty'&&own&&ci===G.turn){const ld=leaders();if(victims.some(v=>ld.includes(v.j))){bonus++;glog(`${t.n}: 현상금! 1등 팀 말을 잡아 한 번 더`);fxAdd(ci,[{t:'현상금',s:`${t.n} · 1등 말 잡음, 한 번 더`,k:fxK,col:'#e5383b'}])}}
+ if(st.head==='bounty'&&own&&ci===G.turn){const ld=leaders();if(victims.some(v=>ld.includes(v.j))){bonus++;glog(`${t.n}: 자이언트 킬링! 1등 팀 말을 잡아 한 번 더`);fxAdd(ci,[{t:'자이언트 킬링',s:`${t.n} · 1등 말 잡음, 한 번 더`,k:fxK,col:'#e5383b'}])}}
  victims.forEach(v=>{
   const tj=st.teams[v.j];tj.death=(tj.death||0)+v.n;t.kill=(t.kill||0)+v.n;tj.stk=0;if(ms&&has(v.j,'p16'))ms.filter(p=>p.pos!=='h'&&p.pos!=='d').slice(0,1).forEach(p=>{p.tg=p.tg||{};p.tg[v.j]=(p.tg[v.j]||0)+v.n;AF(v.j,'p16',p.pos,'표적 표시')});
   if(has(v.j,'g13')){tj.h13=(tj.h13||0)+1;glog(`${tj.n}: 두 번째 심장 ${tj.h13}/5`);if(tj.h13<5)AF(v.j,'g13',fxK,`잡힘 ${tj.h13}/5`)}
@@ -617,7 +618,7 @@ function catchEvent(ci,victims,own,ms){
 const leaders=()=>{const g=j=>st.pc[j].filter(p=>p.pos==='d').length,L=[0,1,2].filter(live),m=Math.max(0,...L.map(g));return m>0?L.filter(j=>g(j)===m):[]};
 function hop(ti,ms,n,lbl,own2){const t=st.teams[ti],k=ms[0]&&ms[0].pos;if(!k||k==='h'||k==='d'||!ms.every(p=>p.pos===k)||!live(ti))return;if(t.king&&k==='c'&&ms.some(p=>p.i===t.king.i)){glog(`${t.n}: 방의 왕 말이라 ${lbl} 이동은 하지 않음`);return}
  const rv=own(ti,'p15'),r=routes(k,ms[0].via,n,ms.some(p=>p.giant),false,rv)[0];if(!r)return;if(r.pos!=='goal'&&blockedFor(ti,r.pos,ms)){glog(`${t.n}: ${lbl} 이동 칸이 막혀 그대로`);return}
- photoPass(ti,(r.path||[]).concat([r.pos]));glog(`${t.n}: ${lbl}, 말 ${ms.length}개 ${n}칸 더`);fxAdd(ti,[{t:lbl,s:`${t.n} · ${n}칸 더`,k:r.pos==='goal'?k:r.pos,a:1}]);
+ photoPass(ti,(r.path||[]).concat([r.pos]));if(ms.some(p=>p.kid))vfx({t:'trail',p:[k,...(r.path||[]),r.pos],c:ti});glog(`${t.n}: ${lbl}, 말 ${ms.length}개 ${n}칸 더`);fxAdd(ti,[{t:lbl,s:`${t.n} · ${n}칸 더`,k:r.pos==='goal'?k:r.pos,a:1}]);
  if(r.pos==='goal'){if(kidPath(ti,ms,r.path,own2)!=='rev'){ms.forEach(p=>{p.pos='d';p.via=null;p.ret=false;delete p.sv;delete p.tg});fxAdd(ti,[{t:'골인',s:`${t.n} · 말 ${ms.length}개`,k:'goal'}])}}
  else{const ret=!rv&&r.pos==='o0';ms.forEach(p=>{p.pos=r.pos;p.via=r.via;p.ret=ret});st.pc[ti].filter(p=>p.pos===r.pos).forEach(p=>{p.via=r.via;p.ret=ret});arrive(ti,r.pos,ms,r.path,own2)}}
 function photoPass(ti,cells){
@@ -633,10 +634,11 @@ function arrive(ti,k,ms,path,own){
  if(tr>=0&&(advOn(ti)||ms.some(p=>svOn(ti,p)))){const o=st.traps[tr].ti;st.traps.splice(tr,1);glog(`${tname(ti)} 무적이라 ${tname(o)} 함정만 사라짐`)}
  else if(tr>=0&&G.emp&&G.emp[st.traps[tr].ti]){const o=st.traps[tr].ti;st.traps.splice(tr,1);glog(`${tname(o)} 함정이 EMP로 꺼져 있어 함정만 사라짐`)}
  else if(tr>=0&&!ms.some(p=>p.giant)&&imm(ti)){st.traps.splice(tr,1);useImm(ti,'함정')}
- else if(tr>=0&&!ms.some(p=>p.giant)){const o=st.traps[tr].ti;st.traps.splice(tr,1);AF(o,'g7',k,'함정 발동');ms.forEach(p=>{p.pos='h';p.via=null;p.ret=false});glog(`${t.n} 말 ${ms.length}개가 ${tname(o)} 함정에 걸려 대기석으로`);catchEvent(o,[{j:ti,n:ms.length}],false);return}
+ else if(tr>=0&&!ms.some(p=>p.giant)){const o=st.traps[tr].ti;st.traps.splice(tr,1);AF(o,'g7',k,'함정 발동');ms.forEach(p=>{p.pos='h';p.via=null;p.ret=false});vfx({t:'flash',k,j:ti,c:o});glog(`${t.n} 말 ${ms.length}개가 ${tname(o)} 함정에 걸려 대기석으로`);catchEvent(o,[{j:ti,n:ms.length}],false);return}
  let nodes=[k],hN=[];if(ms.some(p=>p.kid))nodes=nodes.concat(path);if(has(ti,'p9'))nodes=nodes.concat(hN=(t.aug.includes('p15')?ropts:opts)(k,ms[0].via,true,ms.some(p=>p.giant),false).map(x=>x[0]).filter(x=>x!=='goal'&&x!=='h'));if(ms.some(p=>p.giant))nodes=nodes.concat(ADJ(k));nodes=[...new Set(nodes)];
- const vic=[],blk=new Set(),ga=ms.some(p=>p.giant)||ms.length>=3,ufx=new Set();
- for(const nd of nodes){for(let j=0;j<3;j++){if(j===ti||!live(j))continue;const vs=st.pc[j].filter(p=>p.pos===nd);if(nd===k&&vs.length&&(shielded(j,k,ga)||advOn(j))){glog(`${t.n} 말이 ${tname(j)} 말과 같은 칸에 멈춤 (무적이라 못 잡음)`);fxAdd(j,[{t:'방어',s:`${tname(j)} · ${vs.some(p=>svOn(j,p))?'초보운전':G.prot[j]?'연속 잡힘 보호':advOn(j)?'전진 무적':'방석'}`}]);continue}if(!vs.length||(nd!==k&&shielded(j,nd))||advOn(j))continue;const r=resolveHit(ti,j,vs,ms,nd,undefined,blk);if(r==='rev'){if(vic.length)catchEvent(ti,vic,false);return}if(r>0){const e=vic.find(x=>x.j===j);e?e.n+=r:vic.push({j,n:r});if(nd!==k&&!ufx.has(nd)){ufx.add(nd);AF(ti,hN.includes(nd)?'p9':'p5',nd,hN.includes(nd)?'앞 칸 잡기':'지나가며 잡기')}}}}
+ const vic=[],blk=new Set(),ga=ms.some(p=>p.giant)||ms.length>=3,ufx=new Set(),shots=[];
+ for(const nd of nodes){for(let j=0;j<3;j++){if(j===ti||!live(j))continue;const vs=st.pc[j].filter(p=>p.pos===nd);if(nd===k&&vs.length&&(shielded(j,k,ga)||advOn(j))){glog(`${t.n} 말이 ${tname(j)} 말과 같은 칸에 멈춤 (무적이라 못 잡음)`);fxAdd(j,[{t:'방어',s:`${tname(j)} · ${vs.some(p=>svOn(j,p))?'초보운전':G.prot[j]?'연속 잡힘 보호':advOn(j)?'전진 무적':'방석'}`}]);continue}if(!vs.length||(nd!==k&&shielded(j,nd))||advOn(j))continue;const r=resolveHit(ti,j,vs,ms,nd,undefined,blk);if(r==='rev'){if(vic.length)catchEvent(ti,vic,false);return}if(r>0){if(nd!==k&&has(ti,'p9'))shots.push(nd);const e=vic.find(x=>x.j===j);e?e.n+=r:vic.push({j,n:r});if(nd!==k&&!ufx.has(nd)){ufx.add(nd);AF(ti,hN.includes(nd)?'p9':'p5',nd,hN.includes(nd)?'앞 칸 잡기':'지나가며 잡기')}}}}
+ if(shots.length)vfx({t:'shot',k,to:[...new Set(shots)],c:ti});
  let extra=0,xl='';if(vic.length&&catchEvent(ti,vic,own,ms)){extra++;xl='사냥 세트'}
  if(st.head==='disco'&&['c','o0','o5','o10','o15'].includes(k)){G.disco=(G.disco||0)+1;glog(`크리스마스 트리 장식 ${G.disco}/5`);if(G.disco>=5){G.disco=0;extra+=2;xl=xl?xl+'·크리스마스 선물':'크리스마스 선물';glog(`크리스마스 파티! 5번째 장식을 단 ${t.n} 말이 선물로 2칸 더`);fxAdd(ti,[{t:'크리스마스 파티',s:`${t.n} · 선물! 2칸 더`,k,col:'#ff4757'}])}else fxAdd(ti,[{t:'트리 장식',s:`${G.disco}/5`,k,a:1,col:'#ffd166'}])}
  if(k==='c'){
@@ -688,7 +690,7 @@ function moveOpts(){
 }
 function doMove(r){
  const G=st.g,ti=G.turn,c=G.q[G.ci];if(!r||r.bl||!c)return;save();
- const fh0=String(G.sel)[0]==='h',ms0=movers(ti,G.sel),mv=[];
+ const fh0=String(G.sel)[0]==='h',from0=String(G.sel),ms0=movers(ti,G.sel),mv=[];
  if(c.v==='집념')mv.push(['s10','1칸 더']);else if(c.v==='나눔')mv.push(['g6',`${c.n}칸`]);
  else{if(c.v==='도'&&has(ti,'s1'))mv.push(['s1','도 2칸']);if(fh0&&has(ti,'s2'))mv.push(['s2','칸 +1']);if(c.first&&g12on(ti))mv.push(['g12','첫 던지기 +1칸']);if(c.v==='빽도'&&c.f&&has(ti,'s6'))mv.push(['s6','빽도로 1칸 앞']);if(has(ti,'p3')&&c.b)mv.push(['p3',c.b>0?'1칸 더':'1칸 덜'])}
  if(!fh0&&has(ti,'g2')&&r.pos!=='goal'&&r.pos!=='h'&&ms0.length){const n0=eff(c,ti,false);if(!routes(G.sel,ms0[0].via,n0,ms0.some(p=>p.giant)||G.nos,false,own(ti,'p15')).some(x=>x.pos===r.pos&&x.via===r.via))mv.push(['g2','지름길로 꺾음'])}
@@ -696,6 +698,7 @@ function doMove(r){
  mv.forEach(([id,sub])=>AF(ti,id,r.pos,sub));
  const fh=String(G.sel)[0]==='h',ms=movers(ti,G.sel),t=tname(ti),mn=eff(c,ti,G.sel[0]==='h'),lab=(c.fix?(c.v==='집념'?'집념':'나눔'):c.v)+' '+(mn<0?'1칸 뒤로':mn+'칸');
  G.q.splice(G.ci,1);G.ci=0;G.sel=null;G.last=-1;G.nos=false;
+ if(ms.some(p=>p.kid)&&r.pos!=='h')vfx({t:'trail',p:[fh0?null:from0,...(r.path||[]),r.pos],c:ti});
  if(c.v==='개'&&!c.fix&&has(ti,'s10'))G.q.push({v:'집념',n:1,fix:1});
  photoPass(ti,(r.path||[]).concat([r.pos]));
  if(r.pos==='goal'){if(kidPath(ti,ms,r.path,true)!=='rev'){ms.forEach(p=>{p.pos='d';p.via=null;p.ret=false;delete p.sv;delete p.tg});glog(`${t}: ${lab}, 말 ${ms.length}개 골인`);fxAdd(ti,[{t:'골인',s:`${t} · 말 ${ms.length}개`,k:'goal'}])}}
@@ -815,8 +818,8 @@ function renderBoard(){
   if(NAME[k])s+=`<text x="${x+(x>=300?-20:x<=0?20:0)}" y="${y+(y>=300?-22:y<=0?34:-22)}" text-anchor="${x>=300?'end':x<=0?'start':'middle'}" font-size="13" fill="#c8aa6e">${NAME[k]}</text>`;
   st.traps.filter(t=>t.k===k).forEach(t=>{s+=`<path d="M${x+10} ${y-22}l8 8m0-8l-8 8" stroke="${TC[t.ti]}" stroke-width="3"/>`});
   if(st.head==='photo'&&k in st.photo){const[dx,dy]=PH[k];[0,1,2].filter(j=>live(j)&&!st.photo[k][j]).forEach((j,i)=>{s+=`<rect x="${x+dx+i*9}" y="${y+dy}" width="8" height="12" rx="1.5" fill="${TC[j]}" stroke="#f0e6d2" stroke-width=".8"/>`})}
-  const here=pcs(k);here.forEach(([j,ps],i)=>{const ox=here.length>1?(i-(here.length-1)/2)*18:0,n=ps.length,gi=ps.some(p=>p.giant),ki=ps.some(p=>p.kid)&&n===1;const sel=(!G.man&&G.sel===k&&j===G.turn)||(G.man&&G.mp&&G.mp.pos===k&&G.mp.ti===j)||(G.act&&G.act.from===k&&j===G.act.ti);const r=gi?20:ki?12:16;
-   s+=`<circle cx="${x+ox}" cy="${y}" r="${r}" fill="${TC[j]}" stroke="${sel?'#0ac8b9':'#f0e6d2'}" stroke-width="${sel?5:2}"/>`;if(ps.some(p=>svOn(j,p)))s+=`<circle cx="${x+ox}" cy="${y}" r="${r+4}" fill="none" stroke="#ffe08a" stroke-width="2.5"/>`;[0,1,2].filter(h=>h!==j&&live(h)&&own(h,'p16')&&ps.some(p=>p.tg&&p.tg[h])).forEach((h,ii)=>{const cx=x+ox+r*.8+ii*9,cy=y-r*.8;s+=`<circle cx="${cx}" cy="${cy}" r="6" fill="#0a1428" stroke="${TC[h]}" stroke-width="2"/><path d="M${cx-9} ${cy}h18M${cx} ${cy-9}v18" stroke="${TC[h]}" stroke-width="1.6"/>`});const lab=n>1?n:gi?'거':ki?'꼬':'';if(lab!=='')s+=`<text x="${x+ox}" y="${y+5}" text-anchor="middle" font-size="${n>1?17:13}" fill="#fff" style="stroke:none">${lab}</text>`;s+=guardSvg(x+ox,y+r-3,guards(j,k,ps))});
+  const here=pcs(k);here.forEach(([j,ps],i)=>{const ox=here.length>1?(i-(here.length-1)/2)*18:0,n=ps.length,gi=ps.some(p=>p.giant),hk=ps.some(p=>p.kid),ki=hk&&n===1;const sel=(!G.man&&G.sel===k&&j===G.turn)||(G.man&&G.mp&&G.mp.pos===k&&G.mp.ti===j)||(G.act&&G.act.from===k&&j===G.act.ti);const r=gi?20:ki?14:16;
+   s+=ki?`<path d="M${x+ox} ${y-15}L${x+ox+13} ${y+9}L${x+ox-13} ${y+9}Z" fill="${TC[j]}" stroke="${sel?'#0ac8b9':'#f0e6d2'}" stroke-width="${sel?4:2}" stroke-linejoin="round"/>`:`<circle cx="${x+ox}" cy="${y}" r="${r}" fill="${TC[j]}" stroke="${sel?'#0ac8b9':'#f0e6d2'}" stroke-width="${sel?5:2}"/>`;if(hk&&n>1){const tx=x+ox-r*.78,ty=y-r*.78;s+=`<path d="M${tx} ${ty-7}L${tx+6.5} ${ty+4.5}L${tx-6.5} ${ty+4.5}Z" fill="#fff" stroke="#0a1428" stroke-width="1.6" stroke-linejoin="round"><title>꼬마 포함</title></path>`}if(ps.some(p=>svOn(j,p)))s+=`<circle cx="${x+ox}" cy="${y}" r="${r+4}" fill="none" stroke="#ffe08a" stroke-width="2.5"/>`;[0,1,2].filter(h=>h!==j&&live(h)&&own(h,'p16')&&ps.some(p=>p.tg&&p.tg[h])).forEach((h,ii)=>{const cx=x+ox+r*.8+ii*9,cy=y-r*.8;s+=`<circle cx="${cx}" cy="${cy}" r="6" fill="#0a1428" stroke="${TC[h]}" stroke-width="2"/><path d="M${cx-9} ${cy}h18M${cx} ${cy-9}v18" stroke="${TC[h]}" stroke-width="1.6"/>`});const lab=n>1?n:gi?'거':'';if(lab!=='')s+=`<text x="${x+ox}" y="${y+5}" text-anchor="middle" font-size="${n>1?17:13}" fill="#fff" style="stroke:none">${lab}</text>`;s+=guardSvg(x+ox,y+r-3,guards(j,k,ps))});
   s+='</g>';}
  const ring=(k,col,lab)=>{const[x,y]=k==='goal'?[328,328]:NODE[k];return`<g data-a="nd" data-v="${k}"><circle cx="${x}" cy="${y}" r="24" fill="color-mix(in srgb,${col} 20%,transparent)" stroke="${col}" stroke-width="3" stroke-dasharray="6 5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" fill="${col}">${lab}</text></g>`};
  if(!G.man){if(G.act)cands().forEach(k=>s+=ring(k,'#0ac8b9','선택'));else moveOpts().forEach(r=>s+=ring(r.pos,r.bl?'#8e98a3':TC[G.turn],r.pos==='goal'?'골인':r.bl?'못 멈춤'+(r.why?'·'+r.why:''):'여기'))}
@@ -831,7 +834,7 @@ function statusOf(j){const t=st.teams[j],G=st.g,U=t.used,b=[],o=id=>own(j,id);
  if(G.emp&&G.emp[j])b.push('EMP: 증강 꺼짐(다음 턴 끝까지)');if(o('p15'))b.push('역발상');
  if(G.prot[j])b.push('보호 중');if(advOn(j))b.push('전진 무적');if(st.pc[j].some(p=>svOn(j,p)&&p.pos!=='h'&&p.pos!=='d'))b.push('초보운전 무적');
  if(o('p8')&&t.king)b.push(`방의 왕 ${t.king.cnt}/5`);if(o('p9'))b.push(`사냥꾼 킬 ${(t.kill||0)-(t.cAt.p9||0)}/10`);if(o('g12'))b.push(t.catch-(t.cAt.g12||0)>=3?'금 뒤집개 완성':`금 뒤집개 ${t.catch-(t.cAt.g12||0)}/3`);
- if(o('g13'))b.push(`두 번째 심장 ${t.h13||0}/5`);if(o('g14')&&!U.g14)b.push('EMP 대기');if(st.head==='bounty'&&leaders().includes(j))b.push('현상금 대상');if(st.head==='photo')b.push(`포토 ${Object.values(st.photo).filter(a=>a[j]).length}/4`);
+ if(o('g13'))b.push(`두 번째 심장 ${t.h13||0}/5`);if(o('g14')&&!U.g14)b.push('EMP 대기');if(st.head==='bounty'&&leaders().includes(j))b.push('자이언트 킬링 대상');if(st.head==='photo')b.push(`포토 ${Object.values(st.photo).filter(a=>a[j]).length}/4`);
  const tr=st.traps.filter(x=>x.ti===j).length;if(tr)b.push(`함정 ${tr}`);if(o('s9')&&isLast(j))b.push('응원 중');return b}
 function renderSide(){
  const G=st.g,ti=G.turn,t=st.teams[ti],el=$('side'),U=t.used;
@@ -979,8 +982,19 @@ function renderTeams(){
 }
 const FXS=new Set(),fxQ=[];let fxT=null,fxOpen=null,fxInit=false,fxK=null;
 const AF=(ti,id,k,sub)=>{const a=byId(id);if(a)fxAdd(ti,[{t:a.n,s:sub?`${tname(ti)} · ${sub}`:tname(ti),k:k===undefined?fxK:k,a:1}])};
+function vfx(v){if(!(fxOpen&&st.fx&&st.fx.id===fxOpen)){st.fx={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:Date.now(),c:v.c!=null?v.c:st.g.turn,a:[]};fxOpen=st.fx.id;queueMicrotask(()=>{fxOpen=null})}(st.fx.v=st.fx.v||[]).push(v)}
+let vT=null;const vxy=k=>k==='goal'?[328,328]:NODE[k];
+function playV(L){const sv=$('pb'),scr=$('screen');if(!sv||(scr&&scr.classList.contains('on')))return;let o=$('pbx');if(!o){o=document.createElementNS('http://www.w3.org/2000/svg','svg');o.id='pbx';o.setAttribute('viewBox','-40 -40 380 380');o.setAttribute('aria-hidden','true');document.body.appendChild(o)}
+ const b=sv.getBoundingClientRect();o.style.cssText=`position:fixed;left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px;pointer-events:none;z-index:55;overflow:visible`;
+ const tg=new Set(L.filter(v=>v.t==='shot').flatMap(v=>v.to)),SP='M0 -9L2 -2L9 0L2 2L0 9L-2 2L-9 0L-2 -2Z';let h='';
+ L.forEach(v=>{
+  if(v.t==='trail'){const pts=v.p.filter(k=>k&&k!=='h').map(vxy).filter(Boolean).filter((p,i,a)=>!i||p!==a[i-1]);if(pts.length<2)return;const d='M'+pts.map(p=>p.join(' ')).join('L');h+=`<path class="vt" d="${d}" pathLength="1" stroke="${TC[v.c]}" stroke-width="10" opacity=".6"/><path class="vt" d="${d}" pathLength="1" stroke="#fff" stroke-width="3"/>`+pts.slice(1).map((q,i)=>`<g transform="translate(${q[0]} ${q[1]})"><path class="vg" style="animation-delay:${(i*.05).toFixed(2)}s" d="${SP}" fill="#fff"/></g>`).join('')}
+  else if(v.t==='shot'){const[x0,y0]=vxy(v.k);h+=`<g transform="translate(${x0} ${y0})"><path class="vm" d="M0 -15L4 -4L15 0L4 4L0 15L-4 4L-15 0L-4 -4Z" fill="#ffe08a"/></g>`;v.to.forEach(nd=>{const[x1,y1]=vxy(nd),a=Math.atan2(y1-y0,x1-x0),D=Math.hypot(x1-x0,y1-y0);[-.17,-.1,-.04,0,.05,.11,.17].forEach((da,i)=>{const f=1+((i%3)-1)*.05,ex=x0+Math.cos(a+da)*D*f,ey=y0+Math.sin(a+da)*D*f;h+=`<line class="vs" style="animation-delay:${(i*.012).toFixed(3)}s" x1="${x0}" y1="${y0}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" pathLength="1" stroke="${i%2?'#fff':'#ffd166'}" stroke-width="3.2"/>`})})}
+  else if(v.t==='flash'){const[x,y]=vxy(v.k),dl=tg.has(v.k)?.16:0;h+=`<g transform="translate(${x} ${y})" style="--d:${dl}s"><circle class="vgh" r="16" fill="${TC[v.j]}"/><circle class="vf" r="9" fill="#fff"/>${[0,45,90,135,180,225,270,315].map(a=>`<line class="vr" x1="0" y1="0" x2="${(Math.cos(a*Math.PI/180)*32).toFixed(1)}" y2="${(Math.sin(a*Math.PI/180)*32).toFixed(1)}" pathLength="1" stroke="#fff" stroke-width="${a%90?1.6:3}" stroke-linecap="round"/>`).join('')}<path class="vsp" d="M0 -24L3 -3L24 0L3 3L0 24L-3 3L-24 0L-3 -3Z" fill="#fff"/></g>`}
+ });
+ o.innerHTML=h;clearTimeout(vT);vT=setTimeout(()=>{o.innerHTML=''},1800)}
 function fxAdd(ci,FL){FL=FL.map(x=>Object.assign({c:ci,k:fxK},x));if(fxOpen&&st.fx&&st.fx.id===fxOpen)FL.forEach(x=>st.fx.a.push(x));else{st.fx={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:Date.now(),c:ci,a:FL};fxOpen=st.fx.id;queueMicrotask(()=>{fxOpen=null})}}
-function fxCheck(){const f=st.fx;if(!fxInit){fxInit=true;if(f)FXS.add(f.id);return}if(!f||FXS.has(f.id))return;FXS.add(f.id);if(Math.abs(Date.now()-(f.at||0))>60000)return;fxQ.length=0;f.a.forEach(x=>fxQ.push(Object.assign({c:f.c},x)));clearTimeout(fxT);fxNext()}
+function fxCheck(){const f=st.fx;if(!fxInit){fxInit=true;if(f)FXS.add(f.id);return}if(!f||FXS.has(f.id))return;FXS.add(f.id);if(Math.abs(Date.now()-(f.at||0))>60000)return;if(f.v)playV(f.v);fxQ.length=0;f.a.forEach(x=>fxQ.push(Object.assign({c:f.c},x)));clearTimeout(fxT);fxNext()}
 function fxPos(k){if(!k)return null;const sv=$('pb'),scr=$('screen');if(!sv||(scr&&scr.classList.contains('on')))return null;const n=NODE[k==='goal'?'o0':k];if(!n)return null;const m=sv.getScreenCTM();if(!m)return null;const p=new DOMPoint(n[0],n[1]).matrixTransform(m);if(p.y<60||p.y>innerHeight-10||p.x<0||p.x>innerWidth)return null;return p}
 function fxNext(){const el=$('fx');if(!el)return;const x=fxQ.shift();if(!x){el.innerHTML='';fxT=null;return}el.style.setProperty('--fc',x.col||TC[x.c]);const P=fxPos(x.k),body=`<div class="k${x.t.length>5?' l':''}${x.a?' au':''}">${x.a?'<em>증강</em>':''}${x.sh?`<span class="fsh">${SHI(x.sh,1)}</span>`:''}${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</div>`;el.innerHTML=P?`<div class="at" style="left:${Math.max(90,Math.min(innerWidth-90,P.x))}px;top:${P.y}px">${body}</div>`:body;fxT=setTimeout(fxNext,x.a?950:1400)}
 function render(){
