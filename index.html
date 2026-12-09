@@ -403,7 +403,7 @@ const A=[
 {id:'g16',t:'P',n:'풀코트 프레싱',s:'도박',x:'받자마자 우리 말 전부(대기석 포함, 골인한 말 제외)를 판 위 무작위 칸으로 흩뿌린다. 업힌 말도 따로 흩어진다. 상대 말이나 상대 함정이 있는 칸, 골인까지 3칸 안쪽 칸에는 떨어지지 않고 잡기도 없다. 대기석으로 돌아가는 말은 없다. 로드리 도전 중인 말이 방을 떠나면 도전이 끝난다.'},
 {id:'g15',t:'G',n:'상급 전진',s:'질주',x:'받자마자 내 말 전부(대기석 포함) 2칸 앞으로. 그 뒤 내 다음 턴이 끝날 때까지 우리 말은 잡히지 않는다. 전진으로 잡기는 되지만 추가 던지기는 없다. 로드리는 그대로.'},
 {id:'g14',t:'G',n:'나홀로 그린플래그',s:'',x:'1번, 내 턴에 발동. 상대 팀 증강을 바로 끈다(방패·무적 포함). 그 팀의 다음 턴이 끝나면 다시 켜진다. 또 상대 방패(철의 포백·블락·철벽 세트·로드리의 버팀·경의 품격)를 1회씩 영구히 없앤다. 철의 포백으로도 못 막는다. 꺼진 동안 그 팀 함정은 밟아도 함정만 사라진다. 이미 정한 김연경은 그대로.'},
-{id:'g21',t:'G',n:'퀘스트: 아킨펜와 영원하자',s:'철벽',x:'1·2번째 증강 화면에만 나온다. 받으면 내 말 하나가 아킨펜와가 된다. 아킨펜와는 무엇으로도 잡히지 않고(함정·그린플래그 포함), 어떤 결과가 나와도 최대 2칸(개)까지만 간다. 다른 내 말과 업히지 않는다.'},
+{id:'g21',t:'G',n:'아킨펜와 영원하자',s:'철벽',x:'1·2번째 증강 화면에만 나온다. 받으면 내 말 하나가 아킨펜와가 된다. 아킨펜와는 무엇으로도 잡히지 않고(함정·그린플래그 포함), 어떤 결과가 나와도 최대 2칸(개)까지만 간다. 다른 내 말과 업히지 않는다.'},
 {id:'g18',t:'G',n:'파파야룰',s:'질주',x:'앞으로 갈 때 지나친 내 말 1개마다 2칸 더 간다(갈 칸이 막혔거나 로드리 말이면 그대로).'},
 {id:'g19',t:'G',n:'해트트릭',s:'도박',x:'1번, 내 턴에 던지기 2번 더.'},
 {id:'g20',t:'G',n:'경의 품격',s:'철벽',x:'자동 2번. 상대 말이 내 말을 잡으려 하면 내 말은 남고 그 상대 말이 대기석으로 간다. 내 말을 지나쳐 가는 상대 말도 그 자리에서 대기석으로 간다. 상대 말이 무적이면 내 말만 남는다. 로드리에는 안 통한다.'},
@@ -951,7 +951,7 @@ function reroll(i){
  const a=pickCard(byId(c.id).t,h.ti,h.cards.map(x=>x.id));if(a){c.id=a.id;t.seen.push(a.id);const sc=cur();if(sc){sc.off=sc.off||[];sc.off.push(a.id)}c.fresh=1}
 }
 const SPEC=['g9','p1','p2','p15'];
-const lateQ=()=>st.round>=screens()[2],noQ=a=>!(lateQ()&&a.n.startsWith('퀘스트'))&&!(st.round===screens()[0]&&a.id==='g16')&&!(a.id==='p17'&&!lateQ());
+const lateQ=()=>st.round>=screens()[2],noQ=a=>!(lateQ()&&a.n.startsWith('퀘스트'))&&!(st.round===screens()[0]&&a.id==='g16')&&!(a.id==='p17'&&!lateQ())&&!(a.id==='g21'&&lateQ());
 const randP=(t,ex)=>{const c=A.filter(a=>a.t==='P'&&!SPEC.includes(a.id)&&!t.aug.includes(a.id)&&!ex.includes(a.id)&&noQ(a)),u=c.filter(a=>!st.teams.some(x=>x!==t&&x.aug.includes(a.id)));return rnd(u.length?u:c)};
 function pick(i){
  const h=st.hand,t=st.teams[h.ti],id=h.cards[i].id;save();const before=t.aug.slice();
