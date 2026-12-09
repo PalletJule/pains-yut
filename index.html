@@ -383,7 +383,7 @@ const A=[
 {id:'s4',t:'S',n:'용규놀이',s:'도박',x:'한 판에 1번, 방금 던진 결과를 버리고 다시 던진다.'},
 {id:'s5',t:'S',n:'블락',s:'철벽',x:'처음 잡힐 때 1번 버틴다. 잡으려던 팀은 추가 던지기도 없다.'},
 {id:'s6',t:'S',n:'앵클 브레이커',s:'질주',x:'빽도가 나오면 1칸 앞으로 가도 된다.'},
-{id:'s10',t:'P',n:'개 같은 집념',s:'질주',x:'개가 나오면 내 말 하나를 1칸 더 앞으로(방금 움직인 말도 된다).'},
+{id:'s10',t:'P',n:'개 PREMIUM',s:'질주',x:'개가 나오면 내 말 하나를 1칸 더 앞으로(방금 움직인 말도 된다).'},
 {id:'s11',t:'S',n:'크로스 플레이',s:'철벽',x:'선이 만나는 칸(방·네 모서리)에 있는 내 말은, 움직이지 않고 내 턴을 넘길 때마다 방패가 1개씩 쌓인다. 방패 1개로 잡기 1번을 막는다. 그 말이 움직이면 방패는 사라진다.'},
 {id:'s13',t:'S',n:'전진',s:'질주',x:'받자마자 내 말 전부(대기석 포함) 1칸 앞으로. 그 뒤 내 다음 턴이 끝날 때까지 우리 말은 잡히지 않는다. 전진으로 잡기는 되지만 추가 던지기는 없다. 로드리는 그대로.'},
 {id:'s12',t:'S',n:'슬립스트림',s:'철벽',x:'1번, 내 말 하나를 바로 옆 칸의 내 말 위로 옮겨 업는다.'},
@@ -542,7 +542,7 @@ function eff(c,ti,fromHome){
  if(c.mad)n+=c.mad;
  return Math.max(1,n);
 }
-const clab=(c,ti)=>{if(c.fix)return(c.v==='집념'?'집념 ':'')+c.n+'칸';const e=eff(c,ti,false);return c.v+(e!==c.n?` (${e>0?e+'칸':'1칸 뒤'})`:'')};
+const clab=(c,ti)=>{if(c.fix)return(c.v==='집념'?'개+ ':'')+c.n+'칸';const e=eff(c,ti,false);return c.v+(e!==c.n?` (${e>0?e+'칸':'1칸 뒤'})`:'')};
 function shielded(j,k,ga){
  const ps=st.pc[j].filter(p=>p.pos===k);if(!ps.length)return false;
  if(ps.some(p=>p.giant)&&!ga)return true;
@@ -696,7 +696,7 @@ function doMove(r){
  if(!fh0&&has(ti,'g2')&&r.pos!=='goal'&&r.pos!=='h'&&ms0.length){const n0=eff(c,ti,false);if(!routes(G.sel,ms0[0].via,n0,ms0.some(p=>p.giant)||G.nos,false,own(ti,'p15')).some(x=>x.pos===r.pos&&x.via===r.via))mv.push(['g2','지름길로 꺾음'])}
  if(fh0&&has(ti,'g17'))mv.push(['g17','새 말 무적']);
  mv.forEach(([id,sub])=>AF(ti,id,r.pos,sub));
- const fh=String(G.sel)[0]==='h',ms=movers(ti,G.sel),t=tname(ti),mn=eff(c,ti,G.sel[0]==='h'),lab=(c.fix?(c.v==='집념'?'집념':'나눔'):c.v)+' '+(mn<0?'1칸 뒤로':mn+'칸');
+ const fh=String(G.sel)[0]==='h',ms=movers(ti,G.sel),t=tname(ti),mn=eff(c,ti,G.sel[0]==='h'),lab=(c.fix?(c.v==='집념'?'개+':'나눔'):c.v)+' '+(mn<0?'1칸 뒤로':mn+'칸');
  G.q.splice(G.ci,1);G.ci=0;G.sel=null;G.last=-1;G.nos=false;
  if(ms.some(p=>p.kid)&&r.pos!=='h')vfx({t:'trail',p:[fh0?null:from0,...(r.path||[]),r.pos],c:ti});
  if(c.v==='개'&&!c.fix&&has(ti,'s10'))G.q.push({v:'집념',n:1,fix:1});
@@ -869,7 +869,7 @@ function renderSide(){
   if(cb.length)s+=`<div class="qrow"><span class="lab">카드</span>${cb.join('')}</div>`;
   if(!G.man&&c&&!G.act){const hb=[],hp=homeP(ti,'');if(hp&&!hp.giant&&!hp.kid)hb.push(`<button data-a="hp" data-v="h" class="${G.sel==='h'?'on':''}">새 말 올리기</button>`);if(homeP(ti,'G'))hb.push(`<button data-a="hp" data-v="hG" class="${G.sel==='hG'?'on':''}">거인 올리기</button>`);if(homeP(ti,'K'))hb.push(`<button data-a="hp" data-v="hK" class="${G.sel==='hK'?'on':''}">김연경 올리기</button>`);if(hb.length)s+=`<div class="qrow">${hb.join('')}</div>`}
   if(G.act)s+=`<p class="msg">${ACTN[G.act.type]}: ${ACTH[G.act.type][G.act.step-1]}. 청록 점선 칸 중에서 고르세요. 취소하려면 버튼을 다시 누르세요.</p>${G.act.type==='g5'&&G.act.step===2&&BR(G.act).includes('h')?'<div class="qrow"><button data-a="acth">대기석으로 밀어내기</button></div>':''}`;
-  else if(c&&!gt)s+=`<p class="note">${G.sel===null?'움직일 말을 판에서 누르거나 새 말을 올리세요. 점선 칸을 누르면 이동합니다.':'점선 칸을 누르면 이동합니다. 다른 말을 누르면 바꿉니다.'}${c.v==='집념'?' 집념: 내 말 하나를 1칸 움직입니다(방금 움직인 말도 됩니다).':''}</p>`;
+  else if(c&&!gt)s+=`<p class="note">${G.sel===null?'움직일 말을 판에서 누르거나 새 말을 올리세요. 점선 칸을 누르면 이동합니다.':'점선 칸을 누르면 이동합니다. 다른 말을 누르면 바꿉니다.'}${c.v==='집념'?' 개+: 내 말 하나를 1칸 움직입니다(방금 움직인 말도 됩니다).':''}</p>`;
   else if(!gt&&G.left>0)s+=`<p class="note">윷을 던져 나온 결과를 누르거나, 랜덤 던지기를 누르세요.</p>`;
  }
  s+=`<details class="fix" ${G.fixOpen?'open':''}><summary data-a="fixo">진행자 보정(예외 상황용)</summary><div class="qrow"><button data-a="man" class="${G.man?'man':''}">${G.man?'직접 옮기기 끄기':'직접 옮기기'}</button>${G.man&&G.mp?`<button data-a="mh">대기석으로</button><button data-a="mg">골인으로</button>`:''}${G.man?st.teams.map((x,j)=>live(j)&&st.pc[j].some(p=>p.pos==='h')?`<button data-a="mpk" data-v="${j}">${esc(x.n)} 대기 말 집기</button>`:'').join(''):''}${c?`<button data-a="adj" data-v="-1">결과 −1칸</button><button data-a="adj" data-v="1">결과 +1칸</button>`:''}<button data-a="nos" class="${G.nos?'on':''}">이번 이동 지름길 안 탐</button><button data-a="plus">던지기 +1</button>${!over?'<button data-a="skip">턴 넘기기</button>':''}</div><p class="note">${G.man?(G.mp?`${esc(tname(G.mp.ti))} 말을 집었습니다. 놓을 칸을 누르세요.`:'말을 누르고 놓을 칸을 누릅니다. 이 모드에서는 자동 잡기가 없습니다.'):'카드 효과는 자동으로 처리됩니다. 규칙 해석이 갈릴 때만 씁니다.'}</p>${st.teams.map((x,j)=>`<div class="fr" style="--tc:${TC[j]}"><b>${esc(x.n)}</b><span>잡기(퀘스트) <button data-a="c-" data-v="${j}" aria-label="잡기 빼기">−</button> <button data-a="c+" data-v="${j}" aria-label="잡기 더하기">+</button></span><span>킬 <button data-a="k-" data-v="${j}" aria-label="킬 빼기">−</button> <button data-a="k+" data-v="${j}" aria-label="킬 더하기">+</button></span><span>데스 <button data-a="d-" data-v="${j}" aria-label="데스 빼기">−</button> <button data-a="d+" data-v="${j}" aria-label="데스 더하기">+</button></span><span>증강 ${['S','G','P'].map(T=>`<button data-a="add" data-v="${j}" data-h="${T}">${tn[T]}</button>`).join(' ')}</span>${x.rank?'':`<button data-a="win" data-v="${j}" data-h="완주">완주 승리</button><button data-a="win" data-v="${j}" data-h="퀘스트">퀘스트 승리</button>`}</div>`).join('')}</details>`;
@@ -981,7 +981,7 @@ function renderTeams(){
   ${st.sets?`<div class="sets">세트 ${SETS.map(x=>`${x[0]} ${setCount(t,x[0])}`).join(' · ')}</div>`:''}</div>`}).join('');
 }
 const FXS=new Set(),fxQ=[];let fxT=null,fxOpen=null,fxInit=false,fxK=null;
-const AF=(ti,id,k,sub)=>{const a=byId(id);if(a)fxAdd(ti,[{t:id==='s10'?'COYG':a.n,s:sub?`${tname(ti)} · ${sub}`:tname(ti),k:k===undefined?fxK:k,a:1}])};
+const AF=(ti,id,k,sub)=>{const a=byId(id);if(a)fxAdd(ti,[{t:id==='s10'?'개+':a.n,s:sub?`${tname(ti)} · ${sub}`:tname(ti),k:k===undefined?fxK:k,a:1}])};
 function vfx(v){if(!(fxOpen&&st.fx&&st.fx.id===fxOpen)){st.fx={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:Date.now(),c:v.c!=null?v.c:st.g.turn,a:[]};fxOpen=st.fx.id;queueMicrotask(()=>{fxOpen=null})}(st.fx.v=st.fx.v||[]).push(v)}
 let vT=null;const vxy=k=>k==='goal'?[328,328]:NODE[k];
 function playV(L){const sv=$('pb'),scr=$('screen');if(!sv||(scr&&scr.classList.contains('on')))return;let o=$('pbx');if(!o){o=document.createElementNS('http://www.w3.org/2000/svg','svg');o.id='pbx';o.setAttribute('viewBox','-40 -40 380 380');o.setAttribute('aria-hidden','true');document.body.appendChild(o)}
