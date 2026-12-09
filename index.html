@@ -45,6 +45,7 @@ button.on{background:var(--tc,var(--gold));border-color:transparent;color:#010a1
 .strip span.P{background:var(--fP);color:#010a13}
 .strip span.on{background:var(--ink);color:#010a13;font-weight:800}
 .hl{flex:1 1 340px;display:flex;align-items:center;gap:8px}
+.xmas .arena{isolation:isolate}.xmas .arena::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 140px 90px,#fff,transparent),radial-gradient(1.5px 1.5px at 220px 160px,#fff,transparent),radial-gradient(2.5px 2.5px at 70px 210px,#fff,transparent),radial-gradient(1.5px 1.5px at 270px 250px,#fff,transparent),radial-gradient(2px 2px at 180px 20px,#fff,transparent);background-size:300px 300px;opacity:.28;animation:snow 16s linear infinite}@keyframes snow{to{background-position:0 300px}}@media(prefers-reduced-motion:reduce){.xmas .arena::before{animation:none}}
 .hd{flex:1;display:grid;padding:3px 10px;border-left:4px solid var(--hc);background:linear-gradient(90deg,color-mix(in srgb,var(--hc) 34%,transparent),transparent)}
 .hd b{font-size:15px}
 .hd{cursor:pointer}#hl.open .hd span{-webkit-line-clamp:unset}
@@ -229,21 +230,20 @@ body.wait #side button:not([data-a=info]):not([data-a=peek]),body.wait #screen b
 <p class="saved">진행 상태는 이 기기의 브라우저에만 저장됩니다. 새로고침해도 남지만 다른 폰과는 공유되지 않습니다.</p>
 
 <nav class="nav">
- <a href="#summary">한눈에</a><a href="#base">판과 기본 규칙</a><a href="#screenrule">증강 화면</a><a href="#moru">모루와 보호</a><a href="#headliner">헤드라이너</a><a href="#win">승리와 순위</a><a href="#setrule">세트 규칙</a><a href="#lol">증바람에서 가져온 것</a><a href="#cards">증강 카드 전체</a><a href="#tips">진행 팁</a>
+ <a href="#summary">한눈에</a><a href="#base">판과 기본 규칙</a><a href="#screenrule">증강 화면</a><a href="#moru">보호</a><a href="#headliner">헤드라이너</a><a href="#win">승리와 순위</a><a href="#setrule">세트 규칙</a><a href="#lol">증바람에서 가져온 것</a><a href="#cards">증강 카드 전체</a><a href="#tips">진행 팁</a>
 </nav>
 
 <section class="band" id="summary"><div class="wrap two">
  <div>
   <h2>한눈에</h2>
   <p>평소 윷놀이를 그대로 하되, 라운드 1·5·9·13이 시작될 때마다 각 팀이 <b>증강 카드</b>를 한 장씩 고릅니다. 증강은 판이 끝날 때까지 유지되므로 뒤로 갈수록 팀마다 규칙이 달라집니다. 판을 시작할 때 뽑는 <b>헤드라이너</b> 한 장이 그 판 전체의 특수 규칙을 정합니다.</p>
-  <p><b>보드판</b>: 윷만 실제로 던지고 나온 결과를 누르면 나머지는 화면이 처리합니다. 윷이 없으면 랜덤 던지기 버튼이 대신 던집니다. 지름길, 업기, 잡기, 골인, 추가 던지기, 턴과 라운드, 모루, 연속 잡힘 보호, 증강 카드 33장의 효과, 헤드라이너, 세트 보너스, 퀘스트 승리까지 자동입니다. 사람이 하는 일은 어느 말을 움직일지, 카드를 지금 쓸지, 어디를 노릴지 고르는 것뿐입니다. 함정 위치나 꼬마로 만들 말처럼 고를 것이 생기면 화면이 먼저 묻습니다.</p>
+  <p><b>보드판</b>: 윷만 실제로 던지고 나온 결과를 누르면 나머지는 화면이 처리합니다. 윷이 없으면 랜덤 던지기 버튼이 대신 던집니다. 지름길, 업기, 잡기, 골인, 추가 던지기, 턴과 라운드, 연속 잡힘 보호, 증강 카드 33장의 효과, 헤드라이너, 세트 보너스, 퀘스트 승리까지 자동입니다. 사람이 하는 일은 어느 말을 움직일지, 카드를 지금 쓸지, 어디를 노릴지 고르는 것뿐입니다. 함정 위치나 꼬마로 만들 말처럼 고를 것이 생기면 화면이 먼저 묻습니다.</p>
   <p>이기는 길은 둘입니다. 말(판을 시작할 때 3개나 4개로 정함)을 먼저 모두 골인시키거나, 프리즘 등급 <b>퀘스트 카드</b>의 조건을 채우면 됩니다. 1위가 나와도 남은 두 팀은 2위를 가릴 때까지 계속합니다.</p>
  </div>
  <div>
   <h3 style="margin-top:0">준비물</h3>
   <ul>
    <li>윷 한 벌(한 가락에 빽도 표시). 없으면 화면의 랜덤 던지기로 합니다. 화면 보드판을 쓰면 윷판과 말은 없어도 됩니다.</li>
-   <li>모루 토큰: 바둑알이나 과자 20개쯤</li>
    <li>화면 보드판을 쓰지 않을 때만: 꼬마·함정 표시용 스티커</li>
    <li>이 페이지를 띄운 진행자 폰이나 노트북 하나. 노트북을 TV에 연결하면 모두가 판을 봅니다.</li>
   </ul>
@@ -303,14 +303,13 @@ body.wait #side button:not([data-a=info]):not([data-a=peek]),body.wait #screen b
 
 <section class="band alt" id="moru"><div class="wrap two">
  <div>
-  <h2>모루와 보호</h2>
-  <p><b>모루 토큰</b>은 증바람의 스탯 모루를 옮긴 것입니다. 내 던지기 결과에 1칸을 더합니다. 턴에 1개까지 쓰고(두 번째 심장이 있으면 원하는 만큼), 빽도에는 쓸 수 없습니다.</p>
-  <p>모루 얻는 법: 내 말이 잡히면 1개. 증바람에서 죽으면 상점이 열리듯, 잡힌 팀이 조금 보상을 받습니다. 그 밖에는 카드와 헤드라이너로 얻습니다.</p>
+  <h2>보호</h2>
+  <p>잡기를 막는 방패는 카드(무적 결계, 두꺼운 등껍질, 방석, 초보운전, 전진 무적, 방의 왕의 버팀), 세트(철벽 2개), 헤드라이너(부활 토큰), 기본 규칙(연속 잡힘 보호)에서 나옵니다. EMP를 맞으면 카드와 세트에서 나온 방패는 그 팀 다음 턴이 끝날 때까지 꺼지고, 횟수가 있는 방패는 1회씩 영구히 줄어듭니다.</p>
  </div>
  <div>
   <h3 style="margin-top:0">연속 잡힘 보호</h3>
   <p>한 라운드에 말이 두 번 잡힌 팀은 자기 다음 턴이 끝날 때까지 잡히지 않습니다. 증바람에서 군중 제어를 계속 받으면 잠시 면역이 되는 규칙(콤보 브레이커)을 옮겼습니다. 연달아 얻어맞은 팀에게 한 턴 숨 쉴 틈을 줍니다.</p>
-  <p><b>퀘스트 예외</b>: 퀘스트 승리 조건을 채우는 중인 말(방의 왕으로 방에 선 말)에는 방석, 등껍질, 부활 토큰, 무적 결계, 연속 잡힘 보호, 전진 무적, 초보운전이 통하지 않습니다. 대신 방에 내 말이 2개 이상 업혀 있으면 잡혀도 왕 1개는 방에 남습니다.</p>
+  <p><b>퀘스트 예외</b>: 퀘스트 승리 조건을 채우는 중인 말(방의 왕으로 방에 선 말)에는 방석, 등껍질, 부활 토큰, 무적 결계, 연속 잡힘 보호, 전진 무적, 초보운전이 통하지 않습니다. 대신 왕 말은 도전마다 한 번 잡혀도 방에 남고, 방에 내 말이 2개 이상 업혀 있으면 잡혀도 왕 1개는 방에 남습니다.</p>
  </div>
 </div></section>
 
@@ -395,19 +394,19 @@ const A=[
 {id:'g8',t:'G',n:'순간이동',s:'철벽',x:'1번, 내 말 하나를 다른 내 말이 있는 칸으로 옮겨 업는다.'},
 {id:'g9',t:'G',n:'변환: 프리즘',s:'도박',x:'받으면 무작위 프리즘 증강 1장으로 바뀐다.'},
 {id:'g12',t:'G',n:'퀘스트: 금 뒤집개',s:'사냥',x:'퀘스트: 받은 뒤 잡기 3번. 보상: 매 턴 첫 던지기 1칸 더.'},
-{id:'g13',t:'G',n:'퀘스트: 두 번째 심장',s:'도박',x:'이 카드가 있는 동안 모루를 한 턴에 원하는 만큼 쓸 수 있다(한 번 이동에 여러 개도). 퀘스트: 받은 뒤 모루 5개를 쓴다. 보상: 이 카드가 무작위 프리즘 1장으로 바뀐다(모루 무제한은 사라짐).'},
+{id:'g13',t:'G',n:'퀘스트: 두 번째 심장',s:'도박',x:'퀘스트: 받은 뒤 내 말이 5번 잡힌다(한 번에 여러 개가 잡혀도 1번). 보상: 이 카드가 무작위 프리즘 1장으로 바뀐다.'},
 {id:'g17',t:'G',n:'초보운전',s:'철벽',x:'대기석에서 판으로 올린 말은 내 다음 턴이 끝날 때까지 잡히지 않는다(그 말이 있는 칸은 업힌 말까지 함께). 상대가 그 칸에 멈춰도 잡지 못하고 함께 있게 되며, 함정을 밟으면 함정만 사라진다.'},
 {id:'g16',t:'P',n:'대격변',s:'도박',x:'받자마자 우리 말 전부(대기석 포함, 골인한 말 제외)를 판 위 무작위 칸으로 흩뿌린다. 업힌 말도 따로 흩어진다. 상대 말이나 상대 함정이 있는 칸에는 떨어지지 않고 잡기도 없다. 말마다 2% 확률로 대기석으로 돌아간다. 방의 왕 도전 중인 말이 방을 떠나면 도전이 끝난다.'},
 {id:'g15',t:'G',n:'상급 전진',s:'질주',x:'받자마자 내 말 전부(대기석 포함) 2칸 앞으로. 그 뒤 내 다음 턴이 끝날 때까지 우리 말은 잡히지 않는다. 전진으로 잡기는 되지만 추가 던지기는 없다. 방의 왕은 그대로.'},
-{id:'g14',t:'G',n:'EMP',s:'',x:'1번, 내 턴에 발동. 상대 팀 모루를 모두 없애고, 그 팀 증강을 바로 끈다(방패·무적 포함). 그 팀의 다음 턴이 끝나면 다시 켜진다. 꺼진 동안 그 팀 함정은 밟아도 함정만 사라진다. 이미 정한 꼬마는 그대로.'},
+{id:'g14',t:'G',n:'EMP',s:'',x:'1번, 내 턴에 발동. 상대 팀 증강을 바로 끈다(방패·무적 포함). 그 팀의 다음 턴이 끝나면 다시 켜진다. 또 상대 방패(무적 결계·등껍질·철벽 세트·왕의 버팀)를 1회씩 영구히 없앤다. 무적 결계로도 못 막는다. 꺼진 동안 그 팀 함정은 밟아도 함정만 사라진다. 이미 정한 꼬마는 그대로.'},
 {id:'p1',t:'P',n:'판도라의 상자',s:'도박',x:'무작위 프리즘 1장을 받고, 가진 증강도 전부 무작위 프리즘으로 바뀐다(역발상은 남음).'},
 {id:'p2',t:'P',n:'혼돈 변환',s:'도박',x:'등급까지 무작위인 증강 2장을 받는다. 이번 화면의 다른 후보는 사라진다.'},
 {id:'p3',t:'P',n:'정교한 슛',s:'질주',x:'움직일 때마다 1칸 더 · 1칸 덜 · 그대로 중에서 고른다(빽도 빼고, 최소 1칸). 대가: 윷·모가 나와도 추가 던지기 없음.'},
 {id:'p5',t:'P',n:'꼬마 자객',s:'사냥',x:'내 말 하나가 꼬마가 된다(골인하면 내 턴에 새로 정함, 내 턴에 던지기 전 한 번 다른 말로 바꿀 수 있음). 지나가는 칸의 상대 말도 잡는다.'},
-{id:'p8',t:'P',n:'퀘스트: 방의 왕',s:'철벽',x:'퀘스트 승리: 내 말이 방에 멈춘 뒤 내 턴 5번을 버티면 승리. 방에 내 말이 있으면 턴마다 모루 1개. 2개 이상 업혀 있으면 잡혀도 왕 1개는 남는다. 왕에는 방석 같은 보호가 안 통한다.'},
+{id:'p8',t:'P',n:'퀘스트: 방의 왕',s:'철벽',x:'퀘스트 승리: 내 말이 방에 멈춘 뒤 내 턴 5번을 버티면 승리. 왕 말은 도전마다 한 번 잡혀도 방에 남는다(그때는 업힌 말도 함께 남는다). 2개 이상 업혀 있으면 잡혀도 왕 1개는 남는다. 왕에는 방석 같은 다른 보호가 안 통한다.'},
 {id:'p9',t:'P',n:'퀘스트: 사냥꾼',s:'사냥',x:'퀘스트 승리: 받은 뒤 킬 10(잡은 상대 말 10개)이면 승리. 내 말이 멈출 때 바로 앞 칸의 상대 말도 잡는다.'},
 {id:'p16',t:'P',n:'어벤져스',s:'사냥',x:'우리 말을 잡은 상대 말에 표적이 붙는다. 표적 말을 우리가 잡으면, 그 말에게 잡혔던 수만큼 우리 말이 대기석에서 그 칸으로 바로 부활한다(대기석에 있는 만큼). 표적은 그 말이 잡히거나 골인하거나 대기석에서 다시 나오면 사라진다.'},
-{id:'p13',t:'P',n:'무적 결계',s:'철벽',x:'상대 공격을 3번 막는다. 모든 잡기(꼬마·사냥꾼 포함), 함정, 자리 바꾸기, EMP. 한 번 이동에 여러 칸을 맞아도 1번으로 친다. 방의 왕은 못 지킨다.'},
+{id:'p13',t:'P',n:'무적 결계',s:'철벽',x:'상대 공격을 3번 막는다. 모든 잡기(꼬마·사냥꾼 포함), 함정, 자리 바꾸기. EMP는 못 막는다. 한 번 이동에 여러 칸을 맞아도 1번으로 친다. 방의 왕은 못 지킨다.'},
 {id:'p14',t:'P',n:'최상급 전진',s:'질주',x:'받자마자 내 말 전부(대기석 포함) 3칸 앞으로. 그 뒤 내 다음 턴이 끝날 때까지 우리 말은 잡히지 않는다. 전진으로 잡기는 되지만 추가 던지기는 없다. 방의 왕은 그대로.'},
 {id:'p15',t:'P',n:'역발상',s:'도박',x:'고른 순간부터 우리 팀 말만 판을 거꾸로 돈다(판 위 말은 방향만 바뀜, 새 말은 참먹이 왼쪽 칸으로 출발). 빽도가 나오면 역역발상! 모로 친다. 무작위로는 얻지도 잃지도 않는다.'},
 {id:'p12',t:'P',n:'자리 바꾸기',s:'도박',x:'1번, 내 말 하나와 상대 말 하나의 자리를 바꾼다.'}];
@@ -415,13 +414,11 @@ const H=[
 {id:'encore',n:'앙코르',c:'#ff4f8b',x:'라운드 17에 증강 화면이 한 번 더 열린다. 이 판은 증강 칸이 5칸.',o:'Superfans: 레벨 상한 21, 21레벨에 증강 추가'},
 {id:'maestro',n:'지휘자',c:'#6f7bff',x:'증강 화면에서 후보가 3장이 아니라 4장.',o:'Maestro: 선택지 4개'},
 {id:'photo',n:'포토카드',c:'#c46bff',x:'모, 뒷모, 찌모, 방에 팀마다 포토카드가 1장씩 있다. 그 칸을 지나가거나 멈추면 자기 팀 카드를 가져가고, 네 곳 카드를 모두 모은 팀은 즉시 증강 1장을 더 받는다(등급 윷).',o:'K/DA: 포토카드 4종 모으면 추가 증강'},
-{id:'sticker',n:'스티커',c:'#ff8a2b',x:'후보 맨 앞 카드에 스티커가 붙는다. 그 카드를 고르면 모루 2개.',o:'HEARTSTEEL: 스티커 붙은 증강에 보너스'},
-{id:'bounty',n:'현상금',c:'#e5383b',x:'잡기에 성공하면 모루 1개를 더 받는다.',o:'True Damage: 처치 시 스탯 모루 드롭'},
+{id:'bounty',n:'현상금',c:'#e5383b',x:'1등 팀(골인한 말이 가장 많은 팀, 같으면 모두) 말을 잡으면 추가 던지기 1번 더. 아직 아무도 골인하지 않았으면 대상이 없다.',o:'True Damage: 처치 시 보상'},
 {id:'revive',n:'부활 토큰',c:'#22d3ee',x:'잡기 4번마다 부활 토큰 1개. 내 말이 잡힐 때 자동으로 내서 그 말은 그 칸에 남는다.',o:'Bit Rush: 토큰 모으면 부활'},
-{id:'disco',n:'디스코 볼',c:'#9dff3c',x:'아무 팀이든 방이나 네 모서리(참먹이·모·뒷모·찌모)에 멈출 때마다 1칸 칠한다. 5칸째를 채운 팀만 모루 2개를 받고, 다시 0부터.',o:'Space Groove: 디스코볼 터지면 전원 골드'},
-{id:'bees',n:'벌떼',c:'#ffc21a',x:'라운드마다 시작할 때 진행자가 윷을 던진다. 참먹이에서 그 칸 수만큼 간 자리의 말은 모두 1칸 뒤로(도 자리면 대기석으로).',o:'The Bee Band: 벌이 맵을 날며 피해'},
+{id:'disco',n:'크리스마스 파티',c:'#1fae5b',x:'아무 팀이든 방이나 네 모서리(참먹이·모·뒷모·찌모)에 멈출 때마다 트리에 장식 1개를 단다. 5번째 장식을 단 말은 선물로 2칸 더 간다(갈 칸이 막혔거나 방의 왕 말이면 그대로). 그다음 0부터.',o:'Space Groove 변형: 디스코 볼 대신 크리스마스 트리'},
 {id:'none',n:'헤드라이너 없음',c:'#5b6b7a',x:'기본 규칙만. 첫 판에 추천.',o:''}];
-const SETS=[['질주','대기석 말을 올릴 때 1칸 더','매 턴 첫 던지기에 1칸 더'],['사냥','잡을 때 모루 1개','잡을 때 추가 던지기 1번 더'],['철벽','판 전체 1번, 잡기를 없던 일로','업힌 묶음이 잡혀도 1개만 대기석으로'],['도박','증강 화면마다 카드 바꾸기 1번 더','증강 화면마다 후보 1장 더']];
+const SETS=[['질주','대기석 말을 올릴 때 1칸 더','매 턴 첫 던지기에 1칸 더'],['사냥','잡으면 잡은 말이 1칸 더(막히면 그대로)','잡을 때 추가 던지기 1번 더'],['철벽','판 전체 1번, 잡기를 없던 일로','업힌 묶음이 잡혀도 1개만 대기석으로'],['도박','증강 화면마다 카드 바꾸기 1번 더','증강 화면마다 후보 1장 더']];
 const L=[
 ['레벨 3·7·11·15에 증강 선택 화면','라운드 1·5·9·13에 증강 화면(같은 4칸 간격)'],
 ['한 화면의 후보는 모두 같은 등급, 등급은 무작위','진행자 윷 한 번으로 세 팀 모두 같은 등급'],
@@ -431,10 +428,9 @@ const L=[
 ['실버는 스탯, 골드는 플레이 방식, 프리즘은 판도 변화·변신·퀘스트','카드 구성 원칙 그대로'],
 ['프리즘 변환·판도라의 상자·혼돈 변환','변환: 프리즘, 판도라의 상자, 혼돈 변환 카드'],
 ['거인(Goliath)·자이언트 슬레이어 같은 크기 변화','꼬마 자객 카드'],
-['정교한 슛: 궁극기를 잃는 대신 강해짐','정교한 슛 카드(추가 던지기를 잃는 대가로 움직일 때마다 ±1칸 선택)'],
+['기본으로 돌아가기: 궁극기를 잃는 대신 강해짐','정교한 슛 카드(추가 던지기를 잃는 대가로 움직일 때마다 ±1칸 선택)'],
 ['퀘스트 증강: 조건 달성 시 보상(예: 처치를 여러 번 쌓으면 황금 뒤집개)','골드 퀘스트 카드, 프리즘 퀘스트 승리 카드'],
-['상점이 열릴 때만(죽었거나 기지) 증강 선택','진행 속도 때문에 라운드 시작 60초 회의로 단순화. 대신 잡히면 모루를 받음'],
-['스탯 모루(소모성 스탯)','모루 토큰(+1칸)'],
+['상점이 열릴 때만(죽었거나 기지) 증강 선택','진행 속도 때문에 라운드 시작 60초 회의로 단순화'],
 ['콤보 브레이커: CC를 오래 받으면 잠시 면역','연속 잡힘 보호'],
 ['헤드라이너: 판마다 밴드 하나가 특수 규칙','헤드라이너 카드 1장'],
 ['5번째 증강 칸은 특수 증강만 채움','혼돈 변환, 퀘스트·포토카드 보상, 앙코르로만 5칸째'],
@@ -454,13 +450,13 @@ const mkPc=np=>[0,1,2].map(()=>Array.from({length:np},(_,i)=>({i,pos:'h',via:nul
 const PHOTO=()=>({o5:[0,0,0],o10:[0,0,0],o15:[0,0,0],c:[0,0,0]});
 const fresh=(np=4)=>({round:1,head:null,sets:false,scr:{},hand:null,tab:0,msg:'',r1re:false,warn:false,np,pc:mkPc(np),g:freshG(),traps:[],photo:PHOTO(),teams:['빨강','파랑','초록'].map(n=>({n,aug:[],seen:[],moru:0,catch:0,rr:0,rank:0,how:'',cAt:{},used:{},rev:0,revc:0,snow:0,king:null,lastBy:null,kill:0,death:0,immN:0}))});
 let st;
-const start=d=>{st=d&&d.teams?d:null;if(!st){try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){st=null}}if(!st||!st.teams)st=fresh();if(!st.pc){st.np=st.np||3;st.pc=mkPc(st.np)}st.g=Object.assign(freshG(),st.g||{});if(!st.traps)st.traps=[];if(!st.photo)st.photo=PHOTO();st.photo=Object.fromEntries(Object.entries(PHOTO()).map(([k,d])=>{const v=st.photo[k];return[k,Array.isArray(v)?v:[0,1,2].map(j=>v===j?1:0)]}));if(st.head==='hacker')st.head=null;if(st.hand&&st.hand.cards.some(c=>!byId(c.id)))st.hand=null;st.teams.forEach(t=>{t.aug=t.aug.filter(id=>byId(id))});st.pc.forEach(t=>t.forEach(p=>{delete p.giant}));st.g.acts=(st.g.acts||[]).filter(x=>x.type==='photo'||byId(x.type));if(st.g.act&&!byId(st.g.act.type))st.g.act=null;st.pc.forEach(tm=>tm.forEach(p=>{delete p.fake}));st.teams.forEach(t=>{t.used=t.used||{};t.cAt=t.cAt||{};if(t.kill===undefined)t.kill=t.catch||0;if(t.death===undefined)t.death=0});st.pc.forEach(tm=>tm.forEach((p,i)=>{if(p.i===undefined)p.i=i}));render()};
+const start=d=>{st=d&&d.teams?d:null;if(!st){try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){st=null}}if(!st||!st.teams)st=fresh();if(!st.pc){st.np=st.np||3;st.pc=mkPc(st.np)}st.g=Object.assign(freshG(),st.g||{});if(!st.traps)st.traps=[];if(!st.photo)st.photo=PHOTO();st.photo=Object.fromEntries(Object.entries(PHOTO()).map(([k,d])=>{const v=st.photo[k];return[k,Array.isArray(v)?v:[0,1,2].map(j=>v===j?1:0)]}));if(st.head==='hacker'||st.head==='sticker'||st.head==='bees')st.head=null;if(st.hand&&st.hand.cards.some(c=>!byId(c.id)))st.hand=null;st.teams.forEach(t=>{t.aug=t.aug.filter(id=>byId(id))});st.pc.forEach(t=>t.forEach(p=>{delete p.giant}));st.g.acts=(st.g.acts||[]).filter(x=>x.type==='photo'||byId(x.type));if(st.g.act&&!byId(st.g.act.type))st.g.act=null;st.pc.forEach(tm=>tm.forEach(p=>{delete p.fake}));st.teams.forEach(t=>{t.used=t.used||{};t.cAt=t.cAt||{};if(t.kill===undefined)t.kill=t.catch||0;if(t.death===undefined)t.death=0});st.pc.forEach(tm=>tm.forEach((p,i)=>{if(p.i===undefined)p.i=i}));render()};
 
 const IC={guard:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',aveng:'M12 2v6M12 16v6M2 12h6M16 12h6M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8',chaos:'M12 2l1.8 5.5L19 5l-2.6 5 5.6 2-5.6 2 2.6 5-5.2-2.5L12 22l-1.8-5.5L5 19l2.6-5L2 12l5.6-2L5 5l5.2 2.5z',adv:'M6 12l6-6 6 6M6 19l6-6 6 6',rev:'M4 8h14l-3-3M20 16H6l3 3',flame:'M12 3c.5 3.5 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.6 1.6-4 2.4-6 .9 1 1.6 2.2 1.6 3.6 1.3-1.7 1.4-4.6 1-8.1z',flag:'M6 21V4M6 4h11l-2.5 4L17 12H6',anvil:'M3 7h14c0 3-2 4.5-5 4.5V15h3v3H7v-3h3v-3.5C6 11.5 3 10 3 7zM17 7h3',redo:'M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5',shield:'M12 3l8 3v6c0 4.8-3.4 7.8-8 9-4.6-1.2-8-4.2-8-9V6z',uturn:'M9 15L4 10l5-5M4 10h10a5.5 5.5 0 0 1 0 11h-3',eye:'M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z',chev:'M4 6l6 6-6 6M12 6l6 6-6 6',home:'M4 11l8-7 8 7v9H4zM9 20v-5h6v5',stack:'M5 8a7 3 0 1 0 14 0A7 3 0 1 0 5 8zM5 8v4c0 1.7 3.1 3 7 3s7-1.3 7-3V8M5 12v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4',swords:'M4 4l11 11M15 15l-2.5 2.5M15 15l2.5-2.5M20 4L9 15M9 15l2.5 2.5M9 15l-2.5-2.5M4 20l3-3M20 20l-3-3',diag:'M5 19L19 5M10 5h9v9',scis:'M9 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM8.2 7.8L20 18M8.2 16.2L20 6',counter:'M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4',target:'M12 2v5M12 17v5M2 12h5M17 12h5M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',cannon:'M3 15l11-6 3 5-11 5zM15 9l5-3M8 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',fork:'M12 21v-8M12 13L6 5M12 13l6-8M6 5v4M6 5h4M18 5v4M18 5h-4',trap:'M5 5l14 14M19 5L5 19',portal:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',prism:'M12 3l8 9-8 9-8-9zM4 12h16M12 3v18',coin:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 6.5v11M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5',blade:'M4 20L18 6l2-2-1 4-13 13zM7 14l3 3',trophy:'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8',heart:'M12 20s-8-4.7-8-10.5A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.5C20 15.3 12 20 12 20z',bolt:'M13 2L4 14h7l-1 8 9-12h-7z',box:'M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9',dice:'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8.5 8.5h.01M15.5 15.5h.01M15.5 8.5h.01M8.5 15.5h.01M12 12h.01',pm:'M12 3v8M8 7h8M8 18h8',giant:'M12 3l9 17H3zM12 10v4M12 17h.01',dagger:'M12 2l2 10h-4zM7 13h10M12 13v8',flask:'M9 3h6M10 3v6l-5 10.5c-.4.8.2 1.5 1 1.5h12c.8 0 1.4-.7 1-1.5L14 9V3M7 15h10',mask:'M4 6c3 1.2 13 1.2 16 0 0 8-3 13-8 13S4 14 4 6zM8 10.5h2.5M13.5 10.5H16M9 15c2 1.2 4 1.2 6 0',crown:'M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z',snow:'M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9 4l3 2 3-2M9 20l3-2 3 2',swap:'M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7',hexs:'M12 2l9 5v10l-9 5-9-5V7zM12 7.5l5 2.8v3.4l-5 2.8-5-2.8v-3.4z',cheer:'M3 10v4h4l7 5V5L7 10zM17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11',paw:'M8 17c0-2.5 2-4.5 4-4.5s4 2 4 4.5c0 1.7-1.6 2.5-4 2.5s-4-.8-4-2.5zM6.5 12a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2zM17.5 12a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2zM10 8a1.6 1.6 0 1 0 0-3.2A1.6 1.6 0 0 0 10 8zM14 8a1.6 1.6 0 1 0 0-3.2A1.6 1.6 0 0 0 14 8z'};
 const MK={s1:'flame',s2:'flag',s3:'anvil',s4:'redo',s5:'shield',s6:'uturn',s7:'paw',s8:'eye',s9:'cheer',s10:'chev',s11:'home',s12:'stack',g1:'swords',g2:'diag',g3:'scis',g4:'counter',g5:'cannon',g6:'fork',g7:'trap',g8:'portal',g9:'prism',g10:'coin',g11:'blade',g12:'trophy',g13:'heart',g14:'bolt',p1:'box',p2:'dice',p3:'pm',p4:'giant',p5:'dagger',p6:'flask',p7:'mask',p8:'crown',s13:'adv',g15:'adv',g16:'chaos',g17:'guard',p16:'aveng',p14:'adv',p15:'rev',p9:'target',p11:'snow',p12:'swap',p13:'hexs'};
 const gem=id=>`<span class="gem"><i><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="${IC[MK[id]]||IC.star}"/></svg></i></span>`;
 function augCard(id,o={}){const a=byId(id),btn=o.pick!==undefined;
- return`<${btn?'button':'div'} class="aug t${a.t}${o.fresh?' new':''}"${btn?` data-a="pick" data-v="${o.pick}"`:''}><span class="in">${gem(id)}<span class="tn">${tn[a.t]}${a.s&&st&&st.sets&&!o.cat?' · '+a.s:''}</span><span class="nm">${esc(a.n)}</span><span class="tx">${esc(a.x)}</span>${o.stk?'<span class="stk">스티커: 고르면 모루 2</span>':''}${o.cat?`<span class="note">${a.s?'세트 '+a.s:'세트 없음'}</span>`:''}</span></${btn?'button':'div'}>`}
+ return`<${btn?'button':'div'} class="aug t${a.t}${o.fresh?' new':''}"${btn?` data-a="pick" data-v="${o.pick}"`:''}><span class="in">${gem(id)}<span class="tn">${tn[a.t]}${a.s&&st&&st.sets&&!o.cat?' · '+a.s:''}</span><span class="nm">${esc(a.n)}</span><span class="tx">${esc(a.x)}</span>${o.cat?`<span class="note">${a.s?'세트 '+a.s:'세트 없음'}</span>`:''}</span></${btn?'button':'div'}>`}
 
 /* 윷판 엔진: 칸 이름 o0(참먹이)~o19 바깥, a1·a2·c·a3·a4 = 모→방→찌모, b1·b2·c·b3·b4 = 뒷모→방→참먹이. 증강·헤드라이너·세트 효과는 여기서 자동 처리 */
 const NODE={};
@@ -559,7 +555,7 @@ function shielded(j,k,ga){
  return false;
 }
 function whyBlocked(ti,k,ms){const G=st.g,ga=ms.some(p=>p.giant)||ms.length>=3;for(const j of [0,1,2]){if(j===ti||!live(j))continue;const ps=st.pc[j].filter(p=>p.pos===k);if(!noShare(ti,k,ms,j))continue;if(ps.some(p=>p.giant))return'거인';return'거인은 못 잡는 말과 못 겹침'}return'업기 불가'}
-const nullify=(j,k)=>{const tj=st.teams[j],U=tj.used,ps=st.pc[j].filter(p=>p.pos===k);if(!ps.length||k==='c'&&tj.king&&ps.some(p=>p.i===tj.king.i))return false;return!!(has(j,'s5')&&!U.s5||setc(j,'철벽')>=2&&!U.set2||st.head==='revive'&&tj.rev>0||imm(j))};
+const nullify=(j,k)=>{const tj=st.teams[j],U=tj.used,ps=st.pc[j].filter(p=>p.pos===k);if(!ps.length)return false;if(k==='c'&&tj.king&&ps.some(p=>p.i===tj.king.i))return!!(tj.king.sh&&has(j,'p8'));return!!(has(j,'s5')&&!U.s5||setc(j,'철벽')>=2&&!U.set2||st.head==='revive'&&tj.rev>0||imm(j))};
 const noShare=(ti,k,ms,j)=>{const ga=ms.some(p=>p.giant)||ms.length>=3,ps=st.pc[j].filter(p=>p.pos===k);return ps.length&&(ms.some(p=>p.giant)||ps.some(p=>p.giant))&&(shielded(j,k,ga)||nullify(j,k))};
 function blockedFor(ti,k,ms){
  if([0,1,2].some(j=>j!==ti&&live(j)&&noShare(ti,k,ms,j)))return true;
@@ -571,12 +567,13 @@ function screenPending(){const r=screens();if(!r.includes(st.round))return false
 function gate(){const G=st.g;if(G.intr)return null;if(screenPending())return'screen';if(G.acts.length)return'acts';if(st.head==='bees'&&G.beeR!==st.round)return'bees';if(has(G.turn,'p6')&&G.mad===null)return'mad';return null}
 function syncFlags(ti){const t=st.teams[ti];st.pc[ti].forEach(p=>{if(!own(ti,'p4'))delete p.giant;if(!own(ti,'p5'))delete p.kid;if(!own(ti,'p7'))delete p.fake});if(!own(ti,'p8'))t.king=null;if(!own(ti,'g7'))st.traps=st.traps.filter(x=>x.ti!==ti);st.g.acts=st.g.acts.filter(a=>own(a.ti,a.type)||a.type==='photo')}
 function questWin(ti,nm){if(st.teams[ti].rank)return;finish(ti,`퀘스트 승리(${nm})`,1);glog(`${tname(ti)}: ${nm} 달성! ${st.teams[ti].rank}위`)}
-function heartCheck(){[0,1,2].forEach(j=>{const t=st.teams[j];if(live(j)&&own(j,'g13')&&(t.h13||0)>=5){const before=t.aug.slice();t.aug=t.aug.filter(x=>x!=='g13');t.h13=0;const a=randP(t,['g13']);if(a){t.aug.push(a.id);t.seen.push(a.id)}gain(t,before.filter(x=>x!=='g13'));glog(`${t.n}: 두 번째 심장 완성, 모루 5개를 써서 ${a?a.n:'프리즘'}(으)로 바뀜`);AF(j,'g13',null,`퀘스트 완료 → ${a?a.n:'프리즘'}`)}})}
+function heartCheck(){[0,1,2].forEach(j=>{const t=st.teams[j];if(live(j)&&own(j,'g13')&&(t.h13||0)>=5){const before=t.aug.slice();t.aug=t.aug.filter(x=>x!=='g13');t.h13=0;const a=randP(t,['g13']);if(a){t.aug.push(a.id);t.seen.push(a.id)}gain(t,before.filter(x=>x!=='g13'));glog(`${t.n}: 두 번째 심장 완성, 5번 잡히고 ${a?a.n:'프리즘'}(으)로 바뀜`);AF(j,'g13',null,`퀘스트 완료 → ${a?a.n:'프리즘'}`)}})}
 function completeCheck(ti){if(live(ti)&&st.pc[ti].every(p=>p.pos==='d')){finish(ti,'완주 승리',1);glog(`${tname(ti)}: 말을 모두 들여보냄, ${st.teams[ti].rank}위`)}}
 function resolveHit(ti,j,vs,ms,node,lbl,blk){
  const tj=st.teams[j],U=tj.used;
  const king=node==='c'&&tj.king&&vs.some(p=>p.i===tj.king.i);
  if(vs.some(p=>p.fake)&&!U.p7&&!ms.some(p=>p.giant)&&!(ms.length&&imm(ti)&&(useImm(ti,'가짜 말 반격'),1))){U.p7=1;if(!ms.length){glog(`${tname(j)} 광대의 속임수! 가짜 말이라 ${tname(ti)} 공격이 빗나갔습니다`);return'miss'}ms.forEach(p=>{p.pos='h';p.via=null;p.ret=false});glog(`${tname(j)} 광대의 속임수! 가짜 말이었습니다. ${tname(ti)} 말 ${ms.length}개가 대기석으로`);catchEvent(j,[{j:ti,n:ms.length}],false);return'rev'}
+ if(king&&tj.king.sh&&has(j,'p8')){tj.king.sh=0;glog(`${tname(j)}: 방의 왕이 한 번 버팀`);fxAdd(j,[{t:'방어',s:`${tname(j)} · 왕의 버팀`,k:node,sh:'#facc15'}]);return 0}
  if(king&&imm(j))glog(`${tname(j)}: 방의 왕이라 무적 결계가 막지 못함`);
  if(!king){
   if(has(j,'s5')&&!U.s5){U.s5=1;glog(`${tname(j)}: 두꺼운 등껍질로 잡기 무효`);fxAdd(j,[{t:'방어',s:`${tname(j)} · 두꺼운 등껍질`,k:node,sh:'#4ade80'}]);return 0}
@@ -595,17 +592,16 @@ function resolveHit(ti,j,vs,ms,node,lbl,blk){
 function catchEvent(ci,victims,own,ms){
  const G=st.g,t=st.teams[ci];t.catch++;
  let bonus=has(ci,'g1')?2:1;if(has(ci,'g1')&&own&&ci===G.turn)AF(ci,'g1',fxK,'2번 더 던짐');if(setc(ci,'사냥')>=3)bonus++;
- let mo=0;if(has(ci,'s7'))mo++;if(setc(ci,'사냥')>=2)mo++;if(st.head==='bounty')mo++;
+ if(st.head==='bounty'&&own&&ci===G.turn){const ld=leaders();if(victims.some(v=>ld.includes(v.j))){bonus++;glog(`${t.n}: 현상금! 1등 팀 말을 잡아 한 번 더`);fxAdd(ci,[{t:'현상금',s:`${t.n} · 1등 말 잡음, 한 번 더`,k:fxK,col:'#e5383b'}])}}
  victims.forEach(v=>{
-  const tj=st.teams[v.j];tj.moru++;tj.death=(tj.death||0)+v.n;t.kill=(t.kill||0)+v.n;tj.stk=0;if(ms&&has(v.j,'p16'))ms.filter(p=>p.pos!=='h'&&p.pos!=='d').slice(0,1).forEach(p=>{p.tg=p.tg||{};p.tg[v.j]=(p.tg[v.j]||0)+v.n;AF(v.j,'p16',p.pos,'표적 표시')});
-  if(has(ci,'g11')&&t.lastBy===v.j){mo+=2;glog(`${t.n}: 복수의 칼날 모루 +2`)}
+  const tj=st.teams[v.j];tj.death=(tj.death||0)+v.n;t.kill=(t.kill||0)+v.n;tj.stk=0;if(ms&&has(v.j,'p16'))ms.filter(p=>p.pos!=='h'&&p.pos!=='d').slice(0,1).forEach(p=>{p.tg=p.tg||{};p.tg[v.j]=(p.tg[v.j]||0)+v.n;AF(v.j,'p16',p.pos,'표적 표시')});
+  if(has(v.j,'g13')){tj.h13=(tj.h13||0)+1;glog(`${tj.n}: 두 번째 심장 ${tj.h13}/5`);if(tj.h13<5)AF(v.j,'g13',fxK,`잡힘 ${tj.h13}/5`)}
   tj.lastBy=ci;
   const cr=G.cr[v.j];if(cr.r!==st.round){cr.r=st.round;cr.n=0}cr.n++;
   if(cr.n>=2&&!G.prot[v.j]){G.prot[v.j]=true;glog(`${tj.n}: 연속 잡힘 보호, 자기 다음 턴 끝까지 잡히지 않음`)}
   if(has(v.j,'g4')&&!G.intr&&live(v.j)&&v.j!==G.turn){G.pend.push(v.j);AF(v.j,'g4',fxK,'잡힌 뒤 1번 던짐')}
-  glog(`${t.n}: ${tj.n} 말 ${v.n}개 잡음 (${tj.n} 모루 +1)`);
+  glog(`${t.n}: ${tj.n} 말 ${v.n}개 잡음`);
  });
- t.moru+=mo;if(mo)glog(`${t.n}: 잡기 보상 모루 +${mo}`);
  if(st.head==='revive'){t.revc=(t.revc||0)+1;if(t.revc%4===0){t.rev=(t.rev||0)+1;glog(`${t.n}: 부활 토큰 +1`)}}
  if(own&&ci===G.turn){G.left+=bonus;glog(`${t.n}: 한 번 더 던지기 +${bonus}`)}
  if(has(ci,'g12')&&t.catch-(t.cAt.g12||0)===3){glog(`${t.n}: 금 뒤집개 완성, 매 턴 첫 던지기 +1칸`);AF(ci,'g12',fxK,'퀘스트 완료')}
@@ -616,7 +612,14 @@ function catchEvent(ci,victims,own,ms){
  if(m.n>1||FL.length>1)glog(`${t.n}: ${FL.map(x=>x.t).join(' · ')}`);
  fxAdd(ci,FL);
  if(has(ci,'p9')&&(t.kill||0)-(t.cAt.p9||0)>=10)questWin(ci,'사냥꾼');
+ return ms&&setc(ci,'사냥')>=2?1:0;
 }
+const leaders=()=>{const g=j=>st.pc[j].filter(p=>p.pos==='d').length,L=[0,1,2].filter(live),m=Math.max(0,...L.map(g));return m>0?L.filter(j=>g(j)===m):[]};
+function hop(ti,ms,n,lbl,own2){const t=st.teams[ti],k=ms[0]&&ms[0].pos;if(!k||k==='h'||k==='d'||!ms.every(p=>p.pos===k)||!live(ti))return;if(t.king&&k==='c'&&ms.some(p=>p.i===t.king.i)){glog(`${t.n}: 방의 왕 말이라 ${lbl} 이동은 하지 않음`);return}
+ const rv=own(ti,'p15'),r=routes(k,ms[0].via,n,ms.some(p=>p.giant),false,rv)[0];if(!r)return;if(r.pos!=='goal'&&blockedFor(ti,r.pos,ms)){glog(`${t.n}: ${lbl} 이동 칸이 막혀 그대로`);return}
+ photoPass(ti,(r.path||[]).concat([r.pos]));glog(`${t.n}: ${lbl}, 말 ${ms.length}개 ${n}칸 더`);fxAdd(ti,[{t:lbl,s:`${t.n} · ${n}칸 더`,k:r.pos==='goal'?k:r.pos,a:1}]);
+ if(r.pos==='goal'){if(kidPath(ti,ms,r.path,own2)!=='rev'){ms.forEach(p=>{p.pos='d';p.via=null;p.ret=false;delete p.sv;delete p.tg});fxAdd(ti,[{t:'골인',s:`${t.n} · 말 ${ms.length}개`,k:'goal'}])}}
+ else{const ret=!rv&&r.pos==='o0';ms.forEach(p=>{p.pos=r.pos;p.via=r.via;p.ret=ret});st.pc[ti].filter(p=>p.pos===r.pos).forEach(p=>{p.via=r.via;p.ret=ret});arrive(ti,r.pos,ms,r.path,own2)}}
 function photoPass(ti,cells){
  if(st.head!=='photo')return;const got=[...new Set(cells)].filter(x=>x in st.photo&&!st.photo[x][ti]);if(!got.length)return;
  got.forEach(x=>{st.photo[x][ti]=1});const n=Object.values(st.photo).filter(a=>a[ti]).length;glog(`${tname(ti)}: 포토카드 ${got.length}장 획득 (${n}/4)`);if(n===4)st.g.acts.push({type:'photo',ti});
@@ -634,16 +637,15 @@ function arrive(ti,k,ms,path,own){
  let nodes=[k],hN=[];if(ms.some(p=>p.kid))nodes=nodes.concat(path);if(has(ti,'p9'))nodes=nodes.concat(hN=(t.aug.includes('p15')?ropts:opts)(k,ms[0].via,true,ms.some(p=>p.giant),false).map(x=>x[0]).filter(x=>x!=='goal'&&x!=='h'));if(ms.some(p=>p.giant))nodes=nodes.concat(ADJ(k));nodes=[...new Set(nodes)];
  const vic=[],blk=new Set(),ga=ms.some(p=>p.giant)||ms.length>=3,ufx=new Set();
  for(const nd of nodes){for(let j=0;j<3;j++){if(j===ti||!live(j))continue;const vs=st.pc[j].filter(p=>p.pos===nd);if(nd===k&&vs.length&&(shielded(j,k,ga)||advOn(j))){glog(`${t.n} 말이 ${tname(j)} 말과 같은 칸에 멈춤 (무적이라 못 잡음)`);fxAdd(j,[{t:'방어',s:`${tname(j)} · ${vs.some(p=>svOn(j,p))?'초보운전':G.prot[j]?'연속 잡힘 보호':advOn(j)?'전진 무적':'방석'}`}]);continue}if(!vs.length||(nd!==k&&shielded(j,nd))||advOn(j))continue;const r=resolveHit(ti,j,vs,ms,nd,undefined,blk);if(r==='rev'){if(vic.length)catchEvent(ti,vic,false);return}if(r>0){const e=vic.find(x=>x.j===j);e?e.n+=r:vic.push({j,n:r});if(nd!==k&&!ufx.has(nd)){ufx.add(nd);AF(ti,hN.includes(nd)?'p9':'p5',nd,hN.includes(nd)?'앞 칸 잡기':'지나가며 잡기')}}}}
- if(vic.length)catchEvent(ti,vic,own,ms);
- if(['o5','o10','o15'].includes(k)&&has(ti,'g10')){t.moru++;glog(`${t.n}: 모서리 수금 모루 +1`)}
- if(st.head==='disco'&&['c','o0','o5','o10','o15'].includes(k)){G.disco=(G.disco||0)+1;glog(`디스코 볼 ${G.disco}/5`);if(G.disco>=5){G.disco=0;t.moru+=2;glog(`디스코 볼이 터졌습니다! ${t.n} 모루 +2`);fxAdd(ti,[{t:'디스코 볼 폭발',s:`${t.n} 모루 +2`,k,col:'#9dff3c'}])}else fxAdd(ti,[{t:'디스코 볼',s:`${G.disco}/5`,k,a:1,col:'#9dff3c'}])}
+ let extra=0,xl='';if(vic.length&&catchEvent(ti,vic,own,ms)){extra++;xl='사냥 세트'}
+ if(st.head==='disco'&&['c','o0','o5','o10','o15'].includes(k)){G.disco=(G.disco||0)+1;glog(`크리스마스 트리 장식 ${G.disco}/5`);if(G.disco>=5){G.disco=0;extra+=2;xl=xl?xl+'·크리스마스 선물':'크리스마스 선물';glog(`크리스마스 파티! 5번째 장식을 단 ${t.n} 말이 선물로 2칸 더`);fxAdd(ti,[{t:'크리스마스 파티',s:`${t.n} · 선물! 2칸 더`,k,col:'#ff4757'}])}else fxAdd(ti,[{t:'트리 장식',s:`${G.disco}/5`,k,a:1,col:'#ffd166'}])}
  if(k==='c'){
-  if(has(ti,'p8')&&!(t.king&&st.pc[ti].some(p=>p.i===t.king.i&&p.pos==='c'))){t.king={i:ms[0].i,cnt:0,fresh:1};AF(ti,'p8','c','도전 시작');glog(`${t.n}: 방의 왕 도전 시작 (다음 내 턴 5번)`)}
+  if(has(ti,'p8')&&!(t.king&&st.pc[ti].some(p=>p.i===t.king.i&&p.pos==='c'))){t.king={i:ms[0].i,cnt:0,fresh:1,sh:1};AF(ti,'p8','c','도전 시작');glog(`${t.n}: 방의 왕 도전 시작 (다음 내 턴 5번)`)}
  }
+ if(extra>0)hop(ti,ms,extra,xl,own);
 }
 function nextTurn(){
  const G=st.g,ti=G.turn,t=st.teams[ti];G.tn=(G.tn||0)+1;
- if(live(ti)&&has(ti,'p8')&&st.pc[ti].some(p=>p.pos==='c')){t.moru++;glog(`${t.n}: 방을 지켜 모루 +1`)}
  if(G.emp&&G.emp[ti]){G.emp[ti]=0;glog(`${t.n}: EMP 효과 끝`)}
  if(live(ti)&&t.king){const kp=st.pc[ti].find(p=>p.i===t.king.i);if(kp&&kp.pos==='c'){if(t.king.fresh)t.king.fresh=0;else{t.king.cnt++;glog(`${t.n}: 방의 왕 ${t.king.cnt}/5`);AF(ti,'p8','c',`${t.king.cnt}/5`);if(t.king.cnt>=5)questWin(ti,'방의 왕')}}else t.king=null}
  if(G.prot[ti]){G.prot[ti]=false;glog(`${t.n}: 연속 잡힘 보호 끝`)}
@@ -767,10 +769,9 @@ function boardClick(a,v,b){
  if(a==='th')throwIn(v);
  else if(a==='thr')throwIn(throwSticks(),1);
  else if(a==='p3b'){if(c&&has(ti,'p3')&&!c.fix&&c.v!=='빽도')c.b=j}
- else if(a==='emp'){if(has(ti,'g14')&&!T.used.g14&&!G.intr){save();T.used.g14=1;const hit=[0,1,2].filter(x=>x!==ti&&live(x)&&!(imm(x)&&(useImm(x,'EMP'),1)));hit.forEach(x=>{st.teams[x].moru=0;G.emp[x]=1});AF(ti,'g14',null,hit.length?hit.map(tname).join('·')+' 증강 꺼짐':'통하는 팀 없음');glog(`${T.n}: EMP 발동! ${hit.length?hit.map(tname).join('·')+' 모루 0, 증강 꺼짐(다음 턴 끝까지)':'통하는 팀 없음'}`)}}
+ else if(a==='emp'){if(has(ti,'g14')&&!T.used.g14&&!G.intr){save();T.used.g14=1;const hit=[0,1,2].filter(x=>x!==ti&&live(x));hit.forEach(x=>{G.emp[x]=1;const tx=st.teams[x],U=tx.used=tx.used||{},br=[];if(own(x,'p13')&&(tx.immN||0)<3){tx.immN=(tx.immN||0)+1;br.push(['무적 결계','#c084fc'])}if(own(x,'s5')&&!U.s5){U.s5=1;br.push(['두꺼운 등껍질','#4ade80'])}if(st.sets&&setCount(tx,'철벽')>=2&&!U.set2){U.set2=1;br.push(['철벽 세트','#c8aa6e'])}if(tx.king&&tx.king.sh){tx.king.sh=0;br.push(['왕의 버팀','#facc15'])}br.forEach(([nm,c])=>fxAdd(x,[{t:'방패 깨짐',s:`${tx.n} · ${nm} 1회 사라짐`,sh:c}]));if(br.length)glog(`${tx.n}: EMP로 ${br.map(b=>b[0]).join('·')} 1회씩 영구히 사라짐`)});AF(ti,'g14',null,hit.length?hit.map(tname).join('·')+' 증강 꺼짐':'통하는 팀 없음');glog(`${T.n}: EMP 발동! ${hit.length?hit.map(tname).join('·')+' 증강 꺼짐(다음 턴 끝까지)':'통하는 팀 없음'}`)}}
  else if(a==='qs'){G.ci=j;G.act=null}
  else if(a==='qx'){save();G.q.splice(G.ci,1);G.ci=0;G.sel=null;G.act=null;checkEnd()}
- else if(a==='mo'){const hh=has(ti,'g13');if(c&&c.n>0&&!c.fix&&(hh||!G.mu)&&T.moru>0){save();c.m=(c.m||0)+1;T.moru--;G.mu=true;if(hh){T.h13=(T.h13||0)+1;glog(`${T.n}: 모루 사용 (두 번째 심장 ${T.h13}/5)`);if(T.h13<5)AF(ti,'g13',null,`모루 ${T.h13}/5`)}}}
  else if(a==='hp'){G.sel=G.sel===v?null:v;G.act=null}
  else if(a==='nd')nodeTap(v);
  else if(a==='rethrow'){const lc=G.q[G.last];if(lc&&has(ti,'s4')&&!T.used.s4){save();G.q.splice(G.last,1);if((lc.v==='윷'||lc.v==='모')&&!has(ti,'p3'))G.left--;G.left++;T.used.s4=1;G.last=-1;G.ci=0;glog(`${T.n}: 다시 던지기 (${lc.v} 버림)`);AF(ti,'s4',null,`${lc.v} 버림`)}}
@@ -800,7 +801,7 @@ function boardClick(a,v,b){
 function killRange(){const G=st.g,ti=G.turn,ms=movers(ti,G.sel);if(!ms.length)return'';const gi=ms.some(p=>p.giant),ki=ms.some(p=>p.kid),hu=has(ti,'p9');if(!gi&&!ki&&!hu)return'';
  const cells=new Set(),sv=ms.some(p=>svOn(ti,p))||advOn(ti);moveOpts().filter(r=>!r.bl).forEach(r=>{const tr=st.traps.find(x=>x.k===r.pos&&x.ti!==ti);if(tr&&!gi&&!sv&&!imm(ti)&&!(G.emp&&G.emp[tr.ti]))return;if(ki)(r.path||[]).forEach(x=>cells.add(x));if(r.pos==='goal'||r.pos==='h')return;if(gi)ADJ(r.pos).forEach(x=>cells.add(x));if(hu)(own(ti,'p15')?ropts:opts)(r.pos,r.via,true,gi,false).forEach(x=>cells.add(x[0]))});
  let o='';cells.forEach(k=>{if(!NODE[k])return;const[x,y]=NODE[k],foe=[0,1,2].some(j=>j!==ti&&live(j)&&st.pc[j].some(p=>p.pos===k)&&!shielded(j,k));o+=`<g pointer-events="none"><circle cx="${x}" cy="${y}" r="${foe?21:15}" fill="#ff4655" fill-opacity="${foe?.28:.14}" stroke="#ff4655" stroke-width="${foe?2.5:1.5}"/>${foe?`<path d="M${x-7} ${y-7}l14 14m0-14l-14 14" stroke="#fff" stroke-width="2.5"/>`:''}</g>`});return o}
-function guards(j,k,ps){const t=st.teams[j],G=st.g;if(k==='c'&&own(j,'p8')&&t.king&&ps.some(p=>p.i===t.king.i))return[];const g=[];
+function guards(j,k,ps){const t=st.teams[j],G=st.g;if(k==='c'&&own(j,'p8')&&t.king&&ps.some(p=>p.i===t.king.i))return t.king.sh&&has(j,'p8')?[['#facc15',1,'왕의 버팀']]:[];const g=[];
  if(G.prot[j])g.push(['#ffffff',0,'연속 잡힘 보호']);if(advOn(j))g.push(['#60a5fa',0,'전진 무적']);if(k==='c'&&has(j,'s11'))g.push(['#f59e0b',0,'방석']);
  shields(j).forEach(([id,nm,c,n])=>{if(n>0)g.push([c,n,nm])});return g}
 function guardSvg(cx,cy,g){if(!g.length)return'';const w=13,x0=cx-(g.length*w)/2;return`<g pointer-events="none">${g.map(([c,n,nm],i)=>{const x=x0+i*w,y=cy;return`<g transform="translate(${x} ${y}) scale(.52)"><title>${nm}${n?` ${n}번`:''}</title><path d="M12 2.5l8 3v6.2c0 5-3.6 8.3-8 9.8-4.4-1.5-8-4.8-8-9.8V5.5z" fill="${c}" stroke="#0a1428" stroke-width="2"/>${n>1?`<text x="12" y="17" text-anchor="middle" font-size="13" font-weight="700" fill="#0a1428" style="stroke:none">${n}</text>`:''}</g>`}).join('')}</g>`}
@@ -820,7 +821,7 @@ function renderBoard(){
  const ring=(k,col,lab)=>{const[x,y]=k==='goal'?[328,328]:NODE[k];return`<g data-a="nd" data-v="${k}"><circle cx="${x}" cy="${y}" r="24" fill="color-mix(in srgb,${col} 20%,transparent)" stroke="${col}" stroke-width="3" stroke-dasharray="6 5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" fill="${col}">${lab}</text></g>`};
  if(!G.man){if(G.act)cands().forEach(k=>s+=ring(k,'#0ac8b9','선택'));else moveOpts().forEach(r=>s+=ring(r.pos,r.bl?'#8e98a3':TC[G.turn],r.pos==='goal'?'골인':r.bl?'못 멈춤'+(r.why?'·'+r.why:''):'여기'))}
  if(!G.man&&!G.act&&G.sel!==null)s+=killRange();
- if(st.head==='disco'){const d=G.disco||0;s+=`<g pointer-events="none"><circle cx="75" cy="128" r="15" fill="#0a1428" stroke="#9dff3c" stroke-width="2"/><path d="M60 128h30M75 113v30M64 118q11 10 22 0M64 138q11-10 22 0" stroke="#9dff3c" stroke-width="1.2" fill="none" opacity=".7"/>${[0,1,2,3,4].map(i=>`<rect x="${53+i*9}" y="149" width="7" height="9" rx="1.5" fill="${i<d?'#9dff3c':'transparent'}" stroke="#9dff3c" stroke-width="1.2"/>`).join('')}<text x="75" y="172" text-anchor="middle" font-size="11" fill="#9dff3c" style="stroke:none">디스코 ${d}/5</text></g>`}
+ if(st.head==='disco'){const d=G.disco||0,OR=[[75,127],[69,137],[81,137],[63,148],[87,148]];s+=`<g pointer-events="none"><path d="M75 114l-11 15h5l-9 11h5l-10 12h40l-10-12h5l-9-11h5z" fill="#14713d" stroke="#2fd27a" stroke-width="1.4" stroke-linejoin="round"/><rect x="72" y="152" width="6" height="6" fill="#7a4a24"/><path d="M75 106l1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="${d>=4?'#ffd166':'#5c4a1e'}"/>${OR.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3.2" fill="${i<d?(i%2?'#ffd166':'#ff4757'):'#0a1428'}" stroke="${i<d?'#fff':'#2fd27a'}" stroke-width="1"/>`).join('')}<text x="75" y="172" text-anchor="middle" font-size="11" fill="#ffd166" style="stroke:none">크리스마스 ${d}/5</text></g>`}
  sv.innerHTML=s;
 }
 const ACTN={g5:'원거리 포격',g8:'순간이동',s12:'몰래 업기',p12:'자리 바꾸기',p11:'거대한 눈덩이'};
@@ -830,7 +831,7 @@ function statusOf(j){const t=st.teams[j],G=st.g,U=t.used,b=[],o=id=>own(j,id);
  if(G.emp&&G.emp[j])b.push('EMP: 증강 꺼짐(다음 턴 끝까지)');if(o('p15'))b.push('역발상');
  if(G.prot[j])b.push('보호 중');if(advOn(j))b.push('전진 무적');if(st.pc[j].some(p=>svOn(j,p)&&p.pos!=='h'&&p.pos!=='d'))b.push('초보운전 무적');
  if(o('p8')&&t.king)b.push(`방의 왕 ${t.king.cnt}/5`);if(o('p9'))b.push(`사냥꾼 킬 ${(t.kill||0)-(t.cAt.p9||0)}/10`);if(o('g12'))b.push(t.catch-(t.cAt.g12||0)>=3?'금 뒤집개 완성':`금 뒤집개 ${t.catch-(t.cAt.g12||0)}/3`);
- if(o('g13'))b.push(`두 번째 심장 ${t.h13||0}/5`);if(o('g14')&&!U.g14)b.push('EMP 대기');if(st.head==='photo')b.push(`포토 ${Object.values(st.photo).filter(a=>a[j]).length}/4`);
+ if(o('g13'))b.push(`두 번째 심장 ${t.h13||0}/5`);if(o('g14')&&!U.g14)b.push('EMP 대기');if(st.head==='bounty'&&leaders().includes(j))b.push('현상금 대상');if(st.head==='photo')b.push(`포토 ${Object.values(st.photo).filter(a=>a[j]).length}/4`);
  const tr=st.traps.filter(x=>x.ti===j).length;if(tr)b.push(`함정 ${tr}`);if(o('s9')&&isLast(j))b.push('응원 중');return b}
 function renderSide(){
  const G=st.g,ti=G.turn,t=st.teams[ti],el=$('side'),U=t.used;
@@ -851,7 +852,6 @@ function renderSide(){
   if(G.q.length)s+=`<div class="qrow"><span class="lab">움직일 결과</span>${G.q.map((q,i)=>`<button data-a="qs" data-v="${i}" class="${i===G.ci?'on':''}">${esc(clab(q,ti))}</button>`).join('')}</div>`;
   if(c&&has(ti,'p3')&&!c.fix&&c.v!=='빽도')s+=`<div class="qrow"><span class="lab">정교한 슛: 이번 이동</span>${[-1,0,1].map(x=>`<button data-a="p3b" data-v="${x}" class="${(c.b||0)===x?'on':''}">${x>0?'+1칸':x<0?'−1칸':'그대로'}</button>`).join('')}</div>`;
   const cb=[];
-  if(c&&c.n>0&&!c.fix&&(!G.mu||has(ti,'g13'))&&t.moru>0)cb.push(`<button data-a="mo">모루 +1칸 (${t.moru}개${c.m?`, 이번 ${c.m}개 씀`:''})</button>`);
   if(has(ti,'s4')&&!U.s4&&G.last>=0&&G.q[G.last])cb.push(`<button data-a="rethrow">다시 던지기 (${G.q[G.last].v} 버림)</button>`);
   if(c&&c.v==='빽도'&&has(ti,'s6'))cb.push(`<button data-a="flip" class="${c.f?'on':''}">빽도 장인: 앞으로 1칸</button>`);
   if(c&&has(ti,'g6')&&!c.fix&&(c.v==='윷'||c.v==='모')){const e=eff(c,ti,false);for(let x=1;x<=Math.floor(e/2);x++)cb.push(`<button data-a="split" data-v="${x}">나눠 걷기 ${x}+${e-x}</button>`)}
@@ -869,7 +869,7 @@ function renderSide(){
   else if(c&&!gt)s+=`<p class="note">${G.sel===null?'움직일 말을 판에서 누르거나 새 말을 올리세요. 점선 칸을 누르면 이동합니다.':'점선 칸을 누르면 이동합니다. 다른 말을 누르면 바꿉니다.'}${c.v==='집념'?' 집념: 내 말 하나를 1칸 움직입니다(방금 움직인 말도 됩니다).':''}</p>`;
   else if(!gt&&G.left>0)s+=`<p class="note">윷을 던져 나온 결과를 누르거나, 랜덤 던지기를 누르세요.</p>`;
  }
- s+=`<details class="fix" ${G.fixOpen?'open':''}><summary data-a="fixo">진행자 보정(예외 상황용)</summary><div class="qrow"><button data-a="man" class="${G.man?'man':''}">${G.man?'직접 옮기기 끄기':'직접 옮기기'}</button>${G.man&&G.mp?`<button data-a="mh">대기석으로</button><button data-a="mg">골인으로</button>`:''}${G.man?st.teams.map((x,j)=>live(j)&&st.pc[j].some(p=>p.pos==='h')?`<button data-a="mpk" data-v="${j}">${esc(x.n)} 대기 말 집기</button>`:'').join(''):''}${c?`<button data-a="adj" data-v="-1">결과 −1칸</button><button data-a="adj" data-v="1">결과 +1칸</button>`:''}<button data-a="nos" class="${G.nos?'on':''}">이번 이동 지름길 안 탐</button><button data-a="plus">던지기 +1</button>${!over?'<button data-a="skip">턴 넘기기</button>':''}</div><p class="note">${G.man?(G.mp?`${esc(tname(G.mp.ti))} 말을 집었습니다. 놓을 칸을 누르세요.`:'말을 누르고 놓을 칸을 누릅니다. 이 모드에서는 자동 잡기가 없습니다.'):'카드 효과는 자동으로 처리됩니다. 규칙 해석이 갈릴 때만 씁니다.'}</p>${st.teams.map((x,j)=>`<div class="fr" style="--tc:${TC[j]}"><b>${esc(x.n)}</b><span>모루 <button data-a="m-" data-v="${j}" aria-label="모루 빼기">−</button> <button data-a="m+" data-v="${j}" aria-label="모루 더하기">+</button></span><span>잡기(퀘스트) <button data-a="c-" data-v="${j}" aria-label="잡기 빼기">−</button> <button data-a="c+" data-v="${j}" aria-label="잡기 더하기">+</button></span><span>킬 <button data-a="k-" data-v="${j}" aria-label="킬 빼기">−</button> <button data-a="k+" data-v="${j}" aria-label="킬 더하기">+</button></span><span>데스 <button data-a="d-" data-v="${j}" aria-label="데스 빼기">−</button> <button data-a="d+" data-v="${j}" aria-label="데스 더하기">+</button></span><span>증강 ${['S','G','P'].map(T=>`<button data-a="add" data-v="${j}" data-h="${T}">${tn[T]}</button>`).join(' ')}</span>${x.rank?'':`<button data-a="win" data-v="${j}" data-h="완주">완주 승리</button><button data-a="win" data-v="${j}" data-h="퀘스트">퀘스트 승리</button>`}</div>`).join('')}</details>`;
+ s+=`<details class="fix" ${G.fixOpen?'open':''}><summary data-a="fixo">진행자 보정(예외 상황용)</summary><div class="qrow"><button data-a="man" class="${G.man?'man':''}">${G.man?'직접 옮기기 끄기':'직접 옮기기'}</button>${G.man&&G.mp?`<button data-a="mh">대기석으로</button><button data-a="mg">골인으로</button>`:''}${G.man?st.teams.map((x,j)=>live(j)&&st.pc[j].some(p=>p.pos==='h')?`<button data-a="mpk" data-v="${j}">${esc(x.n)} 대기 말 집기</button>`:'').join(''):''}${c?`<button data-a="adj" data-v="-1">결과 −1칸</button><button data-a="adj" data-v="1">결과 +1칸</button>`:''}<button data-a="nos" class="${G.nos?'on':''}">이번 이동 지름길 안 탐</button><button data-a="plus">던지기 +1</button>${!over?'<button data-a="skip">턴 넘기기</button>':''}</div><p class="note">${G.man?(G.mp?`${esc(tname(G.mp.ti))} 말을 집었습니다. 놓을 칸을 누르세요.`:'말을 누르고 놓을 칸을 누릅니다. 이 모드에서는 자동 잡기가 없습니다.'):'카드 효과는 자동으로 처리됩니다. 규칙 해석이 갈릴 때만 씁니다.'}</p>${st.teams.map((x,j)=>`<div class="fr" style="--tc:${TC[j]}"><b>${esc(x.n)}</b><span>잡기(퀘스트) <button data-a="c-" data-v="${j}" aria-label="잡기 빼기">−</button> <button data-a="c+" data-v="${j}" aria-label="잡기 더하기">+</button></span><span>킬 <button data-a="k-" data-v="${j}" aria-label="킬 빼기">−</button> <button data-a="k+" data-v="${j}" aria-label="킬 더하기">+</button></span><span>데스 <button data-a="d-" data-v="${j}" aria-label="데스 빼기">−</button> <button data-a="d+" data-v="${j}" aria-label="데스 더하기">+</button></span><span>증강 ${['S','G','P'].map(T=>`<button data-a="add" data-v="${j}" data-h="${T}">${tn[T]}</button>`).join(' ')}</span>${x.rank?'':`<button data-a="win" data-v="${j}" data-h="완주">완주 승리</button><button data-a="win" data-v="${j}" data-h="퀘스트">퀘스트 승리</button>`}</div>`).join('')}</details>`;
  s+=`<ul class="log">${G.log.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
  el.innerHTML=s;
 }
@@ -896,7 +896,7 @@ function draw(ti,ns){
  const n=(st.head==='maestro'?4:3)+(st.sets&&setCount(t,'도박')>=3?1:0);
  const cards=[];
  for(let k=0;k<n;k++){const a=pickCard(sc.tier,ti,cards.map(c=>c.id));if(a){cards.push({id:a.id,rr:false,fresh:1});t.seen.push(a.id);sc.off.push(a.id)}}
- st.hand={ti,cards,bonus:t.rr+(st.sets&&setCount(t,'도박')>=2?1:0),stk:st.head==='sticker'?0:-1};t.rr=0;
+ st.hand={ti,cards,bonus:t.rr+(st.sets&&setCount(t,'도박')>=2?1:0),stk:-1};t.rr=0;
 }
 function reroll(i){
  const h=st.hand,t=st.teams[h.ti],c=h.cards[i];
@@ -914,7 +914,6 @@ function pick(i){
  else if(id==='p2'){const ex=h.cards.map(c=>c.id);for(let j=0;j<2;j++){const a=rnd(A.filter(x=>!SPEC.includes(x.id)&&!t.aug.includes(x.id)&&!ex.includes(x.id)&&noQ(x)));if(a)t.aug.push(a.id)}AF(h.ti,'p2',null,'무작위 2장')}
  else t.aug.push(id);
  gain(t,before);
- if(h.stk===i)t.moru+=2;
  cur().done[h.ti]=true;st.hand=null;st.warn=false;st.msg='';
  const nx=st.teams.findIndex((x,j)=>!cur().done[j]&&!x.rank);if(nx>=0){st.tab=nx;draw(nx,1)}
 }
@@ -927,7 +926,7 @@ function advanceAll(ti,n){
   else{const ret=!rev&&r.pos==='o0';ms.forEach(p=>{p.pos=r.pos;p.via=r.via;p.ret=ret});if(k==='h')ms.forEach(p=>{delete p.tg});if(k==='h'&&has(ti,'g17'))ms.forEach(p=>{p.sv=(st.g.turn===ti&&!screenPending())?2:1});st.pc[ti].filter(p=>p.pos===r.pos).forEach(p=>{p.via=r.via;p.ret=ret});arrive(ti,r.pos,ms,r.path,false)}if(moved===ms.length)AF(ti,{1:'s13',2:'g15',3:'p14'}[n],r.pos,`말 전부 ${n}칸`)}
  glog(`${tname(ti)}: 전진! 말 ${moved}개가 ${n}칸씩 앞으로`);const G=st.g;G.adv=G.adv||{};G.adv[ti]=(G.turn===ti&&!screenPending())?2:1;glog(`${tname(ti)}: 전진 무적, 다음 턴이 끝날 때까지 잡히지 않음`);completeCheck(ti);
 }
-function gain(t,before){const ti=st.teams.indexOf(t);t.cAt=t.cAt||{};t.used=t.used||{};t.aug.filter(x=>!before.includes(x)).forEach(x=>{t.cAt[x]=x==='p9'?(t.kill||0):t.catch;if(x==='s3')t.moru+=2;if(x==='s8')t.rr+=2;if(['g7','p4','p5','p7'].includes(x))st.g.acts.push({type:x,ti,n:x==='g7'?2:1})});syncFlags(ti);t.aug.filter(x=>!before.includes(x)).forEach(x=>{const n={s13:1,g15:2,p14:3}[x];if(n)advanceAll(ti,n);if(x==='g16'){AF(ti,'g16',null,'말 전부 무작위 칸');chaos(ti)}})}
+function gain(t,before){const ti=st.teams.indexOf(t);t.cAt=t.cAt||{};t.used=t.used||{};t.aug.filter(x=>!before.includes(x)).forEach(x=>{t.cAt[x]=x==='p9'?(t.kill||0):t.catch;if(x==='s8')t.rr+=2;if(['g7','p4','p5','p7'].includes(x))st.g.acts.push({type:x,ti,n:x==='g7'?2:1})});syncFlags(ti);t.aug.filter(x=>!before.includes(x)).forEach(x=>{const n={s13:1,g15:2,p14:3}[x];if(n)advanceAll(ti,n);if(x==='g16'){AF(ti,'g16',null,'말 전부 무작위 칸');chaos(ti)}})}
 function chaos(ti){const t=st.teams[ti],rev=own(ti,'p15'),cells=Object.keys(NODE);let n=0,h=0;
  const ps=st.pc[ti].filter(p=>p.pos!=='d').sort(()=>Math.random()-.5);ps.forEach(p=>{if(p.pos==='h')delete p.tg;p.pos='x'});
  ps.forEach(p=>{const home=()=>{p.pos='h';p.via=null;p.ret=false;h++};if(Math.random()<.02)return home();
@@ -957,7 +956,7 @@ function renderScreen(){
  el.innerHTML=s;
 }
 const SHP={},BRK=[];let SHR=0,NOBRK=false;
-function shields(j){const t=st.teams[j],U=t.used||{},o=id=>own(j,id);return[['p13','무적 결계','#c084fc',o('p13')?(empOn(j)?0:Math.max(0,3-(t.immN||0))):-1],['s5','두꺼운 등껍질','#4ade80',o('s5')?(U.s5||!has(j,'s5')?0:1):-1],['set2','철벽 세트','#c8aa6e',st.sets&&setCount(t,'철벽')>=2?(U.set2||empOn(j)?0:1):-1],['rev','부활 토큰','#22d3ee',st.head==='revive'?(t.rev||0):-1]]}
+function shields(j){const t=st.teams[j],U=t.used||{},o=id=>own(j,id);return[['p13','무적 결계','#c084fc',o('p13')?(empOn(j)?0:Math.max(0,3-(t.immN||0))):-1],['s5','두꺼운 등껍질','#4ade80',o('s5')?(U.s5||!has(j,'s5')?0:1):-1],['set2','철벽 세트','#c8aa6e',st.sets&&setCount(t,'철벽')>=2?(U.set2||empOn(j)?0:1):-1],['rev','부활 토큰','#22d3ee',st.head==='revive'?(t.rev||0):-1],['king','왕의 버팀','#facc15',own(j,'p8')&&t.king?(t.king.sh&&!empOn(j)?1:0):-1]]}
 const SHI=(c,b)=>`<svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2.5l8 3v6.2c0 5-3.6 8.3-8 9.8-4.4-1.5-8-4.8-8-9.8V5.5z" fill="${c}" fill-opacity=".85" stroke="#f0e6d2" stroke-width="1.2"/>${b?'<path d="M12 3l-2 5 3 3-2.5 4 1.5 5" fill="none" stroke="#0a1428" stroke-width="2"/>':''}</svg>`;
 function shieldRow(j){const now=Date.now();if(st.round<SHR)for(const k in SHP)delete SHP[k];let h='';
  shields(j).forEach(([id,nm,c,n])=>{const key=j+'-'+id;if(n<0){delete SHP[key];return}if(SHP[key]!==undefined&&n<SHP[key]&&!NOBRK)BRK.push({key,n:SHP[key]-n,t:now});SHP[key]=n;
@@ -971,7 +970,7 @@ function renderTeams(){
   const tiles=Array.from({length:n},(_,k)=>{const id=t.aug[k];if(!id)return`<span class="at empty">${k<r.length?'R'+r[k]:'특수'}</span>`;const a=byId(id);return`<button class="at t${a.t}${st.info[j]===id?' sel':''}" data-a="info" data-v="${j}" data-h="${id}" title="${esc(a.n+': '+a.x)}"><span class="in">${gem(id)}<span class="nm">${esc(a.n)}</span></span></button>`}).join('');
   const inf=st.info[j]&&t.aug.includes(st.info[j])?byId(st.info[j]):null;
   return`<div class="tm${j===G.turn&&!over&&!t.rank?' cur':''}${t.rank?' done':''}" style="--tc:${TC[j]}"><div class="th"><input id="tn${j}" data-t="${j}" value="${esc(t.n)}" aria-label="팀 이름">${t.rank?`<span class="rank">${t.rank}위 · ${esc(t.how)}</span>`:j===G.turn&&!over?'<span class="now">차례</span>':''}</div>
-  <div class="stats"><span>모루<b>${t.moru}</b></span><span>K/D<b>${t.kill||0} / ${t.death||0}</b></span><span>대기<b>${h}</b></span><span>골인<b>${doneN(j)}/${st.np}</b></span></div>
+  <div class="stats"><span>K/D<b>${t.kill||0} / ${t.death||0}</b></span><span>대기<b>${h}</b></span><span>골인<b>${doneN(j)}/${st.np}</b></span></div>
   ${shieldRow(j)}
   ${stt.length?`<div class="bds">${stt.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
   <div class="augs" style="--n:${n}">${tiles}</div>
@@ -986,7 +985,7 @@ function fxPos(k){if(!k)return null;const sv=$('pb'),scr=$('screen');if(!sv||(sc
 function fxNext(){const el=$('fx');if(!el)return;const x=fxQ.shift();if(!x){el.innerHTML='';fxT=null;return}el.style.setProperty('--fc',x.col||TC[x.c]);const P=fxPos(x.k),body=`<div class="k${x.t.length>5?' l':''}${x.a?' au':''}">${x.a?'<em>증강</em>':''}${x.sh?`<span class="fsh">${SHI(x.sh,1)}</span>`:''}${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</div>`;el.innerHTML=P?`<div class="at" style="left:${Math.max(90,Math.min(innerWidth-90,P.x))}px;top:${P.y}px">${body}</div>`:body;fxT=setTimeout(fxNext,x.a?950:1400)}
 function render(){
  const r=screens(),hd=H.find(x=>x.id===st.head);
- document.documentElement.style.setProperty('--hc',hd?hd.c:'#4a5866');
+ document.documentElement.style.setProperty('--hc',hd?hd.c:'#4a5866');document.documentElement.classList.toggle('xmas',st.head==='disco');
  $('rnd').textContent='R'+st.round;
  $('strip').innerHTML=Array.from({length:Math.max(20,st.round)},(_,k)=>{const n=k+1,sc=st.scr[n],lab=n===st.round||r.includes(n);return`<span class="${lab?'num ':''}${n<st.round?'past ':''}${n===st.round?'on ':''}${r.includes(n)?'sc ':''}${sc&&n!==st.round?sc.tier:''}" title="R${n}${r.includes(n)?' 증강 화면':''}">${lab?n:''}</span>`}).join('');
  $('hl').innerHTML=hd?`<span class="hd" title="${esc(hd.x)}"><b>헤드라이너 · ${esc(hd.n)}</b><span>${esc(hd.x)}</span></span><button data-a="hd">다시 뽑기</button>`:`<span class="hd"><b>헤드라이너를 아직 뽑지 않았습니다</b><span>판을 시작할 때 한 장 뽑습니다.</span></span><button data-a="hd">헤드라이너 뽑기</button>`;
@@ -1011,7 +1010,6 @@ document.body.addEventListener('click',e=>{
  else if(a==='draw')draw(st.tab);
  else if(a==='rr')reroll(j);
  else if(a==='pick')pick(j);
- else if(a==='m+'||a==='m-'){save();st.teams[j].moru=Math.max(0,st.teams[j].moru+(a==='m+'?1:-1))}
  else if(a==='d+'||a==='d-'){save();st.teams[j].death=Math.max(0,(st.teams[j].death||0)+(a==='d+'?1:-1))}
  else if(a==='k+'||a==='k-'){save();st.teams[j].kill=Math.max(0,(st.teams[j].kill||0)+(a==='k+'?1:-1))}
  else if(a==='c+'||a==='c-'){save();st.teams[j].catch=Math.max(0,st.teams[j].catch+(a==='c+'?1:-1))}
