@@ -390,7 +390,7 @@ const A=[
 {id:'s13',t:'S',n:'전진',s:'질주',x:'받자마자 내 말 전부(대기석 포함) 1칸 앞으로. 그 뒤 내 다음 턴이 끝날 때까지 우리 말은 잡히지 않는다. 전진으로 잡기는 되지만 추가 던지기는 없다. 로드리는 그대로.'},
 {id:'s12',t:'S',n:'슬립스트림',s:'철벽',x:'1번, 내 말 하나를 바로 옆 칸의 내 말 위로 옮겨 업는다.'},
 {id:'s16',t:'S',n:'오승환 글러브',s:'질주',x:'나머지 말이 모두 골인하고 마지막 말 하나만 남으면, 그 말은 움직일 때마다 2칸 더(빽도 빼고).'},
-{id:'s17',t:'S',n:'한잔해',s:'사냥',x:'판 위에 나와 있는 내 말 수가 다른 모든 팀보다 많으면(점유율 1위, 같으면 안 됨), 움직일 때마다 1칸 더(빽도 빼고).'},
+{id:'s17',t:'S',n:'한잔해',s:'사냥',x:'판 위에 나와 있는 내 말 수가 다른 모든 팀보다 많으면(점유율 1위, 같으면 안 됨), 움직일 때마다 1칸 더(빽도와 개 PREMIUM 추가 이동 빼고).'},
 {id:'s14',t:'S',n:'2루타',s:'도박',x:'1번, 내 턴에 던지기 1번 더.'},
 {id:'s15',t:'S',n:'고급야구',s:'질주',x:'1번, 내 턴에 판 위 내 말 1개를 대기석으로 보낸다. 그 뒤 그 턴에 던져서 나온 이동(개+ 포함)은 모두 2배. 빽도와 추가 이동(파파야룰·세트·선물)은 그대로.'},
 {id:'g1',t:'G',n:'앙까라 메시',s:'사냥',x:'잡으면 2번 더 던진다(원래는 1번).'},
@@ -718,7 +718,7 @@ function moveOpts(){
  const rs=routes(fromHome?'h':G.sel,ms[0].via,n,ms.some(p=>p.giant)||G.nos,has(ti,'g2'),own(ti,'p15'));
  rs.forEach(r=>{r.bl=r.pos!=='goal'&&blockedFor(ti,r.pos,ms);if(r.bl)r.why=whyBlocked(ti,r.pos,ms)});return rs;
 }
-function canMoveAny(){const G=st.g;if(!G.q[G.ci]||G.act)return false;const ti=G.turn,s0=G.sel;let ok=false;const sels=[...new Set(st.pc[ti].filter(p=>p.pos!=='h'&&p.pos!=='d').map(p=>p.pos)),'h','hG','hK','hA'];const c=G.q[G.ci],fl=c.v==='빽도'&&has(ti,'s6')?[c.f,!c.f]:[c.f],f0=c.f;for(const f of fl){c.f=f;for(const sl of sels){G.sel=sl;try{if(moveOpts().some(r=>!r.bl)){ok=true;break}}catch(e){}}if(ok)break}c.f=f0;if(f0===undefined)delete c.f;G.sel=s0;return ok}
+function canMoveAny(){const G=st.g;if(!G.q[G.ci]||G.act)return false;const ti=G.turn,s0=G.sel;let ok=false;const sels=[...new Set(st.pc[ti].filter(p=>p.pos!=='h'&&p.pos!=='d').map(p=>p.pos)),'h','hG','hK','hA'];const c=G.q[G.ci],fl=c.v==='빽도'&&has(ti,'s6')?[c.f,!c.f]:[c.f],f0=c.f,b0=c.b,bl=has(ti,'p3')&&!c.fix&&c.v!=='빽도'?[c.b,-1,0,1]:[c.b];for(const f of fl){c.f=f;for(const b of bl){c.b=b;for(const sl of sels){G.sel=sl;try{if(moveOpts().some(r=>!r.bl)){ok=true;break}}catch(e){}}if(ok)break}if(ok)break}c.f=f0;if(f0===undefined)delete c.f;c.b=b0;if(b0===undefined)delete c.b;G.sel=s0;return ok}
 function autoSel(){const G=st.g;if(G.man||G.act||G.sel!==null||!G.q[G.ci]||gate())return;const ti=G.turn,grp=[...new Set(st.pc[ti].filter(p=>p.pos!=='h'&&p.pos!=='d').map(p=>p.pos))],hs=['h','hG','hK','hA'].filter(h=>movers(ti,h).length&&(h!=='h'||!movers(ti,h)[0].giant&&!movers(ti,h)[0].kid&&!movers(ti,h)[0].akin));const all=grp.concat(hs);if(all.length!==1)return;G.sel=all[0];if(!moveOpts().some(r=>!r.bl))G.sel=null}
 function doMove(r){
  const G=st.g,ti=G.turn,c=G.q[G.ci];if(!r||r.bl||!c)return;save();
@@ -819,7 +819,7 @@ function boardClick(a,v,b){
  else if(a==='p3b'){if(c&&has(ti,'p3')&&!c.fix&&c.v!=='빽도')c.b=j}
  else if(a==='emp'){if(has(ti,'g14')&&!T.used.g14&&!G.intr){save();T.used.g14=1;const hit=[0,1,2].filter(x=>x!==ti&&live(x));hit.forEach(x=>{G.emp[x]=1;const tx=st.teams[x],U=tx.used=tx.used||{},br=[];if(own(x,'p13')&&(tx.immN||0)<4){tx.immN=(tx.immN||0)+1;br.push(['철의 포백','#c084fc'])}if(own(x,'s5')&&!U.s5){U.s5=1;br.push(['블락','#4ade80'])}if(st.sets&&setCount(tx,'철벽')>=2&&!U.set2){U.set2=1;br.push(['철벽 세트','#c8aa6e'])}if(tx.king&&tx.king.sh){tx.king.sh=0;br.push(['로드리의 버팀','#facc15'])}if(own(x,'g20')&&(U.g20||0)<2){U.g20=(U.g20||0)+1;br.push(['경의 품격','#e879f9'])}{const cps=st.pc[x].filter(p=>p.cp>0);if(cps.length){cps.forEach(p=>p.cp--);br.push(['크로스 플레이','#f59e0b'])}}br.forEach(([nm,c])=>fxAdd(x,[{t:'방패 깨짐',s:`${tx.n} · ${nm} 1회 사라짐`,sh:c}]));if(br.length)glog(`${tx.n}: 그린플래그로 ${br.map(b=>b[0]).join('·')} 1회씩 영구히 사라짐`)});vfx({t:'emp',c:ti});AF(ti,'g14',null,hit.length?hit.map(tname).join('·')+' 증강 꺼짐':'통하는 팀 없음');glog(`${T.n}: 그린플래그 발동! ${hit.length?hit.map(tname).join('·')+' 증강 꺼짐(다음 턴 끝까지)':'통하는 팀 없음'}`)}}
  else if(a==='bonus'){if((v==='s14'||v==='g19')&&has(ti,v)&&!T.used[v]&&!G.intr&&!gate()){save();T.used[v]=1;const n=v==='s14'?1:2;G.left+=n;glog(`${T.n}: ${byId(v).n}, 던지기 +${n}`);AF(ti,v,null,`던지기 +${n}`)}}
- else if(a==='qs'){G.ci=j;G.act=null;G.sel=null;autoSel()}
+ else if(a==='qs'){G.ci=j;G.act=null;if(G.sel!==null&&!moveOpts().some(r=>!r.bl))G.sel=null;autoSel()}
  else if(a==='qx'){save();G.q.splice(G.ci,1);G.ci=0;G.sel=null;G.act=null;checkEnd()}
  else if(a==='hp'){G.sel=G.sel===v?null:v;G.act=null}
  else if(a==='nd')nodeTap(v);
@@ -929,10 +929,11 @@ function renderSide(){
 }
 function renderMbar(over,gt,c){const G=st.g,ti=G.turn,el=$('mbar');if(!el)return;el.style.setProperty('--tc',TC[ti]);let m='';
  if(!over&&!G.man&&!screenPending()){const nm=`<b>${esc(tname(ti))}</b>`;
-  if(gt)m=`<span class="ml">${nm} · 위 칸에서 먼저 정할 것이 있습니다</span>`;
+  if(ON.code&&!netAllow('qs'))m=`<span class="ml">${nm} 차례입니다. 기다려 주세요.</span>`;
+  else if(gt)m=`<span class="ml">${nm} · 위 칸에서 먼저 정할 것이 있습니다</span>`;
   else if(G.act)m=`<span class="ml">${nm} · ${ACTN[G.act.type]}: ${ACTH[G.act.type][G.act.step-1]}</span><button data-a="use" data-v="${G.act.type}">취소</button>`;
   else if(c){const hp=homeP(ti,'');const hb=[];if(hp&&!hp.giant&&!hp.kid&&!hp.akin)hb.push(['h','새 말']);if(homeP(ti,'G'))hb.push(['hG','거인']);if(homeP(ti,'K'))hb.push(['hK','김연경']);if(homeP(ti,'A'))hb.push(['hA','아킨펜와']);
-   const ok=canMoveAny();m=`<span class="ml">${nm} · ${ok?(G.sel===null?'움직일 말을 판에서 누르세요':'점선 칸을 누르면 이동'):'움직일 수 있는 칸이 없습니다'}</span>${G.q.map((q,i)=>`<button data-a="qs" data-v="${i}" class="${i===G.ci?'on':''}">${esc(clab(q,ti))}</button>`).join('')}${hb.map(([v,l])=>`<button data-a="hp" data-v="${v}" class="${G.sel===v?'on':''}">${l} 올리기</button>`).join('')}${c.v==='빽도'&&has(ti,'s6')?`<button data-a="flip" class="${c.f?'on':''}">앞으로 1칸</button>`:''}${has(ti,'p3')&&!c.fix&&c.v!=='빽도'?[-1,0,1].map(x=>`<button data-a="p3b" data-v="${x}" class="${(c.b||0)===x?'on':''}">${x>0?'+1':x<0?'−1':'±0'}</button>`).join(''):''}${has(ti,'g6')&&!c.fix&&(c.v==='윷'||c.v==='모')?Array.from({length:Math.floor(eff(c,ti,false)/2)},(_,k)=>`<button data-a="split" data-v="${k+1}">나눔 ${k+1}+${eff(c,ti,false)-k-1}</button>`).join(''):''}${ok?'':'<button data-a="qx" class="pri">버리기</button>'}`}
+   const ok=canMoveAny();m=`<span class="ml">${nm} · ${ok?(G.sel===null?'움직일 말을 판에서 누르세요':'점선 칸을 누르면 이동'):'움직일 수 있는 칸이 없습니다'}</span>${G.q.map((q,i)=>`<button data-a="qs" data-v="${i}" class="${i===G.ci?'on':''}">${esc(clab(q,ti))}</button>`).join('')}${hb.map(([v,l])=>G.sel===v?`<button class="on" disabled>${l} 선택됨</button>`:`<button data-a="hp" data-v="${v}">${l} 올리기</button>`).join('')}${c.v==='빽도'&&has(ti,'s6')?`<button data-a="flip" class="${c.f?'on':''}">앞으로 1칸</button>`:''}${has(ti,'p3')&&!c.fix&&c.v!=='빽도'?[-1,0,1].map(x=>`<button data-a="p3b" data-v="${x}" class="${(c.b||0)===x?'on':''}">${x>0?'+1':x<0?'−1':'±0'}</button>`).join(''):''}${has(ti,'g6')&&!c.fix&&(c.v==='윷'||c.v==='모')?Array.from({length:Math.floor(eff(c,ti,false)/2)},(_,k)=>`<button data-a="split" data-v="${k+1}">나눔 ${k+1}+${eff(c,ti,false)-k-1}</button>`).join(''):''}${ok?'':'<button data-a="qx" class="pri">버리기</button>'}${G.left>0?`<button data-a="thr">던지기 (남은 ${G.left})</button>`:''}`}
   else if(G.left>0)m=`<span class="ml">${nm} 차례 · 남은 던지기 ${G.left}</span><button class="pri" data-a="thr">랜덤 던지기</button>`}
  el.innerHTML=m}
 
